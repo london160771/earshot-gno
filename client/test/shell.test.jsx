@@ -28,6 +28,15 @@ describe('app shell', () => {
     },
   );
 
+  it.each([
+    ['/gate', 'Gate 0 checks'],
+    ['/deploy', 'Deploy the Earshot realm'],
+  ])('hidden page %s has a heading and no serious axe issues', async (path, title) => {
+    renderAt(path);
+    expect(screen.getByRole('heading', { level: 1, name: title })).toBeTruthy();
+    expect(await seriousViolations()).toEqual([]);
+  });
+
   it('shows the real banner outside try-it mode', () => {
     renderAt('/');
     expect(screen.getByText('REAL · GNO TESTNET')).toBeTruthy();

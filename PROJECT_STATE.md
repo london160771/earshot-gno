@@ -10,9 +10,9 @@
 
 ## 1. Right now
 
-- **Active phase:** Phase 1 — Realm on testnet (PRD §27)
-- **Status:** Phase 0 done (see build log).
-- **Next step:** finish `gno/r/earshot/` per PRD §14 and write the testnet deploy guide.
+- **Active phase:** Phase 2 — Listen + Adena + Try it (PRD §27)
+- **Status:** Phases 0 and 1 done (see build log). Realm ready to deploy; waiting on Adesope for M2, M5, M4 (not blocking the build).
+- **Next step:** Adena connect, banner, Listen screen, `/try`.
 - **Blocked by:** nothing.
 
 ## 2. Phase tracker
@@ -20,7 +20,7 @@
 | Phase (PRD §27) | Status | Verified on | Commit | Review checkpoint |
 |---|---|---|---|---|
 | 0 — New repo + strip Solana + Gate 0 | Done | 2026-12-15 | see §10 | — |
-| 1 — Realm on testnet | Not started | | | A |
+| 1 — Realm on testnet | Done (tests); deploy is M4 | 2026-12-15 | see §10 | A (self-review done) |
 | 2 — Listen + Adena + Try it | Not started | | | — |
 | 3 — Pay: contacts, send, ask, requests | Not started | | | — |
 | 4 — Voice browser on the quest board | Not started | | | B |
@@ -35,8 +35,8 @@ Never mark a phase Done until its PRD acceptance criteria pass.
 
 | Check | Command | Result | Date |
 |---|---|---|---|
-| Full gate (app) | `npm run verify` | exit 0; lint clean; 12 files, 121 tests passed; build OK | 2026-12-15 |
-| Realm tests | `npm run test:realm` | — | — |
+| Full gate (app) | `npm run verify` | exit 0; lint clean; 13 files, 132 tests passed; build OK | 2026-12-15 |
+| Realm tests | `npm run test:realm` | exit 0; 8 tests pass (gno master 9f71d6e); `gno lint` clean | 2026-12-15 |
 | UI at 390px | screenshot | `/gate` at 390px in headless Chromium, live testnet data | 2026-12-15 |
 | Fixtures (PRD §19) | `npm test` | — | — |
 
@@ -45,6 +45,8 @@ Never mark a phase Done until its PRD acceptance criteria pass.
 - Gno-only copy of the Solana Earshot client builds and passes `npm run verify`. No server, no Solana, Jupiter or CoinGecko code.
 - Speech modes, announcer, voice input, parser engine (control, choose, car mode), shortcuts, skip link, theme, Car mode, Settings, Docs shell, PWA, axe tests kept.
 - `client/src/gno/rpc.js` reads `vm/qrender`, `vm/qfuncs`, `vm/qdoc`, `vm/qeval` and bank balances straight from the Gno RPC (unit tested with a fake fetch).
+- Realm `gno/r/earshot/` (PRD §14): AddContact, RemoveContact, Send, Ask, PayRequest, ContactList, OpenRequests, Render (intro page + per-address page). New-contact wait 150 blocks, user-only guard on money functions, history capped at 50, per-address inbox. Tests cover every refusal, happy send/ask/pay with balances, exact Render text, the guard from a code realm, and a three-user test. Not deployed.
+- Hidden `/deploy` page uploads the realm with Adena (`/vm.m_addpkg`) under the owner's address. Unit tested with a fake Adena; never run live.
 - Hidden `/gate` page fetched the real quest board from testnet in a browser (Gate 0 item 1 PASS, PRD §16).
 - Earlier local test (before this repo): `docs/reference/gate6/` — an early Earshot realm passed `gno test` on 2026-12-14 with gno commit 7bba385: new-contact wait, unknown name, wrong amount, wrong asker and paying twice all refused; Render printed plain sentences. Not deployed anywhere.
 
@@ -91,7 +93,8 @@ See `REAL_VS_MOCKED.md`. Short version: nothing is built or deployed yet.
 
 Newest first. One line per phase or meaningful change.
 
-- **2026-12-15 Phase 0** — Copied the Solana Earshot client (no `.git`), removed server, Solana wallets, Jupiter, CoinGecko, charts, radio, alerts, brief, RWA, share. Root `package.json` with `client` workspace only and `test:realm`. `vercel.json` without the Render rewrite, CSP `connect-src` limited to the two Gno RPC hosts. Added `client/src/gno/` (networks, rpc, errors, base64, apps) and hidden `/gate`. Realm copied from gate6 into `gno/r/earshot/`. Tests: `npm run verify` exit 0, 121 passed. Gate 0 items 1, 4, 5, 6 recorded in PRD §16. Manual tasks M2, M3 added. Next: Phase 1.
+- **2026-12-15 Phase 1** — Realm finished per PRD §14 (RemoveContact, `IsUserCall` guard, intro page, plain doc comments, ContactList/OpenRequests reads, NewContactWait 150 from Gate 0). Tests: `npm run test:realm` exit 0 (8 tests), `gno lint` clean. Added `client/src/gno/adena.js`, `realmPackage.js` and hidden `/deploy` so the deploy is clicks in Adena, no terminal. `npm run verify` exit 0, 132 tests. PRD §11 and §14 updated with new codes (BAD_ADDRESS, BAD_AMOUNT, USER_CALLS_ONLY) and reads. Checkpoint A: self-review by Opus 5.5 in this session (fixed: rune-safe notes, markdown stripped from notes, paid requests leave the inbox). Next: Phase 2.
+- **2026-12-15 Phase 0** — (commit `18959c8`) Copied the Solana Earshot client (no `.git`), removed server, Solana wallets, Jupiter, CoinGecko, charts, radio, alerts, brief, RWA, share. Root `package.json` with `client` workspace only and `test:realm`. `vercel.json` without the Render rewrite, CSP `connect-src` limited to the two Gno RPC hosts. Added `client/src/gno/` (networks, rpc, errors, base64, apps) and hidden `/gate`. Realm copied from gate6 into `gno/r/earshot/`. Tests: `npm run verify` exit 0, 121 passed. Gate 0 items 1, 4, 5, 6 recorded in PRD §16. Manual tasks M2, M3 added. Next: Phase 1.
 - **2026-12-15** — docs: PRD, CLAUDE, PROJECT_STATE, ROADMAP, README, REAL_VS_MOCKED pushed as `26296d6`.
 
 ## 11. Manual tasks for Adesope
@@ -106,4 +109,16 @@ Planned list: `ROADMAP.md` §5. Open now:
   4. Copy your address (starts with `g1`).
   5. Open https://faucet.gno.land, pick the Onyx / testnet faucet, paste your address and ask for GNOT.
   6. Send me: your `g1…` address. Nothing else (never the seed phrase).
-- [ ] **M3 — One Adena-signed call + session key check** (not blocking until Phase 3). The guide comes with the deploy guide after Phase 1, because the first signed call will be on our own realm.
+- [ ] **M5 — Put the app online with Vercel** (do after M2; needed for M4 and the rough entry).
+  1. Open https://vercel.com/new and sign in with GitHub.
+  2. Find **earshot-gno** in the list and click **Import**. (A new project. Do not touch the Solana one.)
+  3. Leave every setting as it is (Vercel reads `vercel.json`). Click **Deploy**.
+  4. When it finishes, copy the link (it ends in `.vercel.app`).
+  5. Send me: the link.
+- [ ] **M4 — Deploy the realm to testnet** (do after M2 and M5; blocks the Phase 3 testnet runs).
+  1. In Chrome with Adena open on **Onyx**, go to your Vercel link and add `/deploy` to the end, for example `https://earshot-gno.vercel.app/deploy`.
+  2. Click **Connect Adena** and approve in Adena.
+  3. Check that the page shows a package path that starts with `gno.land/r/g1` and ends with `/earshot`.
+  4. Click **Deploy to Gno testnet**. Adena opens. Do not edit anything. Click **Approve**.
+  5. Wait for "Deployed". Send me: the **Realm path** and the **Transaction hash** shown on the page (or the exact error text if it fails).
+- [ ] **M3 — First voice payment on testnet** (after M4; the guide comes with Phase 3).

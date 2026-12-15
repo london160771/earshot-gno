@@ -203,6 +203,9 @@ The approved story is in `STORY.md` (README uses it as is). Short version:
 | `NAME_DOES_NOT_MATCH_ASKER` (realm) | Paying a request under the wrong contact | no | "Say who asked." |
 | `NOT_YOURS_OR_PAID` (realm) | Request isn't to you or already paid | no | "Say requests to hear yours." |
 | `NO_REQUEST` (realm) | Bad request number | no | "Say requests." |
+| `BAD_ADDRESS` (realm) | Contact address not a valid Gno address | no | "Say the address again." |
+| `BAD_AMOUNT` (realm) | Ask for zero or less | no | "Say an amount above zero." |
+| `USER_CALLS_ONLY` (realm) | Money function called by another realm or a run script | no | "Call it from your wallet." |
 | `rpc_unavailable` | RPC fails/times out/CORS refused | yes | "Try again in a moment." |
 | `wallet_not_connected` | Action needs Adena | no | "Press K to connect Adena." |
 | `wallet_rejected` | User rejected in Adena | no | "Start again if you want." |
@@ -292,12 +295,16 @@ Pure function in `client/src/gno/speak/`, unit-tested:
 |---|---|---|---|
 | `AddContact(cur realm, name string, addr address)` | name, address | no | `BAD_NAME`, `NAME_TAKEN`, `BAD_ADDRESS` |
 | `RemoveContact(cur realm, name string)` | name | no | `UNKNOWN_CONTACT` |
-| `Send(cur realm, name string)` | name | yes (attached) | `UNKNOWN_CONTACT`, `NEW_CONTACT_WAIT`, `NO_AMOUNT` |
-| `Ask(cur realm, name string, amount int64, note string)` | name, ugnot, note | no | `UNKNOWN_CONTACT` |
-| `PayRequest(cur realm, id int, name string)` | id, asker's contact name | yes (exact) | `NO_REQUEST`, `NOT_YOURS_OR_PAID`, `NAME_DOES_NOT_MATCH_ASKER`, `WRONG_AMOUNT` |
+| `Send(cur realm, name string)` | name | yes (attached) | `UNKNOWN_CONTACT`, `NEW_CONTACT_WAIT`, `NO_AMOUNT`, `USER_CALLS_ONLY` |
+| `Ask(cur realm, name string, amount int64, note string)` | name, ugnot, note | no | `UNKNOWN_CONTACT`, `BAD_AMOUNT` |
+| `PayRequest(cur realm, id int, name string)` | id, asker's contact name | yes (exact) | `NO_REQUEST`, `NOT_YOURS_OR_PAID`, `NAME_DOES_NOT_MATCH_ASKER`, `NEW_CONTACT_WAIT`, `WRONG_AMOUNT`, `USER_CALLS_ONLY` |
+| `ContactList(addr address) string` (read, not crossing) | address | — | — (one line per contact: name, address, saved-at block, payable-from block, tab-separated) |
+| `OpenRequests(addr address) string` (read, not crossing) | address | — | — (one line per unpaid request to that address: id, asker, ugnot, note, tab-separated) |
 | `Render(path string)` | "" → intro page (what Earshot is, how many people use it); an address → that person's contacts count, open requests and last lines | — | — |
 
 Doc comments on every exported function are plain English, because Earshot reads them aloud as its own menu (`vm/qdoc`).
+
+Phase 1 notes (built and tested 2026-12-15): `NewContactWait = 150` blocks (Gate 0 item 4). Direct-call guard is `cur.Previous().IsUserCall()` (not `IsUser()`, which admits `maketx run` scripts that can consume the attached coins first; see gno `docs/resources/effective-gno.md`). Contact names: lower case, 1–30 of `a-z 0-9 space - _ .`. Notes: up to 80 characters, markdown characters replaced by spaces. Paid requests leave the per-address inbox. Page lines name the other person by the name you saved, else "address ending xxxx". The client reads contacts and open requests with `vm/qeval` on `ContactList` / `OpenRequests`.
 
 **RPC queries used (confirm exact formats in Gate 0):** `vm/qrender` (data `pkgpath:path`), `vm/qfuncs` (data `pkgpath`), `vm/qdoc` (data `pkgpath`), `vm/qeval` (e.g. resolve a name in `r/sys/users`), `bank/balances/<address>`.
 

@@ -1,4 +1,5 @@
 import { CarScreen } from '../screens/CarScreen.jsx';
+import { DeployScreen } from '../screens/DeployScreen.jsx';
 import { DocsScreen } from '../screens/DocsScreen.jsx';
 import { GateScreen } from '../screens/GateScreen.jsx';
 import { ListenScreen } from '../screens/ListenScreen.jsx';
@@ -16,6 +17,7 @@ export const NAV_ROUTES = Object.freeze([
 
 const HIDDEN_ROUTES = Object.freeze([
   { path: '/gate', title: 'Gate 0 checks', Screen: GateScreen },
+  { path: '/deploy', title: 'Deploy the Earshot realm', Screen: DeployScreen },
 ]);
 
 const NOT_FOUND = { path: null, title: 'Page not found', Screen: NotFoundScreen };
