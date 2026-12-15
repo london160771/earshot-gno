@@ -16,6 +16,10 @@ const TABLE = Object.freeze({
   USER_CALLS_ONLY: ['Only a person can call this, not another app.', 'Call it from your wallet.'],
   rpc_unavailable: ['Earshot could not reach the Gno network.', 'Try again in a moment.'],
   wallet_not_connected: ['Adena is not connected.', 'Press K to connect Adena.'],
+  wallet_changed: [
+    'Adena is now on a different address than the one Earshot read back. Nothing was sent.',
+    'Hear your wallet, then start again.',
+  ],
   adena_missing: ['Adena was not found in this browser.', 'Install Adena in Chrome, then reload.'],
   wallet_rejected: ['You rejected it in Adena. Nothing was sent.', 'Start again if you want.'],
   wrong_network: [

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { createAdena, sendText } from '../src/gno/adena.js';
 import { realmFiles, realmPathFor } from '../src/gno/realmPackage.js';
 import { ADDRESS, createFakeAdena } from './fakeAdena.js';
@@ -9,6 +9,23 @@ describe('Adena edge (FR-WAL-001, FR-WAL-002)', () => {
     const adena = createAdena(() => fake);
     expect(await adena.connect()).toEqual({ address: ADDRESS, chainId: 'onyx-1' });
     expect(fake.AddEstablish).toHaveBeenCalledWith('Earshot');
+  });
+
+  it('reads the current account without asking to connect', async () => {
+    const fake = createFakeAdena();
+    const adena = createAdena(() => fake);
+    expect(await adena.current()).toEqual({ address: ADDRESS, chainId: 'onyx-1' });
+    expect(fake.AddEstablish).not.toHaveBeenCalled();
+  });
+
+  it('watches account and network changes when Adena offers On', () => {
+    const fake = { ...createFakeAdena(), On: vi.fn(() => true) };
+    const onChange = vi.fn();
+    expect(createAdena(() => fake).watch(onChange)).toBe(true);
+    expect(fake.On.mock.calls.map(([name]) => name)).toEqual(['changedAccount', 'changedNetwork']);
+    fake.On.mock.calls[1][1]('NETWORK_CHANGED');
+    expect(onChange).toHaveBeenCalledWith('changedNetwork');
+    expect(createAdena(() => createFakeAdena()).watch(onChange)).toBe(false);
   });
 
   it('says plainly when Adena is missing', async () => {

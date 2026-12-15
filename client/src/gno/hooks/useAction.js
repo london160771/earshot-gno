@@ -58,6 +58,8 @@ export function useAction({ announce, account, signer = adena, onDone }) {
     try {
       if (!account) throw new GnoError(gnoError('wallet_not_connected'));
       await signer.ensureNetwork(ACTIVE_NETWORK.chainId);
+      const signing = await signer.account();
+      if (signing.address !== account.address) throw new GnoError(gnoError('wallet_changed'));
       const tx = await signer.call({ caller: account.address, ...request });
       apply({ type: 'SUBMITTED' });
       apply({ type: 'DONE', result: tx });

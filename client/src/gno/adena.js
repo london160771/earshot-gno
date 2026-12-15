@@ -4,6 +4,7 @@ const APP_NAME = 'Earshot';
 const REJECTED_TYPES = new Set(['TRANSACTION_REJECTED', 'SIGN_REJECTED', 'CONNECTION_REJECTED']);
 const ALREADY_CONNECTED = 'ALREADY_CONNECTED';
 const SAME_NETWORK = 'REDUNDANT_CHANGE_REQUEST';
+const WALLET_EVENTS = Object.freeze(['changedAccount', 'changedNetwork']);
 
 function fail(code, detail) {
   throw new GnoError(gnoError(code, detail));
@@ -32,12 +33,23 @@ export function createAdena(getProvider = () => globalThis.window?.adena) {
     return checkResponse(await provider().GetAccount());
   }
 
+  async function current() {
+    const data = await account();
+    return { address: data.address, chainId: data.chainId };
+  }
+
   async function connect() {
     const established = await provider().AddEstablish(APP_NAME);
     if (established?.status !== 'success' && established?.type !== ALREADY_CONNECTED)
       checkResponse(established);
-    const data = await account();
-    return { address: data.address, chainId: data.chainId };
+    return current();
+  }
+
+  function watch(onChange) {
+    const adena = getProvider();
+    if (typeof adena?.On !== 'function') return false;
+    WALLET_EVENTS.forEach((name) => adena.On(name, () => onChange(name)));
+    return true;
   }
 
   async function ensureNetwork(chainId) {
@@ -78,6 +90,8 @@ export function createAdena(getProvider = () => globalThis.window?.adena) {
     available: () => Boolean(getProvider()),
     connect,
     account,
+    current,
+    watch,
     ensureNetwork,
     call,
     addPackage,

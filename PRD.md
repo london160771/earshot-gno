@@ -209,6 +209,7 @@ The approved story is in `STORY.md` (README uses it as is). Short version:
 | `rpc_unavailable` | RPC fails/times out/CORS refused | yes | "Try again in a moment." |
 | `wallet_not_connected` | Action needs Adena | no | "Press K to connect Adena." |
 | `wallet_rejected` | User rejected in Adena | no | "Start again if you want." |
+| `wallet_changed` | Adena's account differs from the one the read-back used, checked just before signing | no | "Hear your wallet, then start again." |
 | `wrong_network` | Adena on another chain | no | "Switch Adena to {network}." |
 | `unknown_name` | @name not found in r/sys/users | no | "Say the name again." |
 | `app_not_allowed` | Realm not in the app list | no | "Say apps to hear the list." |
