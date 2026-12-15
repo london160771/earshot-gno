@@ -30,10 +30,6 @@ export function findApp({ name, index }) {
   return APPS.find((app) => app.words.includes(text) || app.name.toLowerCase() === text) ?? null;
 }
 
-export function isAllowedPath(path) {
-  return APPS.some((app) => app.path === path);
-}
-
 export function appsText() {
   const lines = APPS.map((app, i) => `${i + 1}, ${app.name}.`);
   return `${APPS.length} apps. ${lines.join(' ')} Say open and the app name.`;

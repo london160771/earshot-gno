@@ -353,7 +353,7 @@ No HTTP API. No database.
 **Exact query formats (confirmed):** JSON-RPC POST `{"jsonrpc":"2.0","id":1,"method":"abci_query","params":{"path":P,"data":base64(D)}}`; answer in `result.response.ResponseBase.Data` (base64) or `.Error` + `.Log`. `vm/qrender` D=`pkgpath:path`; `vm/qfuncs` D=`pkgpath` (JSON list, `cur` param typed as a long `interface {…}`); `vm/qdoc` D=`pkgpath` (JSON with `funcs[].crossing`, `params[].type` = `realm` for `cur`, plain `doc`); `vm/qeval` D=`pkgpath.Expr(…)`; `bank/balances/<addr>` D empty → `"123ugnot"`; `vm/qpaths` D=prefix → newline list.
 
 **Evidence-based corrections:**
-- The menu uses `vm/qdoc` `crossing: true` to find actions (state-changing functions) and hides the `cur realm` param; non-crossing exported functions (for example `QuestCount`, `GetQuest`) are reads and are not offered as actions.
+- The menu uses `vm/qdoc` `crossing: true` to find actions (state-changing functions) and hides the `cur realm` param; non-crossing exported functions (for example `QuestCount`, `GetQuest`) are reads and are not offered as actions. Phase 4: actions are numbered in source order (qdoc `line`) and kept only if `vm/qfuncs` also lists them; on the quest board that makes Post quest 1 and Accept quest 2 (the §3 example "1, Accept quest" was illustrative). Methods (qdoc `type` set) and params of types Earshot can't ask for are left out and counted aloud.
 - The quest board exists on testnet only; mainnet path is empty until one is found (P0 mainnet voice browser covers Earshot's own realm).
 
 **Resolved decisions — do not re-litigate:**

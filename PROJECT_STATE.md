@@ -12,7 +12,7 @@
 
 - **Active phase:** Rough entry (README, Checkpoint B) — PRD §27
 - **Status:** Phases 0–4 built (see build log). Realm ready to deploy; waiting on Adesope for M2, M5, M4, then M6a/M6b (not blocking the build).
-- **Next step:** Checkpoint B review, README and REAL_VS_MOCKED for the rough entry.
+- **Next step:** Adesope: M2 → M5 → M6a (take a quest) → M4 → M6b → M8 (record + submit). When the realm path arrives, set it as the default in `client/src/gno/networks.js` and add the links to the README.
 - **Blocked by:** nothing.
 
 ## 2. Phase tracker
@@ -24,7 +24,7 @@
 | 2 — Listen + Adena + Try it | Built; live Adena check is manual | 2026-12-15 | see §10 | — |
 | 3 — Pay: contacts, send, ask, requests | Built; testnet run is manual (M3) | 2026-12-15 | see §10 | — |
 | 4 — Voice browser on the quest board | Built; testnet take-quest is manual (M6a) | 2026-12-15 | see §10 | B |
-| Rough entry (Tue 10 PM WAT) | Not started | | | — |
+| Rough entry (Tue 10 PM WAT) | Docs ready; waiting on M2, M5, M4, M6a, M8 | 2026-12-15 | see §10 | B done |
 | 5 — More apps + @names | Not started | | | — |
 | 6 — Daily cap with a session key | Not started | | | — |
 | 7 — Mainnet, docs, video, final entry | Not started | | | C |
@@ -35,7 +35,7 @@ Never mark a phase Done until its PRD acceptance criteria pass.
 
 | Check | Command | Result | Date |
 |---|---|---|---|
-| Full gate (app) | `npm run verify` | exit 0; lint clean; 298 tests passed; build OK | 2026-12-15 |
+| Full gate (app) | `npm run verify` | exit 0; lint clean; 299 tests passed; build OK | 2026-12-15 |
 | Realm tests | `npm run test:realm` | exit 0; 8 tests pass (gno master 9f71d6e); `gno lint` clean | 2026-12-15 |
 | UI at 390px | screenshot | `/gate` and `/apps` at 390px in headless Chromium, live testnet data | 2026-12-15 |
 | Fixtures (PRD §19) | `npm test` | quest board render → speech snapshot; qfuncs + qdoc → menu snapshot; both pass | 2026-12-15 |
@@ -98,7 +98,8 @@ See `REAL_VS_MOCKED.md`. Short version: nothing is built or deployed yet.
 
 Newest first. One line per phase or meaningful change.
 
-- **2026-12-15 Phase 4** — `gno/menu/` (words, inputs, buildMenu, menuText, planCall), `apps.js` list + `findApp`, `appIntents.js` grammar, `useBrowser`, Apps screen and panels (also on Try it), A/P/D keys, guide section. Fixtures `questboard.qdoc.json` / `.qfuncs.json` copied from `docs/gate0` (prettier-ignored, byte exact). Tests: `npm run verify` exit 0, 298 tests (menu snapshot, input typing, read-back, Act 3 journey with INV-2, break-it 7, Escape/cancel mid-question, Try refusal, axe). Live testnet check of open/page/menu at 390px, no console errors. Manual: M6a. Limitation: @name inputs come in Phase 5; menu order is source order, so Accept quest is number 2. Next: rough entry.
+- **2026-12-15 Checkpoint B + rough-entry docs** — Self-review by Opus 5.5 of Phases 2–4 against INV-1..12: fixed a second action starting while Adena is still open (now refused and spoken, tested), removed unused `isAllowedPath`. README and REAL_VS_MOCKED now say only what is built (@name and the daily cap marked planned). PRD §16 notes the menu order. `npm run verify` exit 0, 299 tests. Next: Adesope's manual tasks for the rough entry; Phase 5 after.
+- **2026-12-15 Phase 4** — (commit `2d58264`) `gno/menu/` (words, inputs, buildMenu, menuText, planCall), `apps.js` list + `findApp`, `appIntents.js` grammar, `useBrowser`, Apps screen and panels (also on Try it), A/P/D keys, guide section. Fixtures `questboard.qdoc.json` / `.qfuncs.json` copied from `docs/gate0` (prettier-ignored, byte exact). Tests: `npm run verify` exit 0, 298 tests (menu snapshot, input typing, read-back, Act 3 journey with INV-2, break-it 7, Escape/cancel mid-question, Try refusal, axe). Live testnet check of open/page/menu at 390px, no console errors. Manual: M6a. Limitation: @name inputs come in Phase 5; menu order is source order, so Accept quest is number 2. Next: rough entry.
 - **2026-12-15 Phase 3** — (commit `521e9a6`) `core/action/stateMachine.js`, pay grammar (`payIntents.js`), `gno/pay/` (chainData, plans, speakLists, agoWords), `useAction`, `usePay`, Pay screen panels, S and Q keys, Pay voice examples and guide. Tests: `npm run verify` exit 0, 239 tests (state machine, plans and refusals, qeval parsing, pay grammar fixture cases, pay journeys with INV-2 check, break-it rows 1–6, axe). Manual task M6b added (Acts 4–5). Limitation: testnet run needs M2+M4; low-confidence speech on a money command asks again. Next: Phase 4.
 - **2026-12-15 Phase 2** — (commit `0a89d93`) `useWallet` (gno/hooks), WalletPanel, TryAddressForm, speak/ (gnot, address, time, cleanPage), W and K keys, wallet grammar. Fixtures copied to `client/test/fixtures/`. Tests: `npm run verify` exit 0, 168 tests. Live `/try` read checked against testnet. Limitation: the live Adena connect is only tested with a fake until M2; the Earshot page reads "realm path is not set" until M4 gives the path. Next: Phase 3.
 - **2026-12-15 Phase 1** — (commit `9d6386b`) Realm finished per PRD §14 (RemoveContact, `IsUserCall` guard, intro page, plain doc comments, ContactList/OpenRequests reads, NewContactWait 150 from Gate 0). Tests: `npm run test:realm` exit 0 (8 tests), `gno lint` clean. Added `client/src/gno/adena.js`, `realmPackage.js` and hidden `/deploy` so the deploy is clicks in Adena, no terminal. `npm run verify` exit 0, 132 tests. PRD §11 and §14 updated with new codes (BAD_ADDRESS, BAD_AMOUNT, USER_CALLS_ONLY) and reads. Checkpoint A: self-review by Opus 5.5 in this session (fixed: rune-safe notes, markdown stripped from notes, paid requests leave the inbox). Next: Phase 2.
@@ -137,6 +138,7 @@ Planned list: `ROADMAP.md` §5. Open now:
   4. Listen to the read-back. Press Enter, then Enter again. Approve in Adena without editing.
   5. Send me: the transaction hash shown under "Hear it back" (or the exact words Earshot said if it fails).
   6. Then Act 3 is ready to record.
+- [ ] **M8 — Rough entry** (after M5 and M6a; before Tue 10:00 PM WAT). Record a short screen video of `/try`: press A, open quest board, P, D (and Act 3 if M6a worked). Submit the DoraHacks BUIDL with the repo link, the Vercel link and the video. I'll write the short description text for you when you're ready.
 - [ ] **M6b — First voice payment on testnet** (after M4; gives the Phase 3 tx hashes and Acts 4–5).
   1. In Adena, click your account name, then **Add account** to make a second account (call it Mum). Copy its `g1…` address. Switch back to your first account.
   2. Open your Vercel link and go to **Pay**. Press K and approve Adena.

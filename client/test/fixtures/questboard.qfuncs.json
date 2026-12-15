@@ -1,1 +1,101 @@
-[{"FuncName":"PostQuest","Params":[{"Name":"cur","Type":"interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}","Value":""},{"Name":"title","Type":"string","Value":""},{"Name":"description","Type":"string","Value":""},{"Name":"rewardNote","Type":"string","Value":""}],"Results":[{"Name":".res.0","Type":"uint","Value":""}]},{"FuncName":"AcceptQuest","Params":[{"Name":"cur","Type":"interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}","Value":""},{"Name":"id","Type":"uint","Value":""}],"Results":null},{"FuncName":"CompleteQuest","Params":[{"Name":"cur","Type":"interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}","Value":""},{"Name":"id","Type":"uint","Value":""}],"Results":null},{"FuncName":"CancelQuest","Params":[{"Name":"cur","Type":"interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}","Value":""},{"Name":"id","Type":"uint","Value":""}],"Results":null},{"FuncName":"AbandonQuest","Params":[{"Name":"cur","Type":"interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}","Value":""},{"Name":"id","Type":"uint","Value":""}],"Results":null},{"FuncName":"GetQuest","Params":[{"Name":"id","Type":"uint","Value":""}],"Results":[{"Name":".res.0","Type":"struct{ID uint; Title string; Description string; RewardNote string; Poster .uverse.address; Acceptor .uverse.address; Status gno.land/r/g100nmpspghe9ezlvq280pt026n2unzkxyeqeq0u/tavernboard.QuestStatus}","Value":""}]},{"FuncName":"QuestCount","Params":null,"Results":[{"Name":".res.0","Type":"uint","Value":""}]},{"FuncName":"Renown","Params":[{"Name":"addr","Type":"string","Value":""}],"Results":[{"Name":".res.0","Type":"uint","Value":""}]},{"FuncName":"Leaderboard","Params":null,"Results":[{"Name":".res.0","Type":"[]gno.land/r/g100nmpspghe9ezlvq280pt026n2unzkxyeqeq0u/tavernboard.RenownEntry","Value":""}]},{"FuncName":"Render","Params":[{"Name":".arg_0","Type":"string","Value":""}],"Results":[{"Name":".res.0","Type":"string","Value":""}]}]
+[
+  {
+    "FuncName": "PostQuest",
+    "Params": [
+      {
+        "Name": "cur",
+        "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+        "Value": ""
+      },
+      { "Name": "title", "Type": "string", "Value": "" },
+      { "Name": "description", "Type": "string", "Value": "" },
+      { "Name": "rewardNote", "Type": "string", "Value": "" }
+    ],
+    "Results": [{ "Name": ".res.0", "Type": "uint", "Value": "" }]
+  },
+  {
+    "FuncName": "AcceptQuest",
+    "Params": [
+      {
+        "Name": "cur",
+        "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+        "Value": ""
+      },
+      { "Name": "id", "Type": "uint", "Value": "" }
+    ],
+    "Results": null
+  },
+  {
+    "FuncName": "CompleteQuest",
+    "Params": [
+      {
+        "Name": "cur",
+        "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+        "Value": ""
+      },
+      { "Name": "id", "Type": "uint", "Value": "" }
+    ],
+    "Results": null
+  },
+  {
+    "FuncName": "CancelQuest",
+    "Params": [
+      {
+        "Name": "cur",
+        "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+        "Value": ""
+      },
+      { "Name": "id", "Type": "uint", "Value": "" }
+    ],
+    "Results": null
+  },
+  {
+    "FuncName": "AbandonQuest",
+    "Params": [
+      {
+        "Name": "cur",
+        "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+        "Value": ""
+      },
+      { "Name": "id", "Type": "uint", "Value": "" }
+    ],
+    "Results": null
+  },
+  {
+    "FuncName": "GetQuest",
+    "Params": [{ "Name": "id", "Type": "uint", "Value": "" }],
+    "Results": [
+      {
+        "Name": ".res.0",
+        "Type": "struct{ID uint; Title string; Description string; RewardNote string; Poster .uverse.address; Acceptor .uverse.address; Status gno.land/r/g100nmpspghe9ezlvq280pt026n2unzkxyeqeq0u/tavernboard.QuestStatus}",
+        "Value": ""
+      }
+    ]
+  },
+  {
+    "FuncName": "QuestCount",
+    "Params": null,
+    "Results": [{ "Name": ".res.0", "Type": "uint", "Value": "" }]
+  },
+  {
+    "FuncName": "Renown",
+    "Params": [{ "Name": "addr", "Type": "string", "Value": "" }],
+    "Results": [{ "Name": ".res.0", "Type": "uint", "Value": "" }]
+  },
+  {
+    "FuncName": "Leaderboard",
+    "Params": null,
+    "Results": [
+      {
+        "Name": ".res.0",
+        "Type": "[]gno.land/r/g100nmpspghe9ezlvq280pt026n2unzkxyeqeq0u/tavernboard.RenownEntry",
+        "Value": ""
+      }
+    ]
+  },
+  {
+    "FuncName": "Render",
+    "Params": [{ "Name": ".arg_0", "Type": "string", "Value": "" }],
+    "Results": [{ "Name": ".res.0", "Type": "string", "Value": "" }]
+  }
+]

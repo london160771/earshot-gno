@@ -131,6 +131,23 @@ describe('Pay journeys (PRD §22, INV-2)', () => {
     expect(screen.getByTestId('action-state').textContent).toBe('Refused. Nothing was sent.');
   });
 
+  it('a new command while Adena is open does not start a second action', async () => {
+    chain();
+    const adena = createFakeAdena({ contract: () => new Promise(() => {}) });
+    const { user } = await connectedPay(adena);
+    await say(user, 'send 1 GNOT to mum');
+    await gap();
+    await say(user, 'confirm');
+    await gap();
+    await say(user, 'confirm');
+    await say(user, 'send 2 GNOT to mum');
+    expect(polite()).toBe('Adena is still open. Approve or reject it there first.');
+    await user.keyboard('{Escape}');
+    await settle();
+    expect(screen.getByTestId('action-state').textContent).toBe('Waiting for Adena.');
+    expect(adena.DoContract).toHaveBeenCalledTimes(1);
+  });
+
   it('rejecting in Adena is spoken plainly', async () => {
     chain();
     const adena = createFakeAdena({

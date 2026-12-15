@@ -15,6 +15,8 @@ const NOTHING_SENT = 'Nothing was sent.';
 const CONFIRMED_ONCE = 'Confirmed once. Say confirm or press Enter again to sign.';
 const ADENA_OPEN = 'Adena is open. Check it and approve. Do not edit anything in Adena.';
 const TOO_FAST = 'Wait a moment, then confirm again.';
+const STILL_SIGNING = 'Adena is still open. Approve or reject it there first.';
+const BUSY_STATES = new Set(['SIGNING', 'SUBMITTED']);
 
 function spelledEnding(hash) {
   return hash.slice(-HASH_ENDING).split('').join(' ');
@@ -42,6 +44,7 @@ export function useAction({ announce, account, signer = adena, onDone }) {
 
   const start = useCallback(
     (request) => {
+      if (BUSY_STATES.has(ref.current?.state)) return announce(STILL_SIGNING);
       ref.current = createAction(Date.now());
       apply({ type: 'READ_BACK', request });
       announce(request.readBack);
@@ -78,8 +81,7 @@ export function useAction({ announce, account, signer = adena, onDone }) {
 
   const cancel = useCallback(() => {
     const current = ref.current;
-    if (!isActive(current) || current.state === 'SIGNING' || current.state === 'SUBMITTED')
-      return false;
+    if (!isActive(current) || BUSY_STATES.has(current.state)) return false;
     apply({ type: 'CANCEL' });
     announce(`Cancelled. ${NOTHING_SENT}`);
     return true;
