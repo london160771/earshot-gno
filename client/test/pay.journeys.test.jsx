@@ -230,7 +230,7 @@ describe('Pay journeys (PRD §22, INV-2)', () => {
     const { user, adena } = await connectedPay();
     await say(user, 'pay request 4');
     expect(assertive()).toBe(
-      'That request is not yours, or it is already paid. Say requests to hear yours.',
+      'That request is not yours, or it is already paid or declined. Say requests to hear yours.',
     );
     expect(adena.DoContract).not.toHaveBeenCalled();
   });

@@ -3,6 +3,7 @@ import { ScreenHeading } from '../components/ScreenHeading.jsx';
 import { ThemeSwitch } from '../components/ThemeSwitch.jsx';
 import { ShortcutList } from '../components/ShortcutList.jsx';
 import { SPEECH_MODES } from '../core/speechModes.js';
+import { NetworkSwitch } from '../gno/components/NetworkSwitch.jsx';
 
 const MODE_OPTIONS = [
   {
@@ -44,6 +45,7 @@ export function SettingsScreen() {
         ))}
       </fieldset>
       <ThemeSwitch />
+      <NetworkSwitch />
       <h2>Spending limit</h2>
       <p data-testid="daily-cap">Daily cap: not available yet. Every send is confirmed in Adena.</p>
       <h2>Keyboard shortcuts</h2>

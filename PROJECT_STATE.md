@@ -4,15 +4,15 @@
 > Update at the end of every phase, before committing. Only write what was verified — never what "should" work.
 > If this file and the repo disagree, the repo wins. Fix this file.
 
-**Last updated:** 2026-12-15 WAT · **By:** Claude (Phase 3) · **Commit:** see §10
+**Last updated:** 2026-12-15 WAT · **By:** Claude (Phase 7 mainnet prep) · **Commit:** see §10
 
 ---
 
 ## 1. Right now
 
-- **Active phase:** Rough entry (waiting on Adesope: M2, M5, M6a, M4, M8). Phase 7 (mainnet) needs M9.
-- **Status:** Phases 0–5 built (see build log). Realm ready to deploy; waiting on Adesope for M2, M5, M4, then M6a/M6b (not blocking the build).
-- **Next step:** Adesope: M2 → M5 → M6a (take a quest) → M4 → M6b → M8 (record + submit). When the realm path arrives, set it as the default in `client/src/gno/networks.js` and add the links to the README.
+- **Active phase:** Phase 7 — mainnet. Rough entry submitted (M8, 15 Dec ~10:30 PM WAT).
+- **Status:** Realm fixes R1–R3 done and tested; `/deploy` can target mainnet. Waiting on M9 (free mainnet GNOT expected ~1 PM Wed 16 Dec if screening passed, then deploy).
+- **Next step:** Adesope: M9. Then the agent sets the mainnet realm path in `client/src/gno/networks.js` (this turns on the Settings network switch), checks it on chain, and fills the README / REAL_VS_MOCKED mainnet links.
 - **Blocked by:** nothing.
 
 ## 2. Phase tracker
@@ -27,7 +27,7 @@
 | Rough entry (Tue 10 PM WAT) | Docs ready; waiting on M2, M5, M4, M6a, M8 | 2026-12-15 | see §10 | B done |
 | 5 — More apps + @names | Built; Journey D on testnet is manual | 2026-12-15 | see §10 | — |
 | 6 — Daily cap with a session key | Skipped (Adesope's choice) | 2026-12-15 | see §10 | — |
-| 7 — Mainnet, docs, video, final entry | Not started | | | C |
+| 7 — Mainnet, docs, video, final entry | Realm fixes R1–R3 + mainnet-ready client done; deploy is M9 | 2026-12-15 | see §10 | C (before M9) |
 
 Never mark a phase Done until its PRD acceptance criteria pass.
 
@@ -35,8 +35,8 @@ Never mark a phase Done until its PRD acceptance criteria pass.
 
 | Check | Command | Result | Date |
 |---|---|---|---|
-| Full gate (app) | `npm run verify` | exit 0; lint clean; 334 tests passed; build OK | 2026-12-15 |
-| Realm tests | `npm run test:realm` | exit 0; 8 tests pass (gno master 9f71d6e); `gno lint` clean | 2026-12-15 |
+| Full gate (app) | `npm run verify` | exit 0; lint clean; 343 tests passed; build OK | 2026-12-15 |
+| Realm tests | `npm run test:realm` | exit 0; 12 tests pass (gno master 62954e819); `gno lint` and `gno fmt -diff` clean | 2026-12-15 |
 | UI at 390px | screenshot | `/gate` and `/apps` at 390px in headless Chromium, live testnet data | 2026-12-15 |
 | Fixtures (PRD §19) | `npm test` | quest board render → speech snapshot; qfuncs + qdoc → menu snapshot; both pass | 2026-12-15 |
 
@@ -85,7 +85,8 @@ See `REAL_VS_MOCKED.md`. Short version: nothing is built or deployed yet.
 - CSS still has some rules for removed Solana panels; harmless, to prune.
 - Adena pop-up shows raw ugnot and has a mouse-only "Hold" button after edits (from its source code, not a live test).
 - Not tested with blind users.
-- Review 2026-12-15 (`docs/reviews/2026-12-15-wallet-security.md`): realm items R1–R3 are open: planned for mainnet prep (PRD §27 Phase 7), before M9. C1 fixed.
+- Review 2026-12-15 (`docs/reviews/2026-12-15-wallet-security.md`): R1–R3 and C1 fixed. C2, C3 open (low). The testnet realm is the older build (no request cap, no `DeclineRequest`); paths are permanent, so only mainnet gets the fixes.
+- Mainnet has no Tavern quest board or Tavern Bets (checked `vm/qpaths` on gnoland-1, 15 Dec), so on mainnet the app list is Earshot and Gno names only.
 
 ## 9. Handoff notes (for the next agent or model)
 
@@ -99,6 +100,7 @@ See `REAL_VS_MOCKED.md`. Short version: nothing is built or deployed yet.
 
 Newest first. One line per phase or meaningful change.
 
+- **2026-12-15 Phase 7 mainnet prep** — Realm: at most 20 open requests per person (`INBOX_FULL`) and one open request per asker (`ALREADY_ASKED`); new `DeclineRequest(id)` lets the person asked clear one (tells the asker, frees the slot); `AddContact`, `RemoveContact`, `Ask`, `DeclineRequest` refuse any attached coin (`NO_GNOT_HERE`); `Send` / `PayRequest` refuse any coin but ugnot (`ONLY_UGNOT`). New codes spoken (errors.js), PRD §11/§14 updated. Client: `/deploy` has a testnet / mainnet picker (switches Adena to the chosen chain); Settings shows a network switch once both networks have a realm path (stored in this browser, reloads); `VITE_EARSHOT_REALM_PATH` only overrides the build's default network. Checked live: gnoland-1 runs v1.0.0-rc.0 like onyx-1, uses the same `chain/runtime` imports, `r/sys/users.ResolveName` answers in the same format, address namespaces (`gno.land/r/g1…/…`) are deployable, storage price 100 ugnot/byte on both. Tests: `npm run test:realm` exit 0 (12 tests: decline, per-asker cap, inbox cap of 20, stray coins), `npm run verify` exit 0 (343 tests, incl. deploy-to-mainnet and network choice).
 - **2026-12-15 Fix: request note after the amount** — Adesope chose to fix review item C1 now. Paying a request reads "…, sending N GNOT" before the asker's note, labelled "Their note, written by <name>", so a note can't pose as the amount. PRD §11 INV-4 updated; realm fixes R1–R3 added to PRD §27 Phase 7. `npm run verify` exit 0, 334 tests.
 - **2026-12-15 Wallet on every page + review** — (commit `b1efe99`) Adesope asked to confirm the wallet stays connected on all pages and for a general and security review. The connection already lived above the pages; now it also survives a reload (remembered until Disconnect, restored with `GetAccount`, no Adena prompt), follows an account or network switch in Adena (`On('changedAccount'/'changedNetwork')`, cancels anything waiting), and signing fails closed with the new `wallet_changed` code if Adena's address differs from the read-back's. Tests: `walletSession.test.jsx` (every page, reload, disconnect, switch before sign, switch event) + Adena unit tests. `npm run verify` exit 0, 333 tests. Findings in `docs/reviews/2026-12-15-wallet-security.md`.
 - **2026-12-15 Phase 3 verified on testnet** — Adesope saved `mum` and sent 1 GNOT by voice. Hashes found on chain by scanning blocks for his address (AddContact `a295af7a8dd55975f0e0f7c1faaa229c81757ba30c47a40352f20249f71b4f05`, Send `f6c673afca061c526da3b2891ac2b2e042ba3d0f972a7883d985a975f6b88b9e`); the realm page reads it back. Sidebar scrollbar hidden (it showed at his zoom).
@@ -156,7 +158,14 @@ Planned list: `ROADMAP.md` §5. Open now:
   4. Listen to the read-back. Press Enter, then Enter again. Approve in Adena without editing.
   5. Send me: the transaction hash shown under "Hear it back" (or the exact words Earshot said if it fails).
   6. Then Act 3 is ready to record.
-- [ ] **M8 — Rough entry** (after M5 and M6a; before Tue 10:00 PM WAT). Record a short screen video of `/try`: press A, open quest board, P, D (and Act 3 if M6a worked). Submit the DoraHacks BUIDL with the repo link, the Vercel link and the video. I'll write the short description text for you when you're ready.
+- [ ] **M9 — Deploy the realm to Gno mainnet** (after free mainnet GNOT arrives; before Thu 8 PM WAT). Guide:
+  1. Check your address has GNOT on Gno mainnet (`gnoland-1`). The code costs about 1 GNOT in storage (100 ugnot per byte), plus a fee; having 5 GNOT leaves a safe margin. The deploy page asks Adena to switch to mainnet for you.
+  2. Open https://earshot-gnoo.vercel.app/deploy in Chrome.
+  3. Under **Deploy to**, pick **Gno mainnet (gnoland-1)**.
+  4. Click **Connect Adena** and approve. Check the package path is `gno.land/r/g189gpd7jqkqeac9p44y74n8rr7nlrvufc4uy92s/earshot`.
+  5. Click **Deploy to Gno mainnet**. Adena opens. Do not edit anything. Click **Approve**. This path is permanent.
+  6. Send me: the **Transaction hash** shown on the page (or the exact error text).
+- [x] **M8 — Rough entry** (submitted 15 Dec) (after M5 and M6a; before Tue 10:00 PM WAT). Record a short screen video of `/try`: press A, open quest board, P, D (and Act 3 if M6a worked). Submit the DoraHacks BUIDL with the repo link, the Vercel link and the video. I'll write the short description text for you when you're ready.
 - [x] **M6b — First voice payment on testnet.** Done 2026-12-15: AddContact `mum` tx `a295af7a8dd55975f0e0f7c1faaa229c81757ba30c47a40352f20249f71b4f05` (height 1880831), Send 1 GNOT to mum tx `f6c673afca061c526da3b2891ac2b2e042ba3d0f972a7883d985a975f6b88b9e` (height 1881582, no error). Realm page for the owner reads "You sent 1 GNOT to mum." **Acts 4–5 ready to record** (Act 5's request flow still unrun live).
 - ~~M6b guide~~ (after M4; gives the Phase 3 tx hashes and Acts 4–5).
   1. In Adena, click your account name, then **Add account** to make a second account (call it Mum). Copy its `g1…` address. Switch back to your first account.

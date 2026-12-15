@@ -202,8 +202,12 @@ The approved story is in `STORY.md` (README uses it as is). Short version:
 | `NO_AMOUNT` (realm) | Send with zero GNOT | no | "Say an amount." |
 | `WRONG_AMOUNT` (realm) | Request paid with a different amount | no | "Pay the amount asked." |
 | `NAME_DOES_NOT_MATCH_ASKER` (realm) | Paying a request under the wrong contact | no | "Say who asked." |
-| `NOT_YOURS_OR_PAID` (realm) | Request isn't to you or already paid | no | "Say requests to hear yours." |
+| `NOT_YOURS_OR_PAID` (realm) | Request isn't to you, or already paid or declined | no | "Say requests to hear yours." |
 | `NO_REQUEST` (realm) | Bad request number | no | "Say requests." |
+| `ALREADY_ASKED` (realm) | You already have an open request with that person | no | "Wait until they pay it or decline it." |
+| `INBOX_FULL` (realm) | That person already has `MaxOpenRequests` (20) open requests | no | "Try again later." |
+| `NO_GNOT_HERE` (realm) | Coins attached to `AddContact`, `RemoveContact`, `Ask` or `DeclineRequest` | no | "Try again with no GNOT." |
+| `ONLY_UGNOT` (realm) | A coin other than ugnot attached to `Send` or `PayRequest` | no | "Send GNOT only." |
 | `BAD_ADDRESS` (realm) | Contact address not a valid Gno address | no | "Say the address again." |
 | `BAD_AMOUNT` (realm) | Ask for zero or less | no | "Say an amount above zero." |
 | `USER_CALLS_ONLY` (realm) | Money function called by another realm or a run script | no | "Call it from your wallet." |
@@ -289,17 +293,18 @@ Pure function in `client/src/gno/speak/`, unit-tested:
 
 ## 14. Data model and chain contract
 
-**Realm `earshot` state (multi-user, keyed by address):** `books[address][name] → {Name, Addr, AddedAt}`; `requests[id] → {ID, From, To, Amount, Note, Paid}` plus `inbox[address] → []id` and `sent[address] → []id`; `history[address] → []string` (newest 50 kept, INV-12). Render never loops over all users. Start from `docs/reference/gate6/earshot.gno` (passed locally Dec 14).
+**Realm `earshot` state (multi-user, keyed by address):** `books[address][name] → {Name, Addr, AddedAt}`; `requests[id] → {ID, From, To, Amount, Note, Paid, Declined}` plus `inbox[address] → []id` and `sent[address] → []id`; `history[address] → []string` (newest 50 kept, INV-12). Render never loops over all users. Start from `docs/reference/gate6/earshot.gno` (passed locally Dec 14).
 
 **Realm functions:**
 
 | Function | Args | Sends GNOT | Refuses with |
 |---|---|---|---|
-| `AddContact(cur realm, name string, addr address)` | name, address | no | `BAD_NAME`, `NAME_TAKEN`, `BAD_ADDRESS` |
-| `RemoveContact(cur realm, name string)` | name | no | `UNKNOWN_CONTACT` |
-| `Send(cur realm, name string)` | name | yes (attached) | `UNKNOWN_CONTACT`, `NEW_CONTACT_WAIT`, `NO_AMOUNT`, `USER_CALLS_ONLY` |
-| `Ask(cur realm, name string, amount int64, note string)` | name, ugnot, note | no | `UNKNOWN_CONTACT`, `BAD_AMOUNT` |
-| `PayRequest(cur realm, id int, name string)` | id, asker's contact name | yes (exact) | `NO_REQUEST`, `NOT_YOURS_OR_PAID`, `NAME_DOES_NOT_MATCH_ASKER`, `NEW_CONTACT_WAIT`, `WRONG_AMOUNT`, `USER_CALLS_ONLY` |
+| `AddContact(cur realm, name string, addr address)` | name, address | no | `BAD_NAME`, `NAME_TAKEN`, `BAD_ADDRESS`, `NO_GNOT_HERE` |
+| `RemoveContact(cur realm, name string)` | name | no | `UNKNOWN_CONTACT`, `NO_GNOT_HERE` |
+| `Send(cur realm, name string)` | name | yes (attached) | `UNKNOWN_CONTACT`, `NEW_CONTACT_WAIT`, `NO_AMOUNT`, `ONLY_UGNOT`, `USER_CALLS_ONLY` |
+| `Ask(cur realm, name string, amount int64, note string)` | name, ugnot, note | no | `UNKNOWN_CONTACT`, `BAD_AMOUNT`, `ALREADY_ASKED`, `INBOX_FULL`, `NO_GNOT_HERE` |
+| `PayRequest(cur realm, id int, name string)` | id, asker's contact name | yes (exact) | `NO_REQUEST`, `NOT_YOURS_OR_PAID`, `NAME_DOES_NOT_MATCH_ASKER`, `NEW_CONTACT_WAIT`, `WRONG_AMOUNT`, `ONLY_UGNOT`, `USER_CALLS_ONLY` |
+| `DeclineRequest(cur realm, id int)` | id | no | `NO_REQUEST`, `NOT_YOURS_OR_PAID`, `NO_GNOT_HERE` |
 | `ContactList(addr address) string` (read, not crossing) | address | — | — (one line per contact: name, address, saved-at block, payable-from block, tab-separated) |
 | `OpenRequests(addr address) string` (read, not crossing) | address | — | — (one line per unpaid request to that address: id, asker, ugnot, note, tab-separated) |
 | `Render(path string)` | "" → intro page (what Earshot is, how many people use it); an address → that person's contacts count, open requests and last lines | — | — |
@@ -307,6 +312,8 @@ Pure function in `client/src/gno/speak/`, unit-tested:
 Doc comments on every exported function are plain English, because Earshot reads them aloud as its own menu (`vm/qdoc`).
 
 Phase 1 notes (built and tested 2026-12-15): `NewContactWait = 150` blocks (Gate 0 item 4). Direct-call guard is `cur.Previous().IsUserCall()` (not `IsUser()`, which admits `maketx run` scripts that can consume the attached coins first; see gno `docs/resources/effective-gno.md`). Contact names: lower case, 1–30 of `a-z 0-9 space - _ .`. Notes: up to 80 characters, markdown characters replaced by spaces. Paid requests leave the per-address inbox. Page lines name the other person by the name you saved, else "address ending xxxx". The client reads contacts and open requests with `vm/qeval` on `ContactList` / `OpenRequests`.
+
+Mainnet prep (2026-12-15, review R1–R3): at most `MaxOpenRequests = 20` open requests per recipient and one open request per asker–recipient pair (`INBOX_FULL`, `ALREADY_ASKED`); the recipient can turn a request down with `DeclineRequest`, which frees the slot and tells the asker. Calls that send nothing refuse any attached coin (`NO_GNOT_HERE`); `Send` / `PayRequest` refuse any coin but ugnot (`ONLY_UGNOT`). `DeclineRequest` reaches the voice menu through its doc comment like every other function.
 
 **RPC queries used (confirm exact formats in Gate 0):** `vm/qrender` (data `pkgpath:path`), `vm/qfuncs` (data `pkgpath`), `vm/qdoc` (data `pkgpath`), `vm/qeval` (e.g. resolve a name in `r/sys/users`), `bank/balances/<address>`.
 

@@ -9,10 +9,17 @@ const TABLE = Object.freeze({
   WRONG_AMOUNT: ['That is not the amount asked.', 'Pay the amount asked.'],
   NAME_DOES_NOT_MATCH_ASKER: ['That contact did not send this request.', 'Say who asked.'],
   NOT_YOURS_OR_PAID: [
-    'That request is not yours, or it is already paid.',
+    'That request is not yours, or it is already paid or declined.',
     'Say requests to hear yours.',
   ],
   NO_REQUEST: ['There is no request with that number.', 'Say requests.'],
+  ALREADY_ASKED: [
+    'You already have a request waiting with that person.',
+    'Wait until they pay it or decline it.',
+  ],
+  INBOX_FULL: ['That person has too many requests waiting.', 'Try again later.'],
+  NO_GNOT_HERE: ['This action does not take GNOT. Nothing was sent.', 'Try again with no GNOT.'],
+  ONLY_UGNOT: ['Only GNOT can be sent. Nothing was sent.', 'Send GNOT only.'],
   USER_CALLS_ONLY: ['Only a person can call this, not another app.', 'Call it from your wallet.'],
   rpc_unavailable: ['Earshot could not reach the Gno network.', 'Try again in a moment.'],
   wallet_not_connected: ['Adena is not connected.', 'Press K to connect Adena.'],

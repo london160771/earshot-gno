@@ -94,6 +94,7 @@ func TestHappyPathsAndRefusals(cur realm, t *testing.T) {
 	withGnot(2_500_000)
 	refused(t, "NOT_YOURS_OR_PAID", func() { earshot.PayRequest(cross(cur), id, "mum") })
 
+	testing.SetOriginSend(chain.Coins{})
 	earshot.RemoveContact(cross(cur), "support")
 	refused(t, "UNKNOWN_CONTACT", func() { earshot.RemoveContact(cross(cur), "support") })
 	withGnot(1_000_000)
@@ -206,6 +207,7 @@ func TestThreeUsersOwnData(cur realm, t *testing.T) {
 	testing.SetOriginSend(chain.Coins{})
 	withGnot(1_000_000)
 	refused(t, "NOT_YOURS_OR_PAID", func() { earshot.PayRequest(cross(cur), id, "ann") })
+	testing.SetOriginSend(chain.Coins{})
 	refused(t, "UNKNOWN_CONTACT", func() { earshot.RemoveContact(cross(cur), "nobody") })
 
 	testing.SetRealm(testing.NewUserRealm(ann))

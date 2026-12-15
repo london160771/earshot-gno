@@ -13,13 +13,13 @@ Gaps found and fixed:
 | W1 | High | If you switched account in Adena after connecting, Earshot kept the old address. A read-back built from one account's contacts could be signed by another account. | Sign checks `GetAccount` right before `DoContract`; a different address fails closed with `wallet_changed`. Earshot also listens to Adena's `changedAccount` / `changedNetwork` and follows the switch, cancelling anything waiting. |
 | W2 | Medium | A page reload lost the connection. | Earshot remembers you connected (until Disconnect) and restores the address silently with `GetAccount`. No new Adena prompt. |
 
-## Realm (open — planned for mainnet prep, PRD §27 Phase 7, before M9)
+## Realm (fixed in mainnet prep, PRD §27 Phase 7, before M9)
 
 | # | Severity | Finding | Suggested fix |
 |---|---|---|---|
-| R1 | Medium | Anyone can save you as a contact and `Ask` you without limit. Your inbox grows without bound, and `OpenRequests`, your page and `PayRequest` loop over it, so gas grows. Asks also fill your 50-line history and push real lines out. | Cap open requests per recipient (for example 20) and one open request per asker; refuse with a new code. |
-| R2 | Low | GNOT sent with `AddContact`, `RemoveContact` or `Ask` stays in the realm. Earshot never sends any, but other callers could. | Panic if `OriginSend` is not zero in those functions. |
-| R3 | Low | Coins other than ugnot sent with `Send` / `PayRequest` stay in the realm. | Refuse any other denomination. |
+| R1 | Medium | Anyone can save you as a contact and `Ask` you without limit. Your inbox grows without bound, and `OpenRequests`, your page and `PayRequest` loop over it, so gas grows. Asks also fill your 50-line history and push real lines out. | **Fixed:** at most 20 open requests per person (`INBOX_FULL`) and one per asker (`ALREADY_ASKED`). New `DeclineRequest` lets you clear a request, which frees the slot. Still possible: many different addresses can each ask once; each pays its own gas and storage. |
+| R2 | Low | GNOT sent with `AddContact`, `RemoveContact` or `Ask` stays in the realm. Earshot never sends any, but other callers could. | **Fixed:** these and `DeclineRequest` refuse any attached coin (`NO_GNOT_HERE`). |
+| R3 | Low | Coins other than ugnot sent with `Send` / `PayRequest` stay in the realm. | **Fixed:** `ONLY_UGNOT`. |
 
 ## Client
 

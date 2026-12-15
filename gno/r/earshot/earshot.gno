@@ -20,6 +20,10 @@ const NewContactWait = 150
 // MaxHistory is how many lines of history are kept for each person.
 const MaxHistory = 50
 
+// MaxOpenRequests is how many unpaid requests one person can have waiting.
+// Each asker can have only one open request with the same person.
+const MaxOpenRequests = 20
+
 const (
 	maxNameLen  = 30
 	maxNoteLen  = 80
@@ -35,12 +39,13 @@ type Contact struct {
 }
 
 type Request struct {
-	ID     int
-	From   address
-	To     address
-	Amount int64
-	Note   string
-	Paid   bool
+	ID       int
+	From     address
+	To       address
+	Amount   int64
+	Note     string
+	Paid     bool
+	Declined bool
 }
 
 var (
@@ -56,6 +61,7 @@ var (
 // It can't be paid until a short wait has passed, so a scammer can't be
 // added and paid at once.
 func AddContact(cur realm, name string, addr address) {
+	refuseCoins()
 	me := cur.Previous().Address()
 	n := cleanName(name)
 	if !addr.IsValid() {
@@ -75,6 +81,7 @@ func AddContact(cur realm, name string, addr address) {
 
 // RemoveContact deletes a name from your own contacts.
 func RemoveContact(cur realm, name string) {
+	refuseCoins()
 	me := cur.Previous().Address()
 	n := cleanName(name)
 	c := books[me][n]
@@ -103,8 +110,10 @@ func Send(cur realm, name string) {
 }
 
 // Ask sends a payment request to one of your saved contacts. The amount is
-// in ugnot: one GNOT is 1000000 ugnot.
+// in ugnot: one GNOT is 1000000 ugnot. You can have one open request with
+// each person, and each person can have only a few waiting at once.
 func Ask(cur realm, name string, amount int64, note string) int {
+	refuseCoins()
 	me := cur.Previous().Address()
 	c := books[me][cleanName(name)]
 	if c == nil {
@@ -112,6 +121,14 @@ func Ask(cur realm, name string, amount int64, note string) int {
 	}
 	if amount <= 0 {
 		panic("BAD_AMOUNT")
+	}
+	for _, other := range inbox[c.Addr] {
+		if requests[other-1].From == me {
+			panic("ALREADY_ASKED")
+		}
+	}
+	if len(inbox[c.Addr]) >= MaxOpenRequests {
+		panic("INBOX_FULL")
 	}
 	r := &Request{ID: len(requests) + 1, From: me, To: c.Addr, Amount: amount, Note: cleanNote(note)}
 	requests = append(requests, r)
@@ -131,7 +148,7 @@ func PayRequest(cur realm, id int, name string) {
 		panic("NO_REQUEST")
 	}
 	r := requests[id-1]
-	if r.To != me || r.Paid {
+	if r.To != me || r.Paid || r.Declined {
 		panic("NOT_YOURS_OR_PAID")
 	}
 	c := books[me][cleanName(name)]
@@ -148,6 +165,25 @@ func PayRequest(cur realm, id int, name string) {
 	idText := strconv.Itoa(r.ID)
 	say(me, "You paid request "+idText+": "+gnot(r.Amount)+" to "+c.Name+forNote(r.Note)+".")
 	say(c.Addr, capitalize(who(c.Addr, me))+" paid your request "+idText+": "+gnot(r.Amount)+forNote(r.Note)+".")
+}
+
+// DeclineRequest turns down a request sent to you, so it stops waiting and
+// the asker can ask again. Nothing is paid.
+func DeclineRequest(cur realm, id int) {
+	refuseCoins()
+	me := cur.Previous().Address()
+	if id < 1 || id > len(requests) {
+		panic("NO_REQUEST")
+	}
+	r := requests[id-1]
+	if r.To != me || r.Paid || r.Declined {
+		panic("NOT_YOURS_OR_PAID")
+	}
+	r.Declined = true
+	dropFromInbox(me, r.ID)
+	idText := strconv.Itoa(r.ID)
+	say(me, "You declined request "+idText+" from "+who(me, r.From)+".")
+	say(r.From, capitalize(who(r.From, me))+" declined your request "+idText+".")
 }
 
 // ContactList gives one line per saved contact of an address:
@@ -253,7 +289,21 @@ func payableContact(me address, name string) *Contact {
 }
 
 func attachedUgnot() int64 {
-	return unsafe.OriginSend().AmountOf("ugnot")
+	sent := unsafe.OriginSend()
+	for _, coin := range sent {
+		if coin.Denom != "ugnot" && coin.Amount != 0 {
+			panic("ONLY_UGNOT")
+		}
+	}
+	return sent.AmountOf("ugnot")
+}
+
+func refuseCoins() {
+	for _, coin := range unsafe.OriginSend() {
+		if coin.Amount != 0 {
+			panic("NO_GNOT_HERE")
+		}
+	}
 }
 
 func transfer(cur realm, to address, amount int64) {

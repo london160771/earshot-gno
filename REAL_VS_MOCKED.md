@@ -6,7 +6,7 @@ Status: 2026-12-15, testnet build. Phases 0–5 built and tested with a fake Ade
 
 | Part | Real or mocked | Proof |
 |---|---|---|
-| Earshot realm (contacts, new-contact wait, requests, page) | Real, deployed on testnet; passes `gno test` | Testnet `gno.land/r/g189gpd7jqkqeac9p44y74n8rr7nlrvufc4uy92s/earshot`, tx `c04074cb4fa800d8e7c7774688414ead40388927d477d0ae4277e168ef8dee35` (height 1880395) · [mainnet path + tx] |
+| Earshot realm (contacts, new-contact wait, requests, page) | Real, deployed on testnet; passes `gno test` | Testnet `gno.land/r/g189gpd7jqkqeac9p44y74n8rr7nlrvufc4uy92s/earshot`, tx `c04074cb4fa800d8e7c7774688414ead40388927d477d0ae4277e168ef8dee35` (height 1880395) · [mainnet path + tx]. The testnet realm predates the request cap and `DeclineRequest` (review R1–R3); the mainnet deploy will include them. |
 | Each user's own data, keyed by their address | Real in the realm tests (three users); on chain once deployed | [two wallets' tx hashes] |
 | App pages read aloud (`vm/qrender`) | Real chain data | Quest board read live from testnet in a browser, 2026-12-15 (`PROJECT_STATE.md`) |
 | Spoken action menus (`vm/qfuncs`, `vm/qdoc`) | Real chain data | Quest board menu read live from testnet, 2026-12-15 |
