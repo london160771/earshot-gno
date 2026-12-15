@@ -3,6 +3,7 @@ export const VOICE_EXAMPLE_GROUPS = Object.freeze([
     title: 'Your wallet',
     examples: [
       { say: 'connect adena', intent: 'wallet.connect' },
+      { say: 'disconnect', intent: 'wallet.disconnect' },
       { say: 'read my wallet', intent: 'wallet.read' },
       { say: 'balance', intent: 'wallet.read' },
     ],

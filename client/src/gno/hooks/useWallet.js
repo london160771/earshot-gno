@@ -9,6 +9,8 @@ import { cleanPage } from '../speak/cleanPage.js';
 import { displayGnot, spokenGnot } from '../speak/gnot.js';
 
 const NO_TARGET = 'Connect Adena first. Press K.';
+const DISCONNECTED =
+  'Disconnected. Earshot forgot your address. Press K to connect again. To remove Earshot from Adena too, use Adena connected sites.';
 
 async function readEarshotPage(address) {
   if (!EARSHOT_REALM_PATH) return { sentences: [], missing: true };
@@ -63,6 +65,12 @@ export function useWallet({ announce }) {
 
   const clear = useCallback(() => setWallet(null), []);
 
+  const disconnect = useCallback(() => {
+    setAccount(null);
+    setWallet(null);
+    announce(DISCONNECTED);
+  }, [announce]);
+
   return {
     account,
     connected: Boolean(account),
@@ -70,6 +78,7 @@ export function useWallet({ announce }) {
     wallet,
     balanceText: wallet ? displayGnot(wallet.balance) : '',
     connect,
+    disconnect,
     hear,
     clear,
   };

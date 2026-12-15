@@ -393,6 +393,22 @@
       }
     },
     {
+      "text": "disconnect",
+      "expect": {
+        "status": "ok",
+        "intent": "wallet.disconnect",
+        "slots": {}
+      }
+    },
+    {
+      "text": "disconnect wallet",
+      "expect": {
+        "status": "ok",
+        "intent": "wallet.disconnect",
+        "slots": {}
+      }
+    },
+    {
       "text": "make me rich",
       "expect": {
         "status": "not_understood"

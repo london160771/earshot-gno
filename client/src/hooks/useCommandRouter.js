@@ -67,6 +67,8 @@ export function useCommandRouter({
           return app.hearCurrent();
         case 'wallet.connect':
           return app.tryMode ? announce(TRY_READ_ONLY) : app.wallet.connect();
+        case 'wallet.disconnect':
+          return app.wallet.connected ? app.wallet.disconnect() : announce(NOT_CONNECTED);
         case 'pay.send':
         case 'pay.ask':
         case 'requests.pay':

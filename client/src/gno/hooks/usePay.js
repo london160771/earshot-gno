@@ -84,5 +84,5 @@ export function usePay({ announce, account, start }) {
     [refresh, announce, start, sayError],
   );
 
-  return { data, refresh, run };
+  return { data: account ? data : null, refresh, run };
 }

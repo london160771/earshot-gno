@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { App } from '../src/App.jsx';
@@ -60,11 +60,47 @@ describe('Listen with Adena (Phase 2)', () => {
     chainFor(ADDRESS);
     const user = userEvent.setup();
     renderAt('/');
-    await user.click(screen.getByRole('button', { name: 'Connect Adena' }));
+    await user.click(screen.getAllByRole('button', { name: 'Connect Adena' })[0]);
     await settle();
     await user.click(screen.getByRole('button', { name: 'Hear wallet' }));
     await settle();
     expect(spokenTexts.at(-1)).toContain('You have 5 GNOT.');
+  });
+
+  it('sidebar connects, shows the address ending, and disconnects', async () => {
+    vi.stubGlobal('adena', createFakeAdena());
+    const user = userEvent.setup();
+    renderAt('/');
+    const sidebar = () => within(document.getElementById('sidebar'));
+    await user.click(sidebar().getByRole('button', { name: 'Connect Adena' }));
+    await settle();
+    expect(sidebar().getByText('dlf5')).toBeTruthy();
+    await user.click(sidebar().getByRole('button', { name: 'Disconnect wallet' }));
+    await settle();
+    expect(spoken()).toBe(
+      'Disconnected. Earshot forgot your address. Press K to connect again. To remove Earshot from Adena too, use Adena connected sites.',
+    );
+    expect(sidebar().getByRole('button', { name: 'Connect Adena' })).toBeTruthy();
+    await user.keyboard('w');
+    await settle();
+    expect(spoken()).toBe('Adena is not connected. Press K to connect Adena.');
+  });
+
+  it('"disconnect" by voice or typing works too', async () => {
+    vi.stubGlobal('adena', createFakeAdena());
+    const user = userEvent.setup();
+    renderAt('/');
+    const field = screen.getByLabelText('Say or type a command');
+    await user.type(field, 'disconnect{Enter}');
+    await settle();
+    expect(spoken()).toBe('Adena is not connected. Press K to connect Adena.');
+    await user.keyboard('{Escape}');
+    await user.click(document.body);
+    await user.keyboard('k');
+    await settle();
+    await user.type(field, 'disconnect wallet{Enter}');
+    await settle();
+    expect(spoken()).toMatch(/^Disconnected\./);
   });
 
   it('switches Adena to the app network', async () => {

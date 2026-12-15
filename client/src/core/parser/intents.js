@@ -50,6 +50,7 @@ export function car(words) {
 export function wallet(words) {
   const text = sentence(words);
   if (/^connect( (adena|my wallet|wallet))?$/.test(text)) return ok('wallet.connect');
+  if (/^disconnect( (adena|my wallet|wallet))?$/.test(text)) return ok('wallet.disconnect');
   if (
     /^((read|hear|check|open) )?(my )?(wallet|balance)$|^(whats|what|what is) in my wallet$|^how much (gnot )?do i have$/.test(
       text,

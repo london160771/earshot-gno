@@ -16,6 +16,7 @@ import { useShortcuts } from './useShortcuts.js';
 import { useSidebar } from './hooks/useSidebar.js';
 import { LogoMark } from './components/LogoMark.jsx';
 import { ThemeSwitch } from './components/ThemeSwitch.jsx';
+import { SidebarWallet } from './gno/components/SidebarWallet.jsx';
 
 const LISTEN_PATH = '/';
 const CAR_PATH = '/car';
@@ -149,6 +150,7 @@ export function Shell({ path, navigate, mode, setMode, rate, setRate }) {
             </button>
           </div>
           <div id="sidebar" className={menuOpen ? 'sidebar is-open' : 'sidebar'} ref={panelRef}>
+            <SidebarWallet />
             <NavBar path={path} navigate={navigate} />
             <div className="sidebar-footer">
               <ThemeSwitch compact />
