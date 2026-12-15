@@ -2,7 +2,7 @@
 
 Stated plainly. The banner always shows the mode: **`REAL · GNO TESTNET`**, **`REAL · GNO MAINNET`** or **`TRY IT · READ-ONLY`**.
 
-Status: 2026-12-15, testnet build. Phases 0–5 built and tested with a fake Adena and fake RPC; reads checked live on testnet. No transaction has been signed with Earshot yet. Update this file at every phase.
+Status: 2026-12-15, testnet build. Phases 0–5 built and tested with a fake Adena and fake RPC; reads checked live on testnet. Two real testnet transactions so far: the realm deploy and a quest taken by voice. Update this file at every phase.
 
 | Part | Real or mocked | Proof |
 |---|---|---|
@@ -11,7 +11,7 @@ Status: 2026-12-15, testnet build. Phases 0–5 built and tested with a fake Ade
 | App pages read aloud (`vm/qrender`) | Real chain data | Quest board read live from testnet in a browser, 2026-12-15 (`PROJECT_STATE.md`) |
 | Spoken action menus (`vm/qfuncs`, `vm/qdoc`) | Real chain data | Quest board menu read live from testnet, 2026-12-15 |
 | Wallet balance | Real chain data | `/try` read a public testnet address live, 2026-12-15 |
-| Adena signing (pay, ask, take a quest) | Real Adena calls; only tested with a fake Adena so far | [tx hashes, manual tasks M6a/M6b] |
+| Adena signing (pay, ask, take a quest) | Real. Take a quest by voice signed on testnet; pay/ask not yet run live | Accept quest 2: `76d09bb1701cafec5230059b3307a9b6beffd1f218b8e4180fc8a920bda05354` · [pay tx, M6b] |
 | Save contacts by @name (`r/sys/users`) | Real chain lookup (`ResolveName`); format checked live on testnet | Gate 0 item 5, PRD §16 |
 | Daily cap with a session key | Not built (Adesope's choice, Dec 15). Session keys are live on both networks, but Earshot doesn't use them; Settings says "not available yet" | PRD §16 |
 | Try it (`/try`) | Real chain reads, no signing | — |

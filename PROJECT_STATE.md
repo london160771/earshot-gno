@@ -23,7 +23,7 @@
 | 1 — Realm on testnet | Done (tests); deploy is M4 | 2026-12-15 | see §10 | A (self-review done) |
 | 2 — Listen + Adena + Try it | Built; live Adena check is manual | 2026-12-15 | see §10 | — |
 | 3 — Pay: contacts, send, ask, requests | Built; testnet run is manual (M3) | 2026-12-15 | see §10 | — |
-| 4 — Voice browser on the quest board | Built; testnet take-quest is manual (M6a) | 2026-12-15 | see §10 | B |
+| 4 — Voice browser on the quest board | Done; quest taken by voice on testnet | 2026-12-15 | see §10 | B |
 | Rough entry (Tue 10 PM WAT) | Docs ready; waiting on M2, M5, M4, M6a, M8 | 2026-12-15 | see §10 | B done |
 | 5 — More apps + @names | Built; Journey D on testnet is manual | 2026-12-15 | see §10 | — |
 | 6 — Daily cap with a session key | Skipped (Adesope's choice) | 2026-12-15 | see §10 | — |
@@ -67,7 +67,7 @@ See `REAL_VS_MOCKED.md`. Short version: nothing is built or deployed yet.
 | Network | Gno testnet (onyx-1) |
 | Testnet realm path | `gno.land/r/g189gpd7jqkqeac9p44y74n8rr7nlrvufc4uy92s/earshot` (tx `c04074cb4fa800d8e7c7774688414ead40388927d477d0ae4277e168ef8dee35`, height 1880395; page reads live) |
 | Mainnet realm path | none yet |
-| Real transactions | none yet |
+| Real transactions | Deploy realm `c04074cb…dee35`; Accept quest 2 by voice `76d09bb1701cafec5230059b3307a9b6beffd1f218b8e4180fc8a920bda05354` |
 
 ## 7. Demo recordings (PRD §22)
 
@@ -98,6 +98,7 @@ See `REAL_VS_MOCKED.md`. Short version: nothing is built or deployed yet.
 
 Newest first. One line per phase or meaningful change.
 
+- **2026-12-15 Phase 4 verified on testnet** — Adesope took quest 2 by voice (tx `76d09bb1701cafec5230059b3307a9b6beffd1f218b8e4180fc8a920bda05354`, height 1880752). Checked on chain: board shows it taken by his address. Phase 4 acceptance met.
 - **2026-12-15 Realm live on testnet** — Adesope deployed `gno.land/r/g189gpd7jqkqeac9p44y74n8rr7nlrvufc4uy92s/earshot` (tx `c04074cb4fa800d8e7c7774688414ead40388927d477d0ae4277e168ef8dee35`). Verified on chain from the cloud. Set as the testnet default realm in `networks.js` (env still overrides). README and REAL_VS_MOCKED links added.
 - **2026-12-15 Deploy fix** — M4 failed in Adena with `/vm.InvalidPkgPathError`. Cause: the package files were not sorted by name; the chain requires it (PRD §16, reproduced with gno's `ValidateMemPackage`). `/deploy` now sends `earshot.gno` then `gnomod.toml`; test asserts sorted order. M2 done: owner address `g189gpd7jqkqeac9p44y74n8rr7nlrvufc4uy92s`.
 - **2026-12-15 Live link** — https://earshot-gnoo.vercel.app checked in headless Chromium at 390px: `/try` opened the quest board and read its menu from testnet; CSP allows the RPC; no console errors. README links added.
@@ -141,7 +142,8 @@ Planned list: `ROADMAP.md` §5. Open now:
   4. Click **Deploy to Gno testnet**. Adena opens. Do not edit anything. Click **Approve**.
   5. Wait for "Deployed". Send me: the **Realm path** and the **Transaction hash** shown on the page (or the exact error text if it fails).
 - [ ] **M3 — Gate 0 items 2 and 3.** Item 2 (Adena signs from our page) is proven by M6 step 3. Item 3 (session keys): only if Adena shows a "session" option somewhere, tell me where; otherwise skip.
-- [ ] **M6a — Take a quest by voice** (needs only M2 and M5; the quest board is already on testnet; gives the Phase 4 tx hash and Act 3).
+- [x] **M6a — Take a quest by voice.** Done 2026-12-15: Accept quest 2 on the Tavern quest board, tx `76d09bb1701cafec5230059b3307a9b6beffd1f218b8e4180fc8a920bda05354` (height 1880752, no error); the board now shows quest #2 taken by `g189gpd7…uy92s`. **Act 3 is ready to record** (the board has no open quests left: post one from a second account first, then take it).
+- ~~M6a guide~~ (needs only M2 and M5; the quest board is already on testnet; gives the Phase 4 tx hash and Act 3).
   1. Open your Vercel link in Chrome, with Adena on **Onyx**. Press K and approve.
   2. In the command box type `open quest board` and press Enter. Then type `what can i do` and press Enter.
   3. Type `number 2` (Accept quest), press Enter. When asked for the quest id, type the number of an **open** quest you hear on the page (on Dec 15 it was quest 2), press Enter.
