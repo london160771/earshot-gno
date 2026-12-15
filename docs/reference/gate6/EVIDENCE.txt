@@ -1,0 +1,42 @@
+Gate 6: Earshot on Gno (voice-first wallet companion realm) local test, 2026-12-14T23:07:57Z
+gno source commit 7bba385 (Dec 13 2026)
+Command: cd gate6 && gno test -v ./gatetest/
+
+=== RUN   TestEarshot
+refused as expected: NEW_CONTACT_WAIT
+refused as expected: UNKNOWN_CONTACT
+refused as expected: WRONG_AMOUNT
+refused as expected: NAME_DOES_NOT_MATCH_ASKER
+refused as expected: NOT_YOURS_OR_PAID
+# Earshot
+
+You have 2 contacts.
+
+You sent 2 point 50 GNOT to mum for groceries.
+
+A contact asks you for 2 point 50 GNOT for groceries. Request 1.
+
+You sent 5 GNOT to mum.
+
+You saved support as a new contact. You can pay support after a short wait.
+
+You saved mum as a new contact. You can pay mum after a short wait.
+
+
+# Earshot
+
+You have 1 contacts.
+
+You received 2 point 50 GNOT.
+
+You saved ada as a new contact. You can pay ada after a short wait.
+
+You received 5 GNOT.
+
+
+--- PASS: TestEarshot (0.01s)
+--- GAS:  9958214
+ok      ./gatetest 	1.28s
+
+Shows: spoken-name contacts; a new contact can't be paid for 50 blocks (scam pause); unknown names refused; send by name forwards the GNOT sent with the call; payment requests paid by number, wrong amount / wrong name / paying twice refused; Render prints plain sentences a screen reader reads top to bottom.
+Not shown: testnet deploy; balance check on the receiver; runtime.AssertOriginCall (left out because the test calls through a test realm, must be added in the real build); Adena signing with a screen reader; session keys (in Gno source since gnokey PR #5614, May 2026, but not checked on testnet or in Adena).
