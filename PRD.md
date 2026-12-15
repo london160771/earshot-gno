@@ -366,6 +366,7 @@ No HTTP API. No database.
 | 2026-12-15 | Story in `STORY.md` is final; add the two researched blind users and the survey | His words: "this is the story we are sticking to, add the 2 researched blind people and the survey though" |
 | 2026-12-15 | Voice browser limited to 3–4 simple apps; GnoSwap out | Testnet check Dec 15 (ideation-2-weird.md) |
 | 2026-12-15 | `r/sys/users` is in the app list read-only: its page is read, its actions are not offered | Live `vm/qdoc` on onyx-1: every crossing function is controller/GovDAO only (RegisterUser needs a whitelisted controller realm; Propose* are GovDAO). `@name` lookups use `ResolveName` via `vm/qeval` (Gate 0 item 5) |
+| 2026-12-15 | Phase 6 skipped for now: no session-key daily cap. Every send is confirmed in Adena; Settings says "Daily cap: not available yet" | Adesope's choice on the decision card, 10:27 UTC. Reason: a spending key in browser storage is a new risk, and the cap is P1 (§16 Gate 0 item 3 evidence kept for later) |
 | 2026-12-15 | Reusing Solana Earshot code is allowed if disclosed | DoraHacks rules: "Projects started before the program can enter if they meet the requirements above"; credit open-source parts |
 | 2026-12-15 | Keep Gno code in `gno/` and `client/src/gno/` for an easy merge later | Coordinator plan, his merge question |
 | 2026-12-15 | Agents never deploy; Adesope deploys the realm and the Vercel project | Standing rule from Solana Earshot |
@@ -380,7 +381,7 @@ No HTTP API. No database.
 | Earshot realm on testnet / mainnet | Real (once deployed) | `REAL · GNO TESTNET` / `REAL · GNO MAINNET` banner |
 | Voice browser reads + menus | Real chain data | same banner |
 | Adena signing | Real | tx hash read back |
-| Session-key daily cap | Real only if Gate 0 item 3 passes; else not available | Settings says "Daily cap: not available on this network" |
+| Session-key daily cap | Real only if Gate 0 item 3 passes; else not available | Settings says "Daily cap: not available yet" |
 | `/try` | Real chain reads, no signing | `TRY IT · READ-ONLY` banner |
 | Blind-user testing | Not done | README honest note |
 

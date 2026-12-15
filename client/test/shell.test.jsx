@@ -96,4 +96,11 @@ describe('app shell', () => {
     const positive = [...document.querySelectorAll('[tabindex]')].filter((el) => el.tabIndex > 0);
     expect(positive).toEqual([]);
   });
+
+  it('Settings says plainly that there is no daily cap yet (PRD §17)', () => {
+    renderAt('/settings');
+    expect(screen.getByTestId('daily-cap').textContent).toBe(
+      'Daily cap: not available yet. Every send is confirmed in Adena.',
+    );
+  });
 });

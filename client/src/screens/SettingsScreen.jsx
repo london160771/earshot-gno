@@ -44,6 +44,8 @@ export function SettingsScreen() {
         ))}
       </fieldset>
       <ThemeSwitch />
+      <h2>Spending limit</h2>
+      <p data-testid="daily-cap">Daily cap: not available yet. Every send is confirmed in Adena.</p>
       <h2>Keyboard shortcuts</h2>
       <ShortcutList />
     </>

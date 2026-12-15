@@ -13,17 +13,16 @@ Status: 2026-12-15, testnet build. Phases 0–5 built and tested with a fake Ade
 | Wallet balance | Real chain data | `/try` read a public testnet address live, 2026-12-15 |
 | Adena signing (pay, ask, take a quest) | Real Adena calls; only tested with a fake Adena so far | [tx hashes, manual tasks M6a/M6b] |
 | Save contacts by @name (`r/sys/users`) | Real chain lookup (`ResolveName`); format checked live on testnet | Gate 0 item 5, PRD §16 |
-| Daily cap with a session key | Not built yet; only if the network accepts session keys | [Gate 0 item 3 result] |
+| Daily cap with a session key | Not built (Adesope's choice, Dec 15). Session keys are live on both networks, but Earshot doesn't use them; Settings says "not available yet" | PRD §16 |
 | Try it (`/try`) | Real chain reads, no signing | — |
 | Testing with blind users | Not done | — |
 
 **Checked (PRD §16 Gate 0):** testnet and mainnet RPC allow calls from a web page (CORS `*`), so no proxy is needed.
 
 **Unchecked right now:**
-- Whether testnet and mainnet accept session-key messages.
 - How the Adena pop-up sounds with NVDA or VoiceOver (checked from its source code only).
 
-**Fallbacks:** if session keys aren't live, every send is confirmed in Adena.
+**Fallbacks:** with no daily cap, every send is confirmed in Adena.
 
 **Not built yet:** see `ROADMAP.md`.
 

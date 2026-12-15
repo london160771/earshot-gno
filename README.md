@@ -24,7 +24,7 @@ Gno is different. It makes four things easy that are hard on other chains:
 
 **People have names.** On Gno you can pay @name instead of reading out 40 random characters. That's easier for everyone, and much safer when you can't see the screen.
 
-**Spending can have a limit.** With an Adena session key, you set a daily cap once, so Earshot doesn't throw a pop-up at you for every small action, and a mistake can never cost more than the cap.
+**Spending can have a limit.** Gno supports session keys with a spend cap enforced by the chain (we checked: they are live on testnet and mainnet). Earshot doesn't use them yet; today every send is confirmed in Adena.
 
 For blind users, that means crypto they can finally use alone. For everyone else, it means a wallet you can talk to while you're cooking, driving or walking.
 
@@ -64,7 +64,7 @@ Sources:
 Earshot started before Gnome Tavern as a voice-first Solana app (also entered in the Long Tail hackathon, repo `london160771/earshot`). This repo is a separate, Gno-only copy.
 
 - **Reused from Solana Earshot:** the speech modes and announcer, voice input, the rule-based command parser, the read-back and confirm-twice flow, keyboard shortcuts, Car mode, Settings and the accessibility tests.
-- **New for Gnome Tavern:** the `earshot` realm (contacts by spoken name, new-contact wait, payment requests, plain-text page), the voice browser for Gno apps (Render pages and on-chain action lists read aloud), Adena connect and signing, Try it, and saving contacts by @name. Planned: the session-key daily cap.
+- **New for Gnome Tavern:** the `earshot` realm (contacts by spoken name, new-contact wait, payment requests, plain-text page), the voice browser for Gno apps (Render pages and on-chain action lists read aloud), Adena connect and signing, Try it, and saving contacts by @name. Not built: the session-key daily cap.
 - **Removed:** everything Solana (wallets, swaps, prices, charts, stocks).
 
 ## How it uses Gno
@@ -76,7 +76,7 @@ Earshot started before Gnome Tavern as a voice-first Solana app (also entered in
 | Action list + notes (`vm/qfuncs`, `vm/qdoc`) | Spoken numbered menu | `client/src/gno/menu/` |
 | `vm/qeval` | Reads your contacts and requests from the realm | `client/src/gno/hooks/usePay.js` |
 | `r/sys/users` | Save people by @name (`ResolveName` via `vm/qeval`) | `client/src/gno/names.js` |
-| Session keys | Daily cap enforced by the chain (planned, only if the network accepts them) | not built yet |
+| Session keys | Daily cap enforced by the chain (live on both networks; not used by Earshot yet) | not built |
 | Adena | Signing | `client/src/gno/adena.js` |
 
 ## What's real
@@ -108,7 +108,7 @@ npm run test:realm   # gno test ./gno/r/earshot/
 - Simple Gno apps only. Complex apps like GnoSwap are out of scope.
 - Contact names and addresses saved in the realm are public on chain, like everything on a blockchain. Use nicknames.
 - Adena's own pop-up shows raw amounts and has a mouse-only button if you edit anything there. Earshot reads everything back first; don't edit in the pop-up.
-- The daily cap needs session keys to be live on the network. If they aren't, Earshot asks you to confirm in Adena every time, and says so.
+- No daily spending cap yet. Every send is confirmed in Adena, and Settings says so.
 - Voice input works in Chrome, Edge and Safari; Adena is a Chrome extension. The keyboard always works.
 
 ## Credits
