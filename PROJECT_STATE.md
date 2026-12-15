@@ -35,7 +35,7 @@ Never mark a phase Done until its PRD acceptance criteria pass.
 
 | Check | Command | Result | Date |
 |---|---|---|---|
-| Full gate (app) | `npm run verify` | exit 0; lint clean; 333 tests passed; build OK | 2026-12-15 |
+| Full gate (app) | `npm run verify` | exit 0; lint clean; 334 tests passed; build OK | 2026-12-15 |
 | Realm tests | `npm run test:realm` | exit 0; 8 tests pass (gno master 9f71d6e); `gno lint` clean | 2026-12-15 |
 | UI at 390px | screenshot | `/gate` and `/apps` at 390px in headless Chromium, live testnet data | 2026-12-15 |
 | Fixtures (PRD §19) | `npm test` | quest board render → speech snapshot; qfuncs + qdoc → menu snapshot; both pass | 2026-12-15 |
@@ -85,7 +85,7 @@ See `REAL_VS_MOCKED.md`. Short version: nothing is built or deployed yet.
 - CSS still has some rules for removed Solana panels; harmless, to prune.
 - Adena pop-up shows raw ugnot and has a mouse-only "Hold" button after edits (from its source code, not a live test).
 - Not tested with blind users.
-- Review 2026-12-15 (`docs/reviews/2026-12-15-wallet-security.md`): realm items R1–R3 are open and need a realm change + redeploy, best done before the mainnet deploy (Checkpoint C).
+- Review 2026-12-15 (`docs/reviews/2026-12-15-wallet-security.md`): realm items R1–R3 are open: planned for mainnet prep (PRD §27 Phase 7), before M9. C1 fixed.
 
 ## 9. Handoff notes (for the next agent or model)
 
@@ -99,6 +99,7 @@ See `REAL_VS_MOCKED.md`. Short version: nothing is built or deployed yet.
 
 Newest first. One line per phase or meaningful change.
 
+- **2026-12-15 Fix: request note after the amount** — Adesope chose to fix review item C1 now. Paying a request reads "…, sending N GNOT" before the asker's note, labelled "Their note, written by <name>", so a note can't pose as the amount. PRD §11 INV-4 updated; realm fixes R1–R3 added to PRD §27 Phase 7. `npm run verify` exit 0, 334 tests.
 - **2026-12-15 Wallet on every page + review** — (commit `b1efe99`) Adesope asked to confirm the wallet stays connected on all pages and for a general and security review. The connection already lived above the pages; now it also survives a reload (remembered until Disconnect, restored with `GetAccount`, no Adena prompt), follows an account or network switch in Adena (`On('changedAccount'/'changedNetwork')`, cancels anything waiting), and signing fails closed with the new `wallet_changed` code if Adena's address differs from the read-back's. Tests: `walletSession.test.jsx` (every page, reload, disconnect, switch before sign, switch event) + Adena unit tests. `npm run verify` exit 0, 333 tests. Findings in `docs/reviews/2026-12-15-wallet-security.md`.
 - **2026-12-15 Sidebar wallet** — Adesope asked: sidebar no longer scrolls away on desktop (sticky, full height; checked scrollY 600 → sidebar top 0); Connect Adena button in the sidebar; when connected it shows `g1…` + last 4 with a Disconnect button (also "disconnect" by voice). Adena has no dApp disconnect call, so Earshot forgets the address and clears pay data, and says how to remove the site in Adena. Screenshots at 1440 and 390 px. `npm run verify` exit 0.
 - **2026-12-15 Fix: Enter after a Pay form** — Adesope found that after Add contact, Enter didn't confirm (focus stayed in the form, so Enter re-submitted it). Pay forms now move focus to the command box, where Enter confirms. Test added (fails without the fix). `npm run verify` exit 0, 321 tests.

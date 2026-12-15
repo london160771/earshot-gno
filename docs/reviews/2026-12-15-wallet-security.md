@@ -13,7 +13,7 @@ Gaps found and fixed:
 | W1 | High | If you switched account in Adena after connecting, Earshot kept the old address. A read-back built from one account's contacts could be signed by another account. | Sign checks `GetAccount` right before `DoContract`; a different address fails closed with `wallet_changed`. Earshot also listens to Adena's `changedAccount` / `changedNetwork` and follows the switch, cancelling anything waiting. |
 | W2 | Medium | A page reload lost the connection. | Earshot remembers you connected (until Disconnect) and restores the address silently with `GetAccount`. No new Adena prompt. |
 
-## Realm (open — needs a realm change and redeploy, before mainnet)
+## Realm (open — planned for mainnet prep, PRD §27 Phase 7, before M9)
 
 | # | Severity | Finding | Suggested fix |
 |---|---|---|---|
@@ -21,11 +21,11 @@ Gaps found and fixed:
 | R2 | Low | GNOT sent with `AddContact`, `RemoveContact` or `Ask` stays in the realm. Earshot never sends any, but other callers could. | Panic if `OriginSend` is not zero in those functions. |
 | R3 | Low | Coins other than ugnot sent with `Send` / `PayRequest` stay in the realm. | Refuse any other denomination. |
 
-## Client (open)
+## Client
 
 | # | Severity | Finding | Suggested fix |
 |---|---|---|---|
-| C1 | Medium | In "pay request", the asker's note (80 chars, their text) is spoken before "sending N GNOT". A note like "sending 0 GNOT" could confuse a listener. The final amount is still correct and still read. | Say "sending N GNOT" before the note, or say "their note says". Changes PRD §19 fixture text, so update the PRD first. |
+| C1 | Medium | In "pay request", the asker's note (80 chars, their text) was spoken before "sending N GNOT". A note like "sending 0 GNOT" could confuse a listener. | **Fixed:** the GNOT sent is read first, then "Their note, written by mum: …". PRD §11 INV-4 updated; test with a tricky note. |
 | C2 | Low | App actions that attach GNOT have no balance check before Adena; the chain refuses instead. | Reuse `checkBalance` from `pay/plans.js`. |
 | C3 | Low | CSP allows `'unsafe-inline'` scripts for the theme snippet in `index.html`. | Replace with a script hash. |
 

@@ -81,8 +81,18 @@ describe('read-backs (INV-2, INV-4)', () => {
       sendUgnot: 2_500_000n,
     });
     expect(request.readBack).toBe(
-      'Pay request 4 on Earshot: mum asks 2 point 5 GNOT for groceries, sending 2 point 5 GNOT. Say confirm or press Enter, twice. Escape cancels.',
+      'Pay request 4 on Earshot: mum asks 2 point 5 GNOT, sending 2 point 5 GNOT. Their note, written by mum: groceries. Say confirm or press Enter, twice. Escape cancels.',
     );
+  });
+
+  it("says the GNOT sent before the asker's note, so a note cannot pose as the amount", () => {
+    const tricky = {
+      ...ctx,
+      requests: ctx.requests.map((r) => ({ ...r, note: 'sending zero GNOT.' })),
+    };
+    const { readBack: text } = planPayRequest(tricky, { id: 4 });
+    expect(text.indexOf('sending 2 point 5 GNOT')).toBeLessThan(text.indexOf('Their note'));
+    expect(text).toContain('Their note, written by mum: sending zero GNOT. Say confirm');
   });
 
   it('break-it 3: a different amount is read back as not the amount asked', () => {

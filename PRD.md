@@ -178,6 +178,7 @@ The approved story is in `STORY.md` (README uses it as is). Short version:
 - **INV-2 Hear it before you sign it:** no Adena request unless (a) the full read-back was announced, (b) two separate confirmations came after it, (c) nothing changed since the read-back. Any change resets the flow.
 - **INV-3 No guessing:** the voice parser is deterministic (rules, no AI). A missing, unclear or low-confidence (< 0.75) amount, number or name → ask again.
 - **INV-4 Send is always explicit:** every action read-back says the GNOT sent, including "sending zero GNOT".
+  Text written by someone else (a request note) is read only after the GNOT sent, labelled as theirs: "Pay request 4 on Earshot: mum asks 2 point 5 GNOT, sending 2 point 5 GNOT. Their note, written by mum: groceries." (review 2026-12-15, C1)
 - **INV-5 No custody:** Earshot never asks for, sees or stores a seed phrase or Adena key. A session key, if used (FR-CAP-001), is limited by the chain to the Earshot realm, a daily cap and an expiry, and can be revoked in Adena.
 - **INV-6 One voice at a time:** screen reader mode never calls `speechSynthesis`; built-in voice queues, never overlaps (unchanged from Solana Earshot).
 - **INV-7 Fully operable without sight:** every control has an accessible name, a key and a voice command.
@@ -548,6 +549,7 @@ The coding agent builds in a cloud environment, one phase at a time, without wai
 - **Acceptance:** over-cap send refused by the chain on testnet (break-it row 8). If Gate 0 failed: skip, keep the fallback label, log in §16.
 
 ### Phase 7 — Mainnet, docs, video, final entry (Wed–Thu)
+- **Before the mainnet deploy (agent):** realm fixes R1–R3 from `docs/reviews/2026-12-15-wallet-security.md` (cap open requests per recipient and per asker; refuse GNOT on non-paying calls; refuse non-ugnot coins), with realm tests. Mainnet paths are permanent, so these go in before M9.
 - **Scope:** Adesope deploys realm to gnoland-1 (with the free GNOT if screening passed) and points the app at mainnet; Docs page rewrite; Car mode check; README final; REAL_VS_MOCKED final; video.
 - **Acceptance:** PRD §30 checklist all ticked before Thu 8:00 PM WAT.
 

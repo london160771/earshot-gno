@@ -12,8 +12,14 @@ function fail(code) {
   throw new GnoError(gnoError(code));
 }
 
-export function readBack(parts, sendUgnot) {
-  return `${[...parts, `sending ${spokenGnot(sendUgnot)}`].join(', ')}. ${CONFIRM_PROMPT}`;
+export function readBack(parts, sendUgnot, after = []) {
+  const action = [...parts, `sending ${spokenGnot(sendUgnot)}`].join(', ');
+  return [`${action}.`, ...after.map((line) => `${line}.`), CONFIRM_PROMPT].join(' ');
+}
+
+function theirNote(note, name) {
+  const text = note.trim().replace(/[.\s]+$/, '');
+  return text ? [`Their note, written by ${name}: ${text}`] : [];
 }
 
 export function cleanContactName(name) {
@@ -78,12 +84,10 @@ export function planPayRequest(ctx, { id, ugnot }) {
   if (!asker) fail('asker_not_contact');
   const sendUgnot = ugnot ?? request.ugnot;
   checkBalance(ctx, sendUgnot);
-  const forNote = request.note ? ` for ${request.note}` : '';
-  const parts = [
-    `Pay request ${id} on Earshot: ${asker.name} asks ${spokenGnot(request.ugnot)}${forNote}`,
-  ];
+  const parts = [`Pay request ${id} on Earshot: ${asker.name} asks ${spokenGnot(request.ugnot)}`];
   if (sendUgnot !== request.ugnot) parts.push('this is not the amount asked');
-  return call(ctx, 'PayRequest', [String(id), asker.name], sendUgnot, readBack(parts, sendUgnot), {
+  const text = readBack(parts, sendUgnot, theirNote(request.note ?? '', asker.name));
+  return call(ctx, 'PayRequest', [String(id), asker.name], sendUgnot, text, {
     contactName: asker.name,
   });
 }
