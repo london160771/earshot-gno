@@ -67,7 +67,11 @@ export function DeployScreen() {
           <dt>Package path</dt>
           <dd>{path}</dd>
           <dt>Files</dt>
-          <dd>gnomod.toml, earshot.gno</dd>
+          <dd>
+            {realmFiles(path)
+              .map((f) => f.name)
+              .join(', ')}
+          </dd>
         </dl>
       )}
       {status && <p role="status">{status}</p>}
