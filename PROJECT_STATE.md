@@ -4,7 +4,7 @@
 > Update at the end of every phase, before committing. Only write what was verified — never what "should" work.
 > If this file and the repo disagree, the repo wins. Fix this file.
 
-**Last updated:** 2026-12-15 01:20 WAT · **By:** Claude (docs only) · **Commit:** none yet
+**Last updated:** 2026-12-15 01:20 WAT · **By:** Claude (docs only) · **Commit:** `26296d6` (docs only)
 
 ---
 
@@ -87,7 +87,7 @@ See `REAL_VS_MOCKED.md`. Short version: nothing is built or deployed yet.
 
 Newest first. One line per phase or meaningful change.
 
-- **2026-12-15** — docs: PRD, CLAUDE, PROJECT_STATE, ROADMAP, README, REAL_VS_MOCKED written before the repo exists.
+- **2026-12-15** — docs: PRD, CLAUDE, PROJECT_STATE, ROADMAP, README, REAL_VS_MOCKED pushed as `26296d6`.
 
 ## 11. Manual tasks for Adesope
 
