@@ -7,6 +7,8 @@ describe('shortcut map (PRD §11.1)', () => {
   it.each([
     ['w', 'wallet.read'],
     ['k', 'wallet.connect'],
+    ['s', 'pay.send'],
+    ['q', 'requests.read'],
     ['m', 'car.toggle'],
     ['?', 'help.toggle'],
     ['Escape', 'control.stop'],

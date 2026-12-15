@@ -1677,3 +1677,12 @@ input[type='range'] {
 .page-lines li + li {
   margin-top: 0.35rem;
 }
+
+.read-back {
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+.tx-hash {
+  overflow-wrap: anywhere;
+}

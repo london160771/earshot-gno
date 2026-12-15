@@ -1,5 +1,5 @@
 {
-  "note": "Test fixture only. Phrases from PRD \u00a711.1 grammar plus cases that must not be guessed.",
+  "note": "Test fixture only. Phrases from PRD §11.1 grammar plus cases that must not be guessed.",
   "cases": [
     {
       "text": "confirm",
@@ -136,6 +136,154 @@
         "intent": "wallet.connect",
         "slots": {}
       }
+    },
+    {
+      "text": "send 5 GNOT to mum",
+      "expect": {
+        "status": "ok",
+        "intent": "pay.send",
+        "slots": {
+          "amount": "5",
+          "name": "mum"
+        }
+      }
+    },
+    {
+      "text": "pay two point five gnot to Mum",
+      "expect": {
+        "status": "ok",
+        "intent": "pay.send",
+        "slots": {
+          "amount": "2.5",
+          "name": "mum"
+        }
+      }
+    },
+    {
+      "text": "send half a gnot to ada",
+      "expect": {
+        "status": "ok",
+        "intent": "pay.send",
+        "slots": {
+          "amount": "0.5",
+          "name": "ada"
+        }
+      }
+    },
+    {
+      "text": "send to mum",
+      "expect": {
+        "status": "ask",
+        "intent": "pay.send",
+        "missing": "amount",
+        "prompt": "Say the amount, for example: send 5 GNOT to mum."
+      }
+    },
+    {
+      "text": "send five to",
+      "expect": {
+        "status": "ask",
+        "intent": "pay.send",
+        "missing": "name",
+        "prompt": "Say who to send to, for example: send 5 GNOT to mum."
+      }
+    },
+    {
+      "text": "ask mum for 2 GNOT for lunch",
+      "expect": {
+        "status": "ok",
+        "intent": "pay.ask",
+        "slots": {
+          "amount": "2",
+          "name": "mum",
+          "note": "lunch"
+        }
+      }
+    },
+    {
+      "text": "ask mum for",
+      "expect": {
+        "status": "ask",
+        "intent": "pay.ask",
+        "missing": "amount",
+        "prompt": "Say the amount, for example: ask mum for 2 GNOT for lunch."
+      }
+    },
+    {
+      "text": "pay request 4",
+      "expect": {
+        "status": "ok",
+        "intent": "requests.pay",
+        "slots": {
+          "id": 4
+        }
+      }
+    },
+    {
+      "text": "pay request four with 1 GNOT",
+      "expect": {
+        "status": "ok",
+        "intent": "requests.pay",
+        "slots": {
+          "id": 4,
+          "amount": "1"
+        }
+      }
+    },
+    {
+      "text": "read my requests",
+      "expect": {
+        "status": "ok",
+        "intent": "requests.read",
+        "slots": {}
+      }
+    },
+    {
+      "text": "read my contacts",
+      "expect": {
+        "status": "ok",
+        "intent": "contacts.read",
+        "slots": {}
+      }
+    },
+    {
+      "text": "add contact ada at g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5",
+      "expect": {
+        "status": "ok",
+        "intent": "contacts.add",
+        "slots": {
+          "name": "ada",
+          "address": "g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5"
+        }
+      }
+    },
+    {
+      "text": "add contact ada",
+      "expect": {
+        "status": "ask",
+        "intent": "contacts.add",
+        "missing": "address",
+        "prompt": "Type or paste the g1 address after the name."
+      }
+    },
+    {
+      "text": "remove contact ada",
+      "expect": {
+        "status": "ok",
+        "intent": "contacts.remove",
+        "slots": {
+          "name": "ada"
+        }
+      }
+    },
+    {
+      "text": "send 50 GNOT to mum",
+      "expect": {
+        "status": "low_confidence",
+        "intent": "pay.send",
+        "heard": "send 50 GNOT to mum"
+      },
+      "confidence": 0.6
     },
     {
       "text": "make me rich",

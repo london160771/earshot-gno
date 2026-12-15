@@ -25,14 +25,20 @@ async function post(rpcUrl, body, fetchImpl) {
 }
 
 export function createRpc({ rpcUrl = ACTIVE_NETWORK.rpcUrl, fetchImpl } = {}) {
+  function jsonRpc(method, params) {
+    const body = { jsonrpc: '2.0', id: 1, method, params };
+    return post(rpcUrl, body, (...args) => (fetchImpl ?? globalThis.fetch)(...args));
+  }
+
+  async function height() {
+    const json = await jsonRpc('status', {});
+    const value = Number(json?.result?.sync_info?.latest_block_height);
+    if (!Number.isFinite(value)) throw new GnoError(gnoError('rpc_unavailable', 'no height'));
+    return value;
+  }
+
   async function abciQuery(path, data) {
-    const body = {
-      jsonrpc: '2.0',
-      id: 1,
-      method: 'abci_query',
-      params: { path, data: encodeBase64(data) },
-    };
-    const json = await post(rpcUrl, body, (...args) => (fetchImpl ?? globalThis.fetch)(...args));
+    const json = await jsonRpc('abci_query', { path, data: encodeBase64(data) });
     const base = json?.result?.response?.ResponseBase;
     if (!base) throw new GnoError(gnoError('rpc_unavailable', JSON.stringify(json?.error ?? json)));
     if (base.Error)
@@ -43,6 +49,7 @@ export function createRpc({ rpcUrl = ACTIVE_NETWORK.rpcUrl, fetchImpl } = {}) {
   return {
     rpcUrl,
     abciQuery,
+    height,
     render: (pkgPath, path = '') => abciQuery('vm/qrender', `${pkgPath}:${path}`),
     funcs: async (pkgPath) => JSON.parse(await abciQuery('vm/qfuncs', pkgPath)),
     doc: async (pkgPath) => JSON.parse(await abciQuery('vm/qdoc', pkgPath)),

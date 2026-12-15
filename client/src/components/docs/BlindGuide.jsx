@@ -56,6 +56,17 @@ export function BlindGuide() {
         <VoiceExampleList />
       </GuideSection>
 
+      <GuideSection id="blind-pay" title="Paying people">
+        <p>
+          Open Pay. Save a contact first, with a name and their g1 address. Contacts are public on
+          chain, so a nickname is safer than a real name. A new contact can be paid after about 10
+          minutes, which protects you from a swapped address. Then say &ldquo;send 5 GNOT to
+          mum&rdquo;. Earshot reads back the name, when you saved it, the last four characters of
+          the address and the GNOT. Press Q to hear requests addressed to you, then say &ldquo;pay
+          request&rdquo; and the number.
+        </p>
+      </GuideSection>
+
       <GuideSection id="blind-adena" title="The Adena pop-up">
         <p>
           Earshot reads everything back before Adena opens. In the Adena pop-up, do not edit any

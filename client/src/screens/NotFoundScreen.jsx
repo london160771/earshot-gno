@@ -4,7 +4,7 @@ export function NotFoundScreen() {
   return (
     <>
       <ScreenHeading>Page not found</ScreenHeading>
-      <p>Use the main menu to go to Listen, Car mode, Settings, Docs or Try it.</p>
+      <p>Use the main menu to go to Listen, Pay, Car mode, Settings, Docs or Try it.</p>
     </>
   );
 }

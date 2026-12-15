@@ -7,6 +7,7 @@ export const NETWORKS = Object.freeze({
     rpcUrl: env.VITE_GNO_TESTNET_RPC || 'https://rpc.onyx.testnets.gno.land',
     banner: 'REAL · GNO TESTNET',
     spokenName: 'Gno testnet',
+    secondsPerBlock: 4,
   }),
   mainnet: Object.freeze({
     key: 'mainnet',
@@ -14,6 +15,7 @@ export const NETWORKS = Object.freeze({
     rpcUrl: env.VITE_GNO_MAINNET_RPC || 'https://rpc.gno.land',
     banner: 'REAL · GNO MAINNET',
     spokenName: 'Gno mainnet',
+    secondsPerBlock: 3.5,
   }),
 });
 

@@ -8,6 +8,17 @@ export const VOICE_EXAMPLE_GROUPS = Object.freeze([
     ],
   },
   {
+    title: 'Pay',
+    examples: [
+      { say: 'send 5 GNOT to mum', intent: 'pay.send' },
+      { say: 'ask mum for 2 GNOT for lunch', intent: 'pay.ask' },
+      { say: 'requests', intent: 'requests.read' },
+      { say: 'pay request 4', intent: 'requests.pay' },
+      { say: 'contacts', intent: 'contacts.read' },
+      { say: 'remove contact mum', intent: 'contacts.remove' },
+    ],
+  },
+  {
     title: 'Control',
     examples: [
       { say: 'confirm', intent: 'control.confirm' },

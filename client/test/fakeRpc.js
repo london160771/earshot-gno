@@ -24,6 +24,11 @@ export function installFakeRpc(handlers = {}) {
   const calls = [];
   const fetchImpl = vi.fn(async (url, init) => {
     const body = JSON.parse(init.body);
+    if (body.method === 'status') {
+      const status = handlers.status ?? { result: { sync_info: { latest_block_height: '1000' } } };
+      calls.push('status');
+      return { ok: true, status: 200, json: async () => status };
+    }
     const { path, data } = body.params;
     const key = `${path} ${decode(data)}`.trim();
     calls.push(key);

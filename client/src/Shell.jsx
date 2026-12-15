@@ -19,6 +19,9 @@ import { ThemeSwitch } from './components/ThemeSwitch.jsx';
 
 const LISTEN_PATH = '/';
 const CAR_PATH = '/car';
+const PAY_PATH = '/pay';
+const COMMAND_FIELD = 'command-input';
+const SEND_PROMPT = 'Send. Say or type, for example: send 5 GNOT to mum.';
 
 export function Shell({ path, navigate, mode, setMode, rate, setRate }) {
   const { announce, stop, lastSaid } = useAnnouncer();
@@ -58,6 +61,7 @@ export function Shell({ path, navigate, mode, setMode, rate, setRate }) {
     lastSaid,
     openHelp,
     navigate,
+    path,
     rate,
     setRate,
   });
@@ -72,6 +76,7 @@ export function Shell({ path, navigate, mode, setMode, rate, setRate }) {
         case 'control.stop':
           stop();
           if (helpOpen) closeHelp();
+          app.action.cancel();
           return;
         case 'car.toggle':
           return navigate(path === CAR_PATH ? LISTEN_PATH : CAR_PATH);
@@ -80,11 +85,17 @@ export function Shell({ path, navigate, mode, setMode, rate, setRate }) {
           return runCommand('confirm');
         case 'wallet.read':
           return runCommand('read my wallet');
+        case 'requests.read':
+          return runCommand('requests');
+        case 'pay.send':
+          if (path !== PAY_PATH) navigate(PAY_PATH);
+          setTimeout(() => document.getElementById(COMMAND_FIELD)?.focus(), 0);
+          return announce(SEND_PROMPT);
         case 'wallet.connect':
           return runCommand('connect');
       }
     },
-    [stop, helpOpen, openHelp, closeHelp, navigate, path, runCommand],
+    [stop, helpOpen, openHelp, closeHelp, navigate, path, runCommand, app.action, announce],
   );
 
   useShortcuts(onShortcut);

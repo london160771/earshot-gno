@@ -4,11 +4,13 @@ import { DocsScreen } from '../screens/DocsScreen.jsx';
 import { GateScreen } from '../screens/GateScreen.jsx';
 import { ListenScreen } from '../screens/ListenScreen.jsx';
 import { NotFoundScreen } from '../screens/NotFoundScreen.jsx';
+import { PayScreen } from '../screens/PayScreen.jsx';
 import { SettingsScreen } from '../screens/SettingsScreen.jsx';
 import { TryScreen } from '../screens/TryScreen.jsx';
 
 export const NAV_ROUTES = Object.freeze([
   { path: '/', title: 'Listen', Screen: ListenScreen },
+  { path: '/pay', title: 'Pay', Screen: PayScreen },
   { path: '/car', title: 'Car mode', Screen: CarScreen },
   { path: '/settings', title: 'Settings and help', Screen: SettingsScreen },
   { path: '/docs', title: 'Docs', Screen: DocsScreen },

@@ -29,6 +29,10 @@ const TABLE = Object.freeze({
   insufficient_balance: ['You do not have enough GNOT for that.', 'Say a smaller amount.'],
   user_cancelled: ['Cancelled. Nothing was sent.', ''],
   realm_not_set: ['The Earshot realm path is not set yet.', 'Ask the app owner to set it.'],
+  asker_not_contact: [
+    'The person who asked is not in your contacts.',
+    'Add them as a contact first.',
+  ],
 });
 
 const RETRYABLE = new Set(['rpc_unavailable']);

@@ -1,4 +1,6 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useAction } from '../gno/hooks/useAction.js';
+import { usePay } from '../gno/hooks/usePay.js';
 import { useWallet } from '../gno/hooks/useWallet.js';
 import { DEMO_ADDRESS } from '../gno/networks.js';
 
@@ -8,10 +10,21 @@ export function useAppState({ announce, mode, setMode, tryMode }) {
   const wallet = useWallet({ announce });
   const [tryTarget, setTryTarget] = useState(DEMO_ADDRESS);
   const { clear, hear, account } = wallet;
+  const doneRef = useRef(null);
+  const onDone = useCallback((request, tx) => doneRef.current?.(request, tx), []);
+  const action = useAction({ announce, account, onDone });
+  const pay = usePay({ announce, account, start: action.start });
+  const { refresh, data: payData } = pay;
+  const { cancel } = action;
+
+  useEffect(() => {
+    doneRef.current = () => refresh().catch(() => null);
+  }, [refresh]);
 
   useEffect(() => {
     clear();
-  }, [tryMode, account, clear]);
+    cancel();
+  }, [tryMode, account, clear, cancel]);
 
   const hearCurrent = useCallback(() => {
     if (tryMode) return hear(tryTarget);
@@ -29,8 +42,11 @@ export function useAppState({ announce, mode, setMode, tryMode }) {
       hearCurrent,
       tryTarget,
       setTryTarget,
-      awaitingConfirm: false,
+      action,
+      pay,
+      payData,
+      awaitingConfirm: action.awaitingConfirm,
     }),
-    [announce, mode, setMode, tryMode, wallet, hearCurrent, tryTarget],
+    [announce, mode, setMode, tryMode, wallet, hearCurrent, tryTarget, action, pay, payData],
   );
 }
