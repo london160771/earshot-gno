@@ -10,16 +10,16 @@
 
 ## 1. Right now
 
-- **Active phase:** Phase 0 — New repo + strip Solana + Gate 0 (PRD §27)
-- **Status:** Not started. Docs written.
-- **Next step:** Copy the Solana Earshot app into this repo (without its `.git`), remove the Solana parts, run Gate 0.
-- **Blocked by:** nothing. Repo `london160771/earshot-gno` exists with these docs.
+- **Active phase:** Phase 1 — Realm on testnet (PRD §27)
+- **Status:** Phase 0 done (see build log).
+- **Next step:** finish `gno/r/earshot/` per PRD §14 and write the testnet deploy guide.
+- **Blocked by:** nothing.
 
 ## 2. Phase tracker
 
 | Phase (PRD §27) | Status | Verified on | Commit | Review checkpoint |
 |---|---|---|---|---|
-| 0 — New repo + strip Solana + Gate 0 | Not started | | | — |
+| 0 — New repo + strip Solana + Gate 0 | Done | 2026-12-15 | see §10 | — |
 | 1 — Realm on testnet | Not started | | | A |
 | 2 — Listen + Adena + Try it | Not started | | | — |
 | 3 — Pay: contacts, send, ask, requests | Not started | | | — |
@@ -35,14 +35,17 @@ Never mark a phase Done until its PRD acceptance criteria pass.
 
 | Check | Command | Result | Date |
 |---|---|---|---|
-| Full gate (app) | `npm run verify` | — | — |
+| Full gate (app) | `npm run verify` | exit 0; lint clean; 12 files, 121 tests passed; build OK | 2026-12-15 |
 | Realm tests | `npm run test:realm` | — | — |
-| UI at 390px | screenshot | — | — |
+| UI at 390px | screenshot | `/gate` at 390px in headless Chromium, live testnet data | 2026-12-15 |
 | Fixtures (PRD §19) | `npm test` | — | — |
 
 ## 4. What works (verified)
 
-- Nothing in this repo yet.
+- Gno-only copy of the Solana Earshot client builds and passes `npm run verify`. No server, no Solana, Jupiter or CoinGecko code.
+- Speech modes, announcer, voice input, parser engine (control, choose, car mode), shortcuts, skip link, theme, Car mode, Settings, Docs shell, PWA, axe tests kept.
+- `client/src/gno/rpc.js` reads `vm/qrender`, `vm/qfuncs`, `vm/qdoc`, `vm/qeval` and bank balances straight from the Gno RPC (unit tested with a fake fetch).
+- Hidden `/gate` page fetched the real quest board from testnet in a browser (Gate 0 item 1 PASS, PRD §16).
 - Earlier local test (before this repo): `docs/reference/gate6/` — an early Earshot realm passed `gno test` on 2026-12-14 with gno commit 7bba385: new-contact wait, unknown name, wrong amount, wrong asker and paying twice all refused; Render printed plain sentences. Not deployed anywhere.
 
 ## 5. Real vs mocked right now
@@ -71,7 +74,8 @@ See `REAL_VS_MOCKED.md`. Short version: nothing is built or deployed yet.
 
 ## 8. Known issues and limitations
 
-- Gate 0 items unchecked: live RPC CORS, Adena signing from our page, session keys on testnet/mainnet, block time, @name lookup function, exact testnet RPC URL and app realm paths (PRD §16).
+- Gate 0 items 2 (Adena signing from our page) and 3 (session keys on testnet) are manual (M3). Items 1, 4, 5, 6 passed and are recorded in PRD §16 with raw output in `docs/gate0/EVIDENCE.md`.
+- CSS still has some rules for removed Solana panels; harmless, to prune.
 - Adena pop-up shows raw ugnot and has a mouse-only "Hold" button after edits (from its source code, not a live test).
 - Not tested with blind users.
 
@@ -87,6 +91,7 @@ See `REAL_VS_MOCKED.md`. Short version: nothing is built or deployed yet.
 
 Newest first. One line per phase or meaningful change.
 
+- **2026-12-15 Phase 0** — Copied the Solana Earshot client (no `.git`), removed server, Solana wallets, Jupiter, CoinGecko, charts, radio, alerts, brief, RWA, share. Root `package.json` with `client` workspace only and `test:realm`. `vercel.json` without the Render rewrite, CSP `connect-src` limited to the two Gno RPC hosts. Added `client/src/gno/` (networks, rpc, errors, base64, apps) and hidden `/gate`. Realm copied from gate6 into `gno/r/earshot/`. Tests: `npm run verify` exit 0, 121 passed. Gate 0 items 1, 4, 5, 6 recorded in PRD §16. Manual tasks M2, M3 added. Next: Phase 1.
 - **2026-12-15** — docs: PRD, CLAUDE, PROJECT_STATE, ROADMAP, README, REAL_VS_MOCKED pushed as `26296d6`.
 
 ## 11. Manual tasks for Adesope
@@ -94,4 +99,11 @@ Newest first. One line per phase or meaningful change.
 Planned list: `ROADMAP.md` §5. Open now:
 
 - [x] **M1 — Create the repo.** Done 2026-12-15: github.com/london160771/earshot-gno. The docs are already in it.
-- [ ] **M2 — Adena + testnet GNOT** (not blocking until Phase 2). Guide comes from the agent in Phase 0.
+- [ ] **M2 — Adena + testnet GNOT** (not blocking yet; needed for the Phase 3 testnet runs).
+  1. In Chrome, open https://www.adena.app and click the button to add Adena to Chrome.
+  2. Open Adena, choose **Create new wallet**, and write the seed phrase on paper. Use this wallet only for testing.
+  3. In Adena, click the network name at the top and pick **Onyx** (this is the Gno testnet, chain id `onyx-1`).
+  4. Copy your address (starts with `g1`).
+  5. Open https://faucet.gno.land, pick the Onyx / testnet faucet, paste your address and ask for GNOT.
+  6. Send me: your `g1…` address. Nothing else (never the seed phrase).
+- [ ] **M3 — One Adena-signed call + session key check** (not blocking until Phase 3). The guide comes with the deploy guide after Phase 1, because the first signed call will be on our own realm.

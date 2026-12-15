@@ -1,0 +1,129 @@
+{
+  "note": "Test fixture only. Phrases from PRD \u00a711.1 grammar plus cases that must not be guessed.",
+  "cases": [
+    {
+      "text": "confirm",
+      "expect": {
+        "status": "ok",
+        "intent": "control.confirm",
+        "slots": {}
+      }
+    },
+    {
+      "text": "yes",
+      "expect": {
+        "status": "ok",
+        "intent": "control.confirm",
+        "slots": {}
+      }
+    },
+    {
+      "text": "cancel",
+      "expect": {
+        "status": "ok",
+        "intent": "control.cancel",
+        "slots": {}
+      }
+    },
+    {
+      "text": "never mind",
+      "expect": {
+        "status": "ok",
+        "intent": "control.cancel",
+        "slots": {}
+      }
+    },
+    {
+      "text": "repeat",
+      "expect": {
+        "status": "ok",
+        "intent": "control.repeat",
+        "slots": {}
+      }
+    },
+    {
+      "text": "slower",
+      "expect": {
+        "status": "ok",
+        "intent": "control.slower",
+        "slots": {}
+      }
+    },
+    {
+      "text": "faster",
+      "expect": {
+        "status": "ok",
+        "intent": "control.faster",
+        "slots": {}
+      }
+    },
+    {
+      "text": "stop",
+      "expect": {
+        "status": "ok",
+        "intent": "control.stop",
+        "slots": {}
+      }
+    },
+    {
+      "text": "help",
+      "expect": {
+        "status": "ok",
+        "intent": "control.help",
+        "slots": {}
+      }
+    },
+    {
+      "text": "number 1",
+      "expect": {
+        "status": "ok",
+        "intent": "control.choose",
+        "slots": {
+          "index": 1
+        }
+      }
+    },
+    {
+      "text": "do two",
+      "expect": {
+        "status": "ok",
+        "intent": "control.choose",
+        "slots": {
+          "index": 2
+        }
+      }
+    },
+    {
+      "text": "car mode",
+      "expect": {
+        "status": "ok",
+        "intent": "car.toggle",
+        "slots": {
+          "on": true
+        }
+      }
+    },
+    {
+      "text": "exit car mode",
+      "expect": {
+        "status": "ok",
+        "intent": "car.toggle",
+        "slots": {
+          "on": false
+        }
+      }
+    },
+    {
+      "text": "make me rich",
+      "expect": {
+        "status": "not_understood"
+      }
+    },
+    {
+      "text": "",
+      "expect": {
+        "status": "not_understood"
+      }
+    }
+  ]
+}

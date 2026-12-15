@@ -290,7 +290,7 @@ Pure function in `client/src/gno/speak/`, unit-tested:
 
 | Function | Args | Sends GNOT | Refuses with |
 |---|---|---|---|
-| `AddContact(cur realm, name string, addr address)` | name, address | no | `BAD_NAME`, `NAME_TAKEN` |
+| `AddContact(cur realm, name string, addr address)` | name, address | no | `BAD_NAME`, `NAME_TAKEN`, `BAD_ADDRESS` |
 | `RemoveContact(cur realm, name string)` | name | no | `UNKNOWN_CONTACT` |
 | `Send(cur realm, name string)` | name | yes (attached) | `UNKNOWN_CONTACT`, `NEW_CONTACT_WAIT`, `NO_AMOUNT` |
 | `Ask(cur realm, name string, amount int64, note string)` | name, ugnot, note | no | `UNKNOWN_CONTACT` |
@@ -335,7 +335,19 @@ No HTTP API. No database.
 5. **Name lookup:** which `r/sys/users` function resolves @name → address via `vm/qeval`.
 6. **Exact testnet RPC URL and chain id** and the exact realm paths of the quest board and Tavern Bets (seen on `onyx.testnets.gno.land` on Dec 15: `r/g100nm…/tavernboard`, `r/g1f32n…/tavernbets` — full paths to be copied from the site).
 
-**Result:** [not run yet — record date, command, raw output for each item]
+**Result (2026-12-15, 00:28 UTC, Phase 0; raw output in `docs/gate0/EVIDENCE.md`):**
+1. **PASS.** Testnet and mainnet RPC both answer CORS preflight with `access-control-allow-origin: *` (POST, content-type). The `/gate` page fetched qrender, qfuncs and qdoc for the quest board from `https://rpc.onyx.testnets.gno.land` in headless Chromium on a localhost origin: all OK (642 / 122 / 185 ms), no console errors. **Option B (proxy) not needed.** Re-check once from the live Vercel URL (Adesope, M5).
+2. **Manual (M3).** Adena `DoContract` with one `/vm.m_call` `{caller, send, pkg_path, func, args, max_deposit}` read from Adena source (onbloc/adena-wallet ee9dd38, Dec 14). Not yet run live.
+3. **Manual (M3).** Adena source has `/auth.m_create_session`; whether testnet/mainnet accept it is unchecked. Until then FR-CAP-001 stays "not available on this network".
+4. **Measured.** Testnet onyx-1: 1000 blocks in 4028 s = **4.03 s/block**. Mainnet gnoland-1: 1000 blocks in 3515 s = **3.52 s/block**. `NewContactWait` = **150 blocks** (about 10 min on testnet, about 9 min on mainnet).
+5. **PASS.** `vm/qeval` data `gno.land/r/sys/users.ResolveName("moul")` returns `(&(struct{("g1manfred…" .uverse.address),("moul" string),(false bool)} …UserData) …)\n(true bool)`; unknown name returns `(nil *…UserData)`. Reverse: `ResolveAddress("g1…")` (string arg works). Calling `.Name()` on a nil result panics, so Earshot parses the struct text instead.
+6. **Recorded.** Testnet chain id **`onyx-1`**, RPC **`https://rpc.onyx.testnets.gno.land`** (gnoweb `https://onyx.testnets.gno.land`). Mainnet chain id **`gnoland-1`**, RPC **`https://rpc.gno.land`**. Node version v1.0.0-rc.0. Quest board: **`gno.land/r/g100nmpspghe9ezlvq280pt026n2unzkxyeqeq0u/tavernboard`**. Tavern Bets: **`gno.land/r/g1f32nmr66mmu8yu3kty2z9y9pvsmwtymx7yz595/tavernbets`** (found with `vm/qpaths`).
+
+**Exact query formats (confirmed):** JSON-RPC POST `{"jsonrpc":"2.0","id":1,"method":"abci_query","params":{"path":P,"data":base64(D)}}`; answer in `result.response.ResponseBase.Data` (base64) or `.Error` + `.Log`. `vm/qrender` D=`pkgpath:path`; `vm/qfuncs` D=`pkgpath` (JSON list, `cur` param typed as a long `interface {…}`); `vm/qdoc` D=`pkgpath` (JSON with `funcs[].crossing`, `params[].type` = `realm` for `cur`, plain `doc`); `vm/qeval` D=`pkgpath.Expr(…)`; `bank/balances/<addr>` D empty → `"123ugnot"`; `vm/qpaths` D=prefix → newline list.
+
+**Evidence-based corrections:**
+- The menu uses `vm/qdoc` `crossing: true` to find actions (state-changing functions) and hides the `cur realm` param; non-crossing exported functions (for example `QuestCount`, `GetQuest`) are reads and are not offered as actions.
+- The quest board exists on testnet only; mainnet path is empty until one is found (P0 mainnet voice browser covers Earshot's own realm).
 
 **Resolved decisions — do not re-litigate:**
 
