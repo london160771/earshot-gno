@@ -22,7 +22,7 @@
 | 0 — New repo + strip Solana + Gate 0 | Done | 2026-12-15 | see §10 | — |
 | 1 — Realm on testnet | Done (tests); deploy is M4 | 2026-12-15 | see §10 | A (self-review done) |
 | 2 — Listen + Adena + Try it | Built; live Adena check is manual | 2026-12-15 | see §10 | — |
-| 3 — Pay: contacts, send, ask, requests | Built; testnet run is manual (M3) | 2026-12-15 | see §10 | — |
+| 3 — Pay: contacts, send, ask, requests | Done; add contact + send run on testnet | 2026-12-15 | see §10 | — |
 | 4 — Voice browser on the quest board | Done; quest taken by voice on testnet | 2026-12-15 | see §10 | B |
 | Rough entry (Tue 10 PM WAT) | Docs ready; waiting on M2, M5, M4, M6a, M8 | 2026-12-15 | see §10 | B done |
 | 5 — More apps + @names | Built; Journey D on testnet is manual | 2026-12-15 | see §10 | — |
@@ -67,7 +67,7 @@ See `REAL_VS_MOCKED.md`. Short version: nothing is built or deployed yet.
 | Network | Gno testnet (onyx-1) |
 | Testnet realm path | `gno.land/r/g189gpd7jqkqeac9p44y74n8rr7nlrvufc4uy92s/earshot` (tx `c04074cb4fa800d8e7c7774688414ead40388927d477d0ae4277e168ef8dee35`, height 1880395; page reads live) |
 | Mainnet realm path | none yet |
-| Real transactions | Deploy realm `c04074cb…dee35`; Accept quest 2 by voice `76d09bb1701cafec5230059b3307a9b6beffd1f218b8e4180fc8a920bda05354` |
+| Real transactions | Deploy realm `c04074cb…dee35`; AddContact `a295af7a…4f05`; Send 1 GNOT by voice `f6c673af…8b9e`; Accept quest 2 by voice `76d09bb1701cafec5230059b3307a9b6beffd1f218b8e4180fc8a920bda05354` |
 
 ## 7. Demo recordings (PRD §22)
 
@@ -101,6 +101,7 @@ Newest first. One line per phase or meaningful change.
 
 - **2026-12-15 Fix: request note after the amount** — Adesope chose to fix review item C1 now. Paying a request reads "…, sending N GNOT" before the asker's note, labelled "Their note, written by <name>", so a note can't pose as the amount. PRD §11 INV-4 updated; realm fixes R1–R3 added to PRD §27 Phase 7. `npm run verify` exit 0, 334 tests.
 - **2026-12-15 Wallet on every page + review** — (commit `b1efe99`) Adesope asked to confirm the wallet stays connected on all pages and for a general and security review. The connection already lived above the pages; now it also survives a reload (remembered until Disconnect, restored with `GetAccount`, no Adena prompt), follows an account or network switch in Adena (`On('changedAccount'/'changedNetwork')`, cancels anything waiting), and signing fails closed with the new `wallet_changed` code if Adena's address differs from the read-back's. Tests: `walletSession.test.jsx` (every page, reload, disconnect, switch before sign, switch event) + Adena unit tests. `npm run verify` exit 0, 333 tests. Findings in `docs/reviews/2026-12-15-wallet-security.md`.
+- **2026-12-15 Phase 3 verified on testnet** — Adesope saved `mum` and sent 1 GNOT by voice. Hashes found on chain by scanning blocks for his address (AddContact `a295af7a8dd55975f0e0f7c1faaa229c81757ba30c47a40352f20249f71b4f05`, Send `f6c673afca061c526da3b2891ac2b2e042ba3d0f972a7883d985a975f6b88b9e`); the realm page reads it back. Sidebar scrollbar hidden (it showed at his zoom).
 - **2026-12-15 Sidebar wallet** — Adesope asked: sidebar no longer scrolls away on desktop (sticky, full height; checked scrollY 600 → sidebar top 0); Connect Adena button in the sidebar; when connected it shows `g1…` + last 4 with a Disconnect button (also "disconnect" by voice). Adena has no dApp disconnect call, so Earshot forgets the address and clears pay data, and says how to remove the site in Adena. Screenshots at 1440 and 390 px. `npm run verify` exit 0.
 - **2026-12-15 Fix: Enter after a Pay form** — Adesope found that after Add contact, Enter didn't confirm (focus stayed in the form, so Enter re-submitted it). Pay forms now move focus to the command box, where Enter confirms. Test added (fails without the fix). `npm run verify` exit 0, 321 tests.
 - **2026-12-15 Phase 4 verified on testnet** — Adesope took quest 2 by voice (tx `76d09bb1701cafec5230059b3307a9b6beffd1f218b8e4180fc8a920bda05354`, height 1880752). Checked on chain: board shows it taken by his address. Phase 4 acceptance met.
@@ -156,7 +157,8 @@ Planned list: `ROADMAP.md` §5. Open now:
   5. Send me: the transaction hash shown under "Hear it back" (or the exact words Earshot said if it fails).
   6. Then Act 3 is ready to record.
 - [ ] **M8 — Rough entry** (after M5 and M6a; before Tue 10:00 PM WAT). Record a short screen video of `/try`: press A, open quest board, P, D (and Act 3 if M6a worked). Submit the DoraHacks BUIDL with the repo link, the Vercel link and the video. I'll write the short description text for you when you're ready.
-- [ ] **M6b — First voice payment on testnet** (after M4; gives the Phase 3 tx hashes and Acts 4–5).
+- [x] **M6b — First voice payment on testnet.** Done 2026-12-15: AddContact `mum` tx `a295af7a8dd55975f0e0f7c1faaa229c81757ba30c47a40352f20249f71b4f05` (height 1880831), Send 1 GNOT to mum tx `f6c673afca061c526da3b2891ac2b2e042ba3d0f972a7883d985a975f6b88b9e` (height 1881582, no error). Realm page for the owner reads "You sent 1 GNOT to mum." **Acts 4–5 ready to record** (Act 5's request flow still unrun live).
+- ~~M6b guide~~ (after M4; gives the Phase 3 tx hashes and Acts 4–5).
   1. In Adena, click your account name, then **Add account** to make a second account (call it Mum). Copy its `g1…` address. Switch back to your first account.
   2. Open your Vercel link and go to **Pay**. Press K and approve Adena.
   3. In **Add a contact**, type the name `mum` and paste Mum's address. Click **Add contact**. Press Enter twice, then approve in Adena without editing.
