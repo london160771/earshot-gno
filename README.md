@@ -4,11 +4,11 @@
 
 Earshot is a Gno wallet you can talk to. It reads Gno apps out loud and lets you use them by voice.
 
-Earshot is a voice-first wallet for Gno, built for blind and low-vision people and useful for anyone who'd rather talk than tap. Gno apps are text first and list their own actions on chain, so Earshot can read any simple Gno app aloud and run it by voice. Pay people by the name you saved, and hear every amount read back before you confirm twice. Pay by @name and a daily spending cap with a session key are planned next.
+Earshot is a voice-first wallet for Gno, built for blind and low-vision people and useful for anyone who'd rather talk than tap. Gno apps are text first and list their own actions on chain, so Earshot can read any simple Gno app aloud and run it by voice. Pay people by the name you saved, and hear every amount read back before you confirm twice. You can save people by their Gno @name. A daily spending cap with a session key is planned.
 
 Anyone can use it: connect your own Adena wallet and you get your own contacts, payment requests and history, kept under your own address on chain.
 
-> Built for **Gnome Tavern** (DoraHacks, Gno.land). Status: testnet build in progress. Working now: Listen, Try it, Pay, and the voice browser on the Tavern quest board. See [PROJECT_STATE.md](PROJECT_STATE.md) for what works today and [REAL_VS_MOCKED.md](REAL_VS_MOCKED.md) for what's real.
+> Built for **Gnome Tavern** (DoraHacks, Gno.land). Status: testnet build in progress. Working now: Listen, Try it, Pay (with @names), and the voice browser on the Tavern quest board and Tavern Bets. See [PROJECT_STATE.md](PROJECT_STATE.md) for what works today and [REAL_VS_MOCKED.md](REAL_VS_MOCKED.md) for what's real.
 
 [Live app](#) · [Try it, no wallet](#) · [Testnet realm](#) · [Mainnet realm](#) · [Demo video](#)
 
@@ -41,10 +41,10 @@ Sources:
 
 `LISTEN → HEAR WHAT YOU CAN DO → SAY IT → HEAR IT BACK → CONFIRM TWICE`
 
-- **Hear simple Gno apps.** "Open quest board." Earshot reads a short summary, then the page, with long addresses turned into "address ending 7 x q 4" and amounts said as GNOT. Apps on the list today: Earshot and the Tavern quest board.
+- **Hear simple Gno apps.** "Open quest board." Earshot reads a short summary, then the page, with long addresses turned into "address ending 7 x q 4" and amounts said as GNOT. Apps on the list today: Earshot, the Tavern quest board, Tavern Bets, and Gno names (`r/sys/users`, read only).
 - **A spoken menu, from the chain itself.** "What can I do?" Earshot reads the app's own action list and notes as a numbered menu. "Number 2." It asks each input one at a time (whole number, yes or no, text, or a g1 address).
 - **Hear it back, confirm twice.** Every action is read back in full, including how much GNOT it sends (even zero). Nothing goes to Adena until you've said yes twice.
-- **Pay people by name.** Save "Mum" once with her address, then "send 5 GNOT to Mum". (Saving by @name is next.)
+- **Pay people by name.** Save "Mum" once with her address, then "send 5 GNOT to Mum". Or save by @name: "add contact Ada at @ada" looks Ada up in `r/sys/users` and reads back her address ending.
 - **A wait for new contacts.** The Earshot realm won't pay a contact you saved a few minutes ago, so a scammer who talks you into saving "Support" can't be paid on the spot.
 - **Ask and pay requests.** "Ask Mum for 2.5 GNOT for groceries." Mum hears it and says "pay request 4". The realm checks the asker and the amount.
 - **A page you can read with no app.** The Earshot realm page on gno.land is plain sentences a screen reader reads top to bottom.
@@ -64,7 +64,7 @@ Sources:
 Earshot started before Gnome Tavern as a voice-first Solana app (also entered in the Long Tail hackathon, repo `london160771/earshot`). This repo is a separate, Gno-only copy.
 
 - **Reused from Solana Earshot:** the speech modes and announcer, voice input, the rule-based command parser, the read-back and confirm-twice flow, keyboard shortcuts, Car mode, Settings and the accessibility tests.
-- **New for Gnome Tavern:** the `earshot` realm (contacts by spoken name, new-contact wait, payment requests, plain-text page), the voice browser for Gno apps (Render pages and on-chain action lists read aloud), Adena connect and signing, and Try it. Planned: pay by @name and the session-key daily cap.
+- **New for Gnome Tavern:** the `earshot` realm (contacts by spoken name, new-contact wait, payment requests, plain-text page), the voice browser for Gno apps (Render pages and on-chain action lists read aloud), Adena connect and signing, Try it, and saving contacts by @name. Planned: the session-key daily cap.
 - **Removed:** everything Solana (wallets, swaps, prices, charts, stocks).
 
 ## How it uses Gno
@@ -75,7 +75,7 @@ Earshot started before Gnome Tavern as a voice-first Solana app (also entered in
 | `Render()` (`vm/qrender`) | Reads any app's page aloud | `client/src/gno/rpc.js`, `client/src/gno/speak/` |
 | Action list + notes (`vm/qfuncs`, `vm/qdoc`) | Spoken numbered menu | `client/src/gno/menu/` |
 | `vm/qeval` | Reads your contacts and requests from the realm | `client/src/gno/hooks/usePay.js` |
-| `r/sys/users` | Pay and save people by @name (planned, Phase 5) | not built yet |
+| `r/sys/users` | Save people by @name (`ResolveName` via `vm/qeval`) | `client/src/gno/names.js` |
 | Session keys | Daily cap enforced by the chain (planned, only if the network accepts them) | not built yet |
 | Adena | Signing | `client/src/gno/adena.js` |
 

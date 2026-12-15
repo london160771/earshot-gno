@@ -61,13 +61,13 @@ export function BlindGuide() {
           Press A to hear the app list, then say &ldquo;open quest board&rdquo;. Press P to hear the
           page, with long g1 addresses shortened. Press D to hear what you can do: a numbered list
           made from the app&rsquo;s own action list on chain. Say &ldquo;number 2&rdquo;, answer
-          each question, then hear it back and confirm twice. Earshot only opens apps on its list.
+          each question, then hear it back and confirm twice. When an action sends GNOT, like a bet, Earshot asks how much. Earshot only opens apps on its list: Earshot, the Tavern quest board, Tavern Bets and Gno names (read only).
         </p>
       </GuideSection>
 
       <GuideSection id="blind-pay" title="Paying people">
         <p>
-          Open Pay. Save a contact first, with a name and their g1 address. Contacts are public on
+          Open Pay. Save a contact first, with a name and their g1 address or their Gno @name, for example &ldquo;add contact Ada at @ada&rdquo;. Contacts are public on
           chain, so a nickname is safer than a real name. A new contact can be paid after about 10
           minutes, which protects you from a swapped address. Then say &ldquo;send 5 GNOT to
           mum&rdquo;. Earshot reads back the name, when you saved it, the last four characters of

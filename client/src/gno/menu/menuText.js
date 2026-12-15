@@ -20,6 +20,9 @@ export function spokenValue(param, value, names = {}) {
 export function actionParts(appName, item, values, names = {}) {
   return [
     `${item.label} on ${appName}`,
-    ...item.params.map((p, i) => `${p.label} ${spokenValue(p, values[i], names)}`),
+    ...item.params.map((p, i) => {
+      const separator = p.kind === INPUT_KINDS.YES_NO ? ': ' : ' ';
+      return `${p.label}${separator}${spokenValue(p, values[i], names)}`;
+    }),
   ];
 }

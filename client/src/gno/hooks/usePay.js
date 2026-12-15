@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 import { spokenError } from '../../core/errorEnvelope.js';
 import { GnoError, gnoError } from '../errors.js';
+import { resolveName } from '../names.js';
 import { ACTIVE_NETWORK, EARSHOT_REALM_PATH } from '../networks.js';
 import { rpc } from '../rpc.js';
 import { parseContacts, parseQevalString, parseRequests } from '../pay/chainData.js';
@@ -72,7 +73,10 @@ export function usePay({ announce, account, start }) {
           realmPath: EARSHOT_REALM_PATH,
           secondsPerBlock: ACTIVE_NETWORK.secondsPerBlock,
         };
-        start(PLANS[intent](ctx, amountSlots(slots)));
+        const resolved = slots.atName
+          ? { ...slots, address: await resolveName(slots.atName) }
+          : slots;
+        start(PLANS[intent](ctx, amountSlots(resolved)));
       } catch (err) {
         sayError(err);
       }

@@ -258,15 +258,6 @@
       }
     },
     {
-      "text": "add contact ada",
-      "expect": {
-        "status": "ask",
-        "intent": "contacts.add",
-        "missing": "address",
-        "prompt": "Type or paste the g1 address after the name."
-      }
-    },
-    {
       "text": "remove contact ada",
       "expect": {
         "status": "ok",
@@ -346,6 +337,58 @@
         "intent": "control.choose",
         "slots": {
           "index": 2
+        }
+      }
+    },
+    {
+      "text": "add contact Ada at @ada",
+      "expect": {
+        "status": "ok",
+        "intent": "contacts.add",
+        "slots": {
+          "name": "ada",
+          "atName": "ada"
+        }
+      }
+    },
+    {
+      "text": "add contact Ada at ada",
+      "expect": {
+        "status": "ok",
+        "intent": "contacts.add",
+        "slots": {
+          "name": "ada",
+          "atName": "ada"
+        }
+      }
+    },
+    {
+      "text": "add contact @moul",
+      "expect": {
+        "status": "ok",
+        "intent": "contacts.add",
+        "slots": {
+          "name": "moul",
+          "atName": "moul"
+        }
+      }
+    },
+    {
+      "text": "add contact ada",
+      "expect": {
+        "status": "ask",
+        "intent": "contacts.add",
+        "missing": "address",
+        "prompt": "Say their @name, or type or paste the g1 address."
+      }
+    },
+    {
+      "text": "open tavern bets",
+      "expect": {
+        "status": "ok",
+        "intent": "apps.open",
+        "slots": {
+          "name": "tavern bets"
         }
       }
     },

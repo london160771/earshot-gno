@@ -88,7 +88,7 @@ export function planPayRequest(ctx, { id, ugnot }) {
   });
 }
 
-export function planAddContact(ctx, { name, address }) {
+export function planAddContact(ctx, { name, address, atName }) {
   const clean = cleanContactName(name);
   if (!isGnoAddress(address)) fail('BAD_ADDRESS');
   if (ctx.contacts.some((c) => c.name === clean)) fail('NAME_TAKEN');
@@ -100,6 +100,7 @@ export function planAddContact(ctx, { name, address }) {
     readBack(
       [
         `Add contact ${clean} on Earshot`,
+        ...(atName ? [`@${atName}`] : []),
         spokenAddress(address),
         'contacts are public on chain, so a nickname is safer',
       ],

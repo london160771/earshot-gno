@@ -6,6 +6,8 @@ import { planAppCall } from '../src/gno/menu/planCall.js';
 import { actionLabel, actionSummary, paramLabel } from '../src/gno/menu/words.js';
 import doc from './fixtures/questboard.qdoc.json';
 import funcs from './fixtures/questboard.qfuncs.json';
+import betsDoc from './fixtures/tavernbets.qdoc.json';
+import betsFuncs from './fixtures/tavernbets.qfuncs.json';
 
 const BOARD = { name: 'Tavern quest board', path: 'gno.land/r/x/tavernboard' };
 
@@ -30,7 +32,7 @@ describe('menu builder — quest board fixture (PRD §19, FR-VB-002)', () => {
 
   it('reads the menu as one spoken list', () => {
     expect(menuText(BOARD.name, menu)).toBe(
-      'Tavern quest board actions. 1, Post quest: pins a new quest to the board. Returns the quest id. 2, Accept quest: takes an open quest. 3, Complete quest: confirms an accepted quest is done and awards renown. 4, Cancel quest: calls a quest off the board. 5, Abandon quest: returns an accepted quest to the open board. Say number and the action.',
+      'Tavern quest board actions. 1, Post quest: pins a new quest to the board. 2, Accept quest: takes an open quest. 3, Complete quest: confirms an accepted quest is done and awards renown. 4, Cancel quest: calls a quest off the board. 5, Abandon quest: returns an accepted quest to the open board. Say number and the action.',
     );
   });
 
@@ -53,6 +55,31 @@ describe('menu builder — quest board fixture (PRD §19, FR-VB-002)', () => {
   it('drops functions the chain does not list as callable (fail closed)', () => {
     const only = buildMenu({ doc, funcs: funcs.filter((f) => f.FuncName === 'AcceptQuest') });
     expect(only.items.map((i) => i.func)).toEqual(['AcceptQuest']);
+  });
+});
+
+describe('menu builder — Tavern Bets fixture (Phase 5)', () => {
+  const menu = buildMenu({ doc: betsDoc, funcs: betsFuncs });
+  const BETS = { name: 'Tavern Bets', path: 'gno.land/r/x/tavernbets' };
+
+  it('always builds the same menu', () => {
+    expect(menuText(BETS.name, menu)).toMatchSnapshot();
+  });
+
+  it('asks for GNOT only on the wager function', () => {
+    expect(menu.items.filter((i) => i.asksCoins).map((i) => i.func)).toEqual(['Bet']);
+  });
+
+  it('reads back a bet with the GNOT it sends', () => {
+    const bet = menu.items.find((i) => i.func === 'Bet');
+    expect(
+      planAppCall({ app: BETS, item: bet, values: ['1', 'true'], sendUgnot: 2_000_000n }),
+    ).toMatchObject({
+      args: ['1', 'true'],
+      sendUgnot: 2_000_000n,
+      readBack:
+        'Bet on Tavern Bets, market id 1, yes: yes, sending 2 GNOT. Say confirm or press Enter, twice. Escape cancels.',
+    });
   });
 });
 
@@ -118,6 +145,9 @@ describe('menu building rules', () => {
     expect(paramLabel('marketID', 'Bet')).toBe('market id');
     expect(paramLabel('rewardNote', 'PostQuest')).toBe('reward note');
     expect(actionSummary('Send', 'Send pays a contact.\n')).toBe('pays a contact.');
+    expect(actionSummary('X', 'X runs after durationMinutes. More.')).toBe(
+      'runs after duration minutes.',
+    );
   });
 });
 

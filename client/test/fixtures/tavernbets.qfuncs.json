@@ -1,0 +1,70 @@
+[
+  {
+    "FuncName": "CreateMarket",
+    "Params": [
+      {
+        "Name": "cur",
+        "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+        "Value": ""
+      },
+      { "Name": "question", "Type": "string", "Value": "" },
+      { "Name": "durationMinutes", "Type": "int64", "Value": "" }
+    ],
+    "Results": [{ "Name": ".res.0", "Type": "int", "Value": "" }]
+  },
+  {
+    "FuncName": "Bet",
+    "Params": [
+      {
+        "Name": "cur",
+        "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+        "Value": ""
+      },
+      { "Name": "marketID", "Type": "int", "Value": "" },
+      { "Name": "yes", "Type": "bool", "Value": "" }
+    ],
+    "Results": null
+  },
+  {
+    "FuncName": "Resolve",
+    "Params": [
+      {
+        "Name": "cur",
+        "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+        "Value": ""
+      },
+      { "Name": "marketID", "Type": "int", "Value": "" },
+      { "Name": "outcome", "Type": "bool", "Value": "" }
+    ],
+    "Results": null
+  },
+  {
+    "FuncName": "Claim",
+    "Params": [
+      {
+        "Name": "cur",
+        "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+        "Value": ""
+      },
+      { "Name": "marketID", "Type": "int", "Value": "" }
+    ],
+    "Results": [{ "Name": ".res.0", "Type": "int64", "Value": "" }]
+  },
+  {
+    "FuncName": "Refund",
+    "Params": [
+      {
+        "Name": "cur",
+        "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+        "Value": ""
+      },
+      { "Name": "marketID", "Type": "int", "Value": "" }
+    ],
+    "Results": [{ "Name": ".res.0", "Type": "int64", "Value": "" }]
+  },
+  {
+    "FuncName": "Render",
+    "Params": [{ "Name": "path", "Type": "string", "Value": "" }],
+    "Results": [{ "Name": ".res.0", "Type": "string", "Value": "" }]
+  }
+]

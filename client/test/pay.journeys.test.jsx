@@ -229,6 +229,44 @@ describe('Pay journeys (PRD §22, INV-2)', () => {
     });
   });
 
+  it('Journey D: add contact by @name reads back the name and address ending', async () => {
+    const rpc = chain();
+    const users = {
+      'vm/qeval gno.land/r/sys/users.ResolveName("ada")': okResponse(
+        '(&(struct{("g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5" .uverse.address),("ada" string),(false bool)} gno.land/r/sys/users.UserData) *gno.land/r/sys/users.UserData)\n(true bool)',
+      ),
+      'vm/qeval gno.land/r/sys/users.ResolveName("nobody")': okResponse(
+        '(nil *gno.land/r/sys/users.UserData)\n(false bool)',
+      ),
+    };
+    const base = rpc.fetchImpl.getMockImplementation();
+    rpc.fetchImpl.mockImplementation(async (url, init) => {
+      const { params } = JSON.parse(init.body);
+      const key = params?.data
+        ? `${params.path} ${Buffer.from(params.data, 'base64').toString()}`
+        : '';
+      if (users[key]) return { ok: true, status: 200, json: async () => users[key] };
+      return base(url, init);
+    });
+    const { user, adena } = await connectedPay();
+    await say(user, 'add contact Ada at ada');
+    expect(polite()).toBe(
+      'Add contact ada on Earshot, @ada, address ending s q f 5, contacts are public on chain, so a nickname is safer, sending zero GNOT. Say confirm or press Enter, twice. Escape cancels.',
+    );
+    await gap();
+    await say(user, 'confirm');
+    await gap();
+    await say(user, 'confirm');
+    expect(adena.DoContract.mock.calls[0][0].messages[0].value).toMatchObject({
+      func: 'AddContact',
+      args: ['ada', 'g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5'],
+      send: '',
+    });
+    await say(user, 'add contact bob at @nobody');
+    expect(assertive()).toBe('That @name was not found. Say the name again.');
+    expect(adena.DoContract).toHaveBeenCalledTimes(1);
+  });
+
   it('hears contacts', async () => {
     chain();
     const { user } = await connectedPay();

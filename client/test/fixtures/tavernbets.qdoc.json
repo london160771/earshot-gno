@@ -1,0 +1,314 @@
+{
+  "package_path": "gno.land/r/g1f32nmr66mmu8yu3kty2z9y9pvsmwtymx7yz595/tavernbets",
+  "package_line": "package tavernbets // import \"gno.land/r/g1f32nmr66mmu8yu3kty2z9y9pvsmwtymx7yz595/tavernbets\"",
+  "package_doc": "Package tavernbets is a mini prediction-market realm for the Gnome Tavern Hackathon. Anyone can create a yes/no market, bet test-GNOT on either side, and winners claim a pro-rata share of the pool after the creator resolves the market.\n\nFlow: CreateMarket -\u003e Bet (YES/NO with ugnot attached) -\u003e Resolve by the creator after the deadline -\u003e Claim by each winner.\n",
+  "imports": ["chain", "chain/banker", "chain/runtime/unsafe", "strconv", "strings", "time"],
+  "bugs": null,
+  "values": [
+    {
+      "signature": "const (\n\t// ugnotDenom is the native coin of Gno.land. 1 GNOT = 1_000_000 ugnot.\n\tugnotDenom = \"ugnot\"\n\t// ugnotPerGNOT converts ugnot amounts to whole GNOT for display.\n\tugnotPerGNOT = int64(1_000_000)\n\t// maxMarketMinutes caps how far ahead a market deadline can be set\n\t// (525600 minutes = 365 days).\n\tmaxMarketMinutes = int64(525600)\n)",
+      "const": true,
+      "values": [
+        { "name": "ugnotDenom", "doc": "", "type": "" },
+        { "name": "ugnotPerGNOT", "doc": "", "type": "" },
+        { "name": "maxMarketMinutes", "doc": "", "type": "" }
+      ],
+      "doc": "",
+      "file": "tavernbets.gno",
+      "line": "19"
+    },
+    {
+      "signature": "var markets []Market",
+      "const": false,
+      "values": [{ "name": "markets", "doc": "", "type": "[]Market" }],
+      "doc": "Realm state: every market ever created, and the next market id.\n",
+      "file": "tavernbets.gno",
+      "line": "52"
+    },
+    {
+      "signature": "var nextMarketID = 1",
+      "const": false,
+      "values": [{ "name": "nextMarketID", "doc": "", "type": "" }],
+      "doc": "",
+      "file": "tavernbets.gno",
+      "line": "53"
+    }
+  ],
+  "funcs": [
+    {
+      "type": "",
+      "name": "Bet",
+      "crossing": true,
+      "signature": "func Bet(cur realm, marketID int, yes bool)",
+      "doc": "Bet wagers the ugnot attached to this call on one side of a market. yes = true bets YES, false bets NO.\n",
+      "params": [
+        { "name": "cur", "type": "realm", "doc": "" },
+        { "name": "marketID", "type": "int", "doc": "" },
+        { "name": "yes", "type": "bool", "doc": "" }
+      ],
+      "results": [],
+      "file": "tavernbets.gno",
+      "line": "203"
+    },
+    {
+      "type": "",
+      "name": "Claim",
+      "crossing": true,
+      "signature": "func Claim(cur realm, marketID int) int64",
+      "doc": "Claim pays the caller their pro-rata share of a resolved market and returns the amount paid, in ugnot.\n",
+      "params": [
+        { "name": "cur", "type": "realm", "doc": "" },
+        { "name": "marketID", "type": "int", "doc": "" }
+      ],
+      "results": [{ "name": "", "type": "int64", "doc": "" }],
+      "file": "tavernbets.gno",
+      "line": "224"
+    },
+    {
+      "type": "",
+      "name": "CreateMarket",
+      "crossing": true,
+      "signature": "func CreateMarket(cur realm, question string, durationMinutes int64) int",
+      "doc": "CreateMarket opens a yes/no market that resolves after durationMinutes. Minutes (not days) so the full create -\u003e bet -\u003e resolve -\u003e claim loop is demoable in one session; a 1-day market is durationMinutes = 1440. Returns the new market id.\n",
+      "params": [
+        { "name": "cur", "type": "realm", "doc": "" },
+        { "name": "question", "type": "string", "doc": "" },
+        { "name": "durationMinutes", "type": "int64", "doc": "" }
+      ],
+      "results": [{ "name": "", "type": "int", "doc": "" }],
+      "file": "tavernbets.gno",
+      "line": "190"
+    },
+    {
+      "type": "",
+      "name": "Refund",
+      "crossing": true,
+      "signature": "func Refund(cur realm, marketID int) int64",
+      "doc": "Refund returns the caller's full stake on a market that resolved with no winning bets (nobody bet on the winning side). If winners exist, use Claim instead.\n",
+      "params": [
+        { "name": "cur", "type": "realm", "doc": "" },
+        { "name": "marketID", "type": "int", "doc": "" }
+      ],
+      "results": [{ "name": "", "type": "int64", "doc": "" }],
+      "file": "tavernbets.gno",
+      "line": "271"
+    },
+    {
+      "type": "",
+      "name": "Render",
+      "crossing": false,
+      "signature": "func Render(path string) string",
+      "doc": "Render shows all markets as Markdown for gnoweb.\n",
+      "params": [{ "name": "path", "type": "string", "doc": "" }],
+      "results": [{ "name": "", "type": "string", "doc": "" }],
+      "file": "tavernbets.gno",
+      "line": "286"
+    },
+    {
+      "type": "",
+      "name": "Resolve",
+      "crossing": true,
+      "signature": "func Resolve(cur realm, marketID int, outcome bool)",
+      "doc": "Resolve settles a market with the final outcome (true = YES won).\n",
+      "params": [
+        { "name": "cur", "type": "realm", "doc": "" },
+        { "name": "marketID", "type": "int", "doc": "" },
+        { "name": "outcome", "type": "bool", "doc": "" }
+      ],
+      "results": [],
+      "file": "tavernbets.gno",
+      "line": "215"
+    },
+    {
+      "type": "",
+      "name": "claimWinnings",
+      "crossing": false,
+      "signature": "func claimWinnings(caller address, marketID int) int64",
+      "doc": "claimWinnings computes the payout for a winner and marks the claim. Payout = stake + stake\\*losingPool/winningPool, in integer math. Any dust left by rounding stays in the realm. Panics for losers, double claims, unresolved markets, and markets with no winning bets at all.\n",
+      "params": [
+        { "name": "caller", "type": "address", "doc": "" },
+        { "name": "marketID", "type": "int", "doc": "" }
+      ],
+      "results": [{ "name": "", "type": "int64", "doc": "" }],
+      "file": "tavernbets.gno",
+      "line": "161"
+    },
+    {
+      "type": "",
+      "name": "createMarket",
+      "crossing": false,
+      "signature": "func createMarket(caller address, question string, deadline int64, now int64) int",
+      "doc": "createMarket opens a new market. The deadline must be in the future.\n",
+      "params": [
+        { "name": "caller", "type": "address", "doc": "" },
+        { "name": "question", "type": "string", "doc": "" },
+        { "name": "deadline", "type": "int64", "doc": "" },
+        { "name": "now", "type": "int64", "doc": "" }
+      ],
+      "results": [{ "name": "", "type": "int", "doc": "" }],
+      "file": "tavernbets.gno",
+      "line": "66"
+    },
+    {
+      "type": "",
+      "name": "formatGNOT",
+      "crossing": false,
+      "signature": "func formatGNOT(ugnot int64) string",
+      "doc": "formatGNOT renders an ugnot amount as \"X.XXXXXX GNOT\".\n",
+      "params": [{ "name": "ugnot", "type": "int64", "doc": "" }],
+      "results": [{ "name": "", "type": "string", "doc": "" }],
+      "file": "tavernbets.gno",
+      "line": "322"
+    },
+    {
+      "type": "",
+      "name": "hasClaimed",
+      "crossing": false,
+      "signature": "func hasClaimed(m *Market, bettor address) bool",
+      "doc": "hasClaimed reports whether bettor already claimed on this market.\n",
+      "params": [
+        { "name": "m", "type": "*Market", "doc": "" },
+        { "name": "bettor", "type": "address", "doc": "" }
+      ],
+      "results": [{ "name": "", "type": "bool", "doc": "" }],
+      "file": "tavernbets.gno",
+      "line": "138"
+    },
+    {
+      "type": "",
+      "name": "hasRefunded",
+      "crossing": false,
+      "signature": "func hasRefunded(m *Market, bettor address) bool",
+      "doc": "hasRefunded reports whether bettor already refunded on this market.\n",
+      "params": [
+        { "name": "m", "type": "*Market", "doc": "" },
+        { "name": "bettor", "type": "address", "doc": "" }
+      ],
+      "results": [{ "name": "", "type": "bool", "doc": "" }],
+      "file": "tavernbets.gno",
+      "line": "148"
+    },
+    {
+      "type": "",
+      "name": "pad6",
+      "crossing": false,
+      "signature": "func pad6(n int64) string",
+      "doc": "pad6 left-pads a number with zeroes to 6 digits.\n",
+      "params": [{ "name": "n", "type": "int64", "doc": "" }],
+      "results": [{ "name": "", "type": "string", "doc": "" }],
+      "file": "tavernbets.gno",
+      "line": "329"
+    },
+    {
+      "type": "",
+      "name": "placeBet",
+      "crossing": false,
+      "signature": "func placeBet(caller address, marketID int, yes bool, amount int64, now int64)",
+      "doc": "placeBet records a wager of amount ugnot on one side of a market.\n",
+      "params": [
+        { "name": "caller", "type": "address", "doc": "" },
+        { "name": "marketID", "type": "int", "doc": "" },
+        { "name": "yes", "type": "bool", "doc": "" },
+        { "name": "amount", "type": "int64", "doc": "" },
+        { "name": "now", "type": "int64", "doc": "" }
+      ],
+      "results": [],
+      "file": "tavernbets.gno",
+      "line": "85"
+    },
+    {
+      "type": "",
+      "name": "refundBet",
+      "crossing": false,
+      "signature": "func refundBet(caller address, marketID int) int64",
+      "doc": "refundBet returns the caller's full stake on a market that resolved with no winning bets at all, and marks the refund. This is the fix for the locked-funds case: when a market resolves to a side nobody bet on, the losing side's funds would otherwise stay in the realm forever. Each loser refunds their own stake; the refund is exact (no rounding dust). Panics for unresolved markets, markets with winners (use Claim instead), callers who staked nothing, and double refunds.\n",
+      "params": [
+        { "name": "caller", "type": "address", "doc": "" },
+        { "name": "marketID", "type": "int", "doc": "" }
+      ],
+      "results": [{ "name": "", "type": "int64", "doc": "" }],
+      "file": "tavernbets.gno",
+      "line": "245"
+    },
+    {
+      "type": "",
+      "name": "resolveMarket",
+      "crossing": false,
+      "signature": "func resolveMarket(caller address, marketID int, outcome bool, now int64)",
+      "doc": "resolveMarket settles a market. Only the creator, only after the deadline, only once.\n",
+      "params": [
+        { "name": "caller", "type": "address", "doc": "" },
+        { "name": "marketID", "type": "int", "doc": "" },
+        { "name": "outcome", "type": "bool", "doc": "" },
+        { "name": "now", "type": "int64", "doc": "" }
+      ],
+      "results": [],
+      "file": "tavernbets.gno",
+      "line": "107"
+    },
+    {
+      "type": "",
+      "name": "stakeOn",
+      "crossing": false,
+      "signature": "func stakeOn(m *Market, bettor address, yes bool) int64",
+      "doc": "stakeOn returns how much bettor staked on the given side (0 if none).\n",
+      "params": [
+        { "name": "m", "type": "*Market", "doc": "" },
+        { "name": "bettor", "type": "address", "doc": "" },
+        { "name": "yes", "type": "bool", "doc": "" }
+      ],
+      "results": [{ "name": "", "type": "int64", "doc": "" }],
+      "file": "tavernbets.gno",
+      "line": "123"
+    },
+    {
+      "type": "",
+      "name": "mustMarket",
+      "crossing": false,
+      "signature": "func mustMarket(id int) *Market",
+      "doc": "mustMarket returns the market with the given id, or panics.\n",
+      "params": [{ "name": "id", "type": "int", "doc": "" }],
+      "results": [{ "name": "", "type": "*Market", "doc": "" }],
+      "file": "tavernbets.gno",
+      "line": "56"
+    }
+  ],
+  "types": [
+    {
+      "name": "Market",
+      "type": "struct {\n\tID       int\n\tQuestion string\n\tCreator  address\n\tDeadline int64 // unix seconds\n\tYesPool  int64 // ugnot\n\tNoPool   int64 // ugnot\n\tYesBets  []Wager\n\tNoBets   []Wager\n\tResolved bool\n\tOutcome  bool // true = YES won\n\tClaimed  []address\n\tRefunded []address\n}",
+      "doc": "Market is a yes/no prediction market.\n",
+      "alias": false,
+      "kind": "struct",
+      "fields": [
+        { "name": "ID", "type": "int", "doc": "" },
+        { "name": "Question", "type": "string", "doc": "" },
+        { "name": "Creator", "type": "address", "doc": "" },
+        { "name": "Deadline", "type": "int64", "doc": "// unix seconds\n" },
+        { "name": "YesPool", "type": "int64", "doc": "// ugnot\n" },
+        { "name": "NoPool", "type": "int64", "doc": "// ugnot\n" },
+        { "name": "YesBets", "type": "[]Wager", "doc": "" },
+        { "name": "NoBets", "type": "[]Wager", "doc": "" },
+        { "name": "Resolved", "type": "bool", "doc": "" },
+        { "name": "Outcome", "type": "bool", "doc": "// true = YES won\n" },
+        { "name": "Claimed", "type": "[]address", "doc": "" },
+        { "name": "Refunded", "type": "[]address", "doc": "" }
+      ],
+      "file": "tavernbets.gno",
+      "line": "36"
+    },
+    {
+      "name": "Wager",
+      "type": "struct {\n\tBettor address\n\tAmount int64 // ugnot\n}",
+      "doc": "Wager is one bet on one side of a market.\n",
+      "alias": false,
+      "kind": "struct",
+      "fields": [
+        { "name": "Bettor", "type": "address", "doc": "" },
+        { "name": "Amount", "type": "int64", "doc": "// ugnot\n" }
+      ],
+      "file": "tavernbets.gno",
+      "line": "30"
+    }
+  ]
+}

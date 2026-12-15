@@ -6,3 +6,5 @@ package-lock.json
 docs/gate0
 client/test/fixtures/questboard.qdoc.json
 client/test/fixtures/questboard.qfuncs.json
+client/test/fixtures/tavernbets.qdoc.json
+client/test/fixtures/tavernbets.qfuncs.json

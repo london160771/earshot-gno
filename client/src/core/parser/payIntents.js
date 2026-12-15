@@ -73,17 +73,21 @@ export function contacts(words) {
   if (words[0] === 'add' && words[1] === 'contact') {
     const address = words.find((w) => GNO_ADDRESS.test(w));
     const atAt = words.indexOf('at');
-    const nameEnd = atAt === -1 ? words.indexOf(address) : atAt;
-    const name = nameFrom(words.slice(2, nameEnd === -1 ? undefined : nameEnd));
+    const spokenAt = atAt !== -1 && atAt === words.length - 2 ? `@${words[atAt + 1]}` : undefined;
+    const atWord = words.find((w) => /^@\w/.test(w)) ?? (address ? undefined : spokenAt);
+    const target = address ?? atWord;
+    const nameEnd = atAt === -1 ? words.indexOf(target) : atAt;
+    const name =
+      nameFrom(words.slice(2, nameEnd === -1 ? undefined : nameEnd)) ?? atWord?.slice(1) ?? null;
     if (!name)
       return ask(
         'contacts.add',
         'name',
-        'Say a name, for example: add contact mum at g1 and the address.',
+        'Say a name, for example: add contact Ada at @ada, or at a g1 address.',
       );
-    if (!address)
-      return ask('contacts.add', 'address', 'Type or paste the g1 address after the name.');
-    return ok('contacts.add', { name, address });
+    if (address) return ok('contacts.add', { name, address });
+    if (atWord) return ok('contacts.add', { name, atName: atWord.slice(1) });
+    return ask('contacts.add', 'address', 'Say their @name, or type or paste the g1 address.');
   }
   return null;
 }

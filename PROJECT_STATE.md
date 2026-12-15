@@ -10,8 +10,8 @@
 
 ## 1. Right now
 
-- **Active phase:** Rough entry (README, Checkpoint B) — PRD §27
-- **Status:** Phases 0–4 built (see build log). Realm ready to deploy; waiting on Adesope for M2, M5, M4, then M6a/M6b (not blocking the build).
+- **Active phase:** Phase 6 — daily cap (blocked on Gate 0 item 3, manual M3); rough entry waiting on Adesope
+- **Status:** Phases 0–5 built (see build log). Realm ready to deploy; waiting on Adesope for M2, M5, M4, then M6a/M6b (not blocking the build).
 - **Next step:** Adesope: M2 → M5 → M6a (take a quest) → M4 → M6b → M8 (record + submit). When the realm path arrives, set it as the default in `client/src/gno/networks.js` and add the links to the README.
 - **Blocked by:** nothing.
 
@@ -25,7 +25,7 @@
 | 3 — Pay: contacts, send, ask, requests | Built; testnet run is manual (M3) | 2026-12-15 | see §10 | — |
 | 4 — Voice browser on the quest board | Built; testnet take-quest is manual (M6a) | 2026-12-15 | see §10 | B |
 | Rough entry (Tue 10 PM WAT) | Docs ready; waiting on M2, M5, M4, M6a, M8 | 2026-12-15 | see §10 | B done |
-| 5 — More apps + @names | Not started | | | — |
+| 5 — More apps + @names | Built; Journey D on testnet is manual | 2026-12-15 | see §10 | — |
 | 6 — Daily cap with a session key | Not started | | | — |
 | 7 — Mainnet, docs, video, final entry | Not started | | | C |
 
@@ -35,7 +35,7 @@ Never mark a phase Done until its PRD acceptance criteria pass.
 
 | Check | Command | Result | Date |
 |---|---|---|---|
-| Full gate (app) | `npm run verify` | exit 0; lint clean; 299 tests passed; build OK | 2026-12-15 |
+| Full gate (app) | `npm run verify` | exit 0; lint clean; 316 tests passed; build OK | 2026-12-15 |
 | Realm tests | `npm run test:realm` | exit 0; 8 tests pass (gno master 9f71d6e); `gno lint` clean | 2026-12-15 |
 | UI at 390px | screenshot | `/gate` and `/apps` at 390px in headless Chromium, live testnet data | 2026-12-15 |
 | Fixtures (PRD §19) | `npm test` | quest board render → speech snapshot; qfuncs + qdoc → menu snapshot; both pass | 2026-12-15 |
@@ -98,6 +98,7 @@ See `REAL_VS_MOCKED.md`. Short version: nothing is built or deployed yet.
 
 Newest first. One line per phase or meaningful change.
 
+- **2026-12-15 Phase 5** — Tavern Bets and Gno names (`r/sys/users`, read-only, PRD §16) in `apps.js`; GNOT question for functions whose doc says GNOT/ugnot is attached; `gno/names.js` resolves @names with `ResolveName` (format checked live); "add contact Ada at @ada" (or spoken "at ada") reads back "@ada, address ending …"; unknown name → `unknown_name` before Adena. Menu notes now read the first sentence with camelCase words split. Tests: `npm run verify` exit 0, 316 tests (names parsing, Journey D, bet with GNOT, read-only app, Tavern Bets menu snapshot). Live testnet read of Tavern Bets menu and r/sys/users page, no console errors. Limitation: @name works for adding contacts only; pages still say "address ending" (reverse lookups would cost one RPC call per address). Next: Phase 6 needs Gate 0 item 3 (session keys), which is manual (M3).
 - **2026-12-15 Checkpoint B + rough-entry docs** — Self-review by Opus 5.5 of Phases 2–4 against INV-1..12: fixed a second action starting while Adena is still open (now refused and spoken, tested), removed unused `isAllowedPath`. README and REAL_VS_MOCKED now say only what is built (@name and the daily cap marked planned). PRD §16 notes the menu order. `npm run verify` exit 0, 299 tests. Next: Adesope's manual tasks for the rough entry; Phase 5 after.
 - **2026-12-15 Phase 4** — (commit `2d58264`) `gno/menu/` (words, inputs, buildMenu, menuText, planCall), `apps.js` list + `findApp`, `appIntents.js` grammar, `useBrowser`, Apps screen and panels (also on Try it), A/P/D keys, guide section. Fixtures `questboard.qdoc.json` / `.qfuncs.json` copied from `docs/gate0` (prettier-ignored, byte exact). Tests: `npm run verify` exit 0, 298 tests (menu snapshot, input typing, read-back, Act 3 journey with INV-2, break-it 7, Escape/cancel mid-question, Try refusal, axe). Live testnet check of open/page/menu at 390px, no console errors. Manual: M6a. Limitation: @name inputs come in Phase 5; menu order is source order, so Accept quest is number 2. Next: rough entry.
 - **2026-12-15 Phase 3** — (commit `521e9a6`) `core/action/stateMachine.js`, pay grammar (`payIntents.js`), `gno/pay/` (chainData, plans, speakLists, agoWords), `useAction`, `usePay`, Pay screen panels, S and Q keys, Pay voice examples and guide. Tests: `npm run verify` exit 0, 239 tests (state machine, plans and refusals, qeval parsing, pay grammar fixture cases, pay journeys with INV-2 check, break-it rows 1–6, axe). Manual task M6b added (Acts 4–5). Limitation: testnet run needs M2+M4; low-confidence speech on a money command asks again. Next: Phase 4.

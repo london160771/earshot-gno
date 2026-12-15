@@ -1,5 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`menu builder — Tavern Bets fixture (Phase 5) > always builds the same menu 1`] = `"Tavern Bets actions. 1, Create market: opens a yes/no market that resolves after duration minutes. 2, Bet: wagers the ugnot attached to this call on one side of a market. 3, Resolve: settles a market with the final outcome (true = YES won). 4, Claim: pays the caller their pro-rata share of a resolved market and returns the amount paid, in ugnot. 5, Refund: returns the caller's full stake on a market that resolved with no winning bets (nobody bet on the winning side). Say number and the action."`;
+
 exports[`menu builder — quest board fixture (PRD §19, FR-VB-002) > always builds the same numbered menu 1`] = `
 {
   "items": [
@@ -28,7 +30,7 @@ exports[`menu builder — quest board fixture (PRD §19, FR-VB-002) > always bui
           "type": "string",
         },
       ],
-      "summary": "pins a new quest to the board. Returns the quest id.",
+      "summary": "pins a new quest to the board.",
       "supported": true,
     },
     {

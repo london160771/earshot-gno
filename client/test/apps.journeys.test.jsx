@@ -2,13 +2,16 @@ import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { App } from '../src/App.jsx';
-import { QUEST_BOARD_PATH } from '../src/gno/apps.js';
+import { QUEST_BOARD_PATH, TAVERN_BETS_PATH } from '../src/gno/apps.js';
 import { MIN_CONFIRM_GAP_MS } from '../src/core/action/stateMachine.js';
 import { ADDRESS, createFakeAdena } from './fakeAdena.js';
 import { installFakeRpc, okResponse } from './fakeRpc.js';
 import doc from './fixtures/questboard.qdoc.json';
 import funcs from './fixtures/questboard.qfuncs.json';
 import boardPage from './fixtures/questboard.render.md?raw';
+import betsDoc from './fixtures/tavernbets.qdoc.json';
+import betsFuncs from './fixtures/tavernbets.qfuncs.json';
+import betsPage from './fixtures/tavernbets.render.md?raw';
 
 const settle = (ms = 80) => act(() => new Promise((r) => setTimeout(r, ms)));
 const gap = () => settle(MIN_CONFIRM_GAP_MS + 20);
@@ -20,6 +23,10 @@ function chain() {
     [`vm/qrender ${QUEST_BOARD_PATH}:`]: okResponse(boardPage),
     [`vm/qdoc ${QUEST_BOARD_PATH}`]: okResponse(JSON.stringify(doc)),
     [`vm/qfuncs ${QUEST_BOARD_PATH}`]: okResponse(JSON.stringify(funcs)),
+    [`vm/qrender ${TAVERN_BETS_PATH}:`]: okResponse(betsPage),
+    [`vm/qdoc ${TAVERN_BETS_PATH}`]: okResponse(JSON.stringify(betsDoc)),
+    [`vm/qfuncs ${TAVERN_BETS_PATH}`]: okResponse(JSON.stringify(betsFuncs)),
+    'vm/qrender gno.land/r/sys/users:': okResponse('# Gno names\n\nRegistered users.\n'),
   });
 }
 
@@ -101,7 +108,9 @@ describe('Voice browser on the quest board (Act 3, PRD §27 Phase 4)', () => {
     const user = renderAt('/apps');
     await user.keyboard('a');
     await settle();
-    expect(polite()).toBe('2 apps. 1, Earshot. 2, Tavern quest board. Say open and the app name.');
+    expect(polite()).toBe(
+      '4 apps. 1, Earshot. 2, Tavern quest board. 3, Tavern Bets. 4, Gno names. Say open and the app name.',
+    );
     await user.keyboard('d');
     await settle();
     expect(polite()).toBe('Open an app first. Say apps to hear the list.');
@@ -157,6 +166,51 @@ describe('Voice browser on the quest board (Act 3, PRD §27 Phase 4)', () => {
     expect(polite()).toMatch(/^Tavern quest board actions\./);
     await say(user, 'number 2');
     expect(polite()).toBe('Try it is read-only. Nothing can be signed or sent here.');
+  });
+
+  it('Phase 5: a bet asks for GNOT and sends exactly that', async () => {
+    chain();
+    const adena = createFakeAdena();
+    vi.stubGlobal('adena', adena);
+    const user = renderAt('/apps');
+    await connect(user);
+    await say(user, 'open tavern bets');
+    await say(user, 'what can i do');
+    await say(user, 'number 2');
+    expect(polite()).toBe('Say the market id, as a whole number.');
+    await say(user, '1');
+    expect(polite()).toBe('Yes: yes or no?');
+    await say(user, 'no');
+    expect(polite()).toBe('How much GNOT should this send? Say an amount, or zero.');
+    await say(user, 'lots');
+    expect(polite()).toBe(
+      'That is not an amount. How much GNOT should this send? Say an amount, or zero.',
+    );
+    await say(user, 'two point five GNOT');
+    expect(polite()).toBe(
+      'Bet on Tavern Bets, market id 1, yes: no, sending 2 point 5 GNOT. Say confirm or press Enter, twice. Escape cancels.',
+    );
+    await gap();
+    await say(user, 'confirm');
+    await gap();
+    await say(user, 'confirm');
+    expect(adena.DoContract.mock.calls[0][0].messages[0].value).toMatchObject({
+      pkg_path: TAVERN_BETS_PATH,
+      func: 'Bet',
+      args: ['1', 'false'],
+      send: '2500000ugnot',
+    });
+  });
+
+  it('Phase 5: Gno names is read-only', async () => {
+    chain();
+    const user = renderAt('/apps');
+    await say(user, 'open gno names');
+    expect(polite()).toBe('Gno names. Say read the page.');
+    await say(user, 'what can i do');
+    expect(polite()).toBe(
+      'Earshot only reads this app. Its actions are for the people who run Gno.',
+    );
   });
 
   it('has no serious axe issues with a page and menu open', async () => {

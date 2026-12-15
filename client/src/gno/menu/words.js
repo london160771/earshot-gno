@@ -26,5 +26,7 @@ export function actionSummary(funcName, doc) {
     .replace(/\s+/g, ' ')
     .trim();
   if (!text) return 'no description.';
-  return text.startsWith(`${funcName} `) ? text.slice(funcName.length + 1) : text;
+  const body = text.startsWith(`${funcName} `) ? text.slice(funcName.length + 1) : text;
+  const first = /^.*?[.!?](?=\s|$)/.exec(body)?.[0] ?? body;
+  return first.replace(/\b[a-z]+(?:[A-Z][a-z]*)+\b/g, (word) => splitName(word).join(' '));
 }

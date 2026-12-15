@@ -365,6 +365,7 @@ No HTTP API. No database.
 | 2026-12-15 | No AI, no backend | His words: "i ain't got no AI api key to use" |
 | 2026-12-15 | Story in `STORY.md` is final; add the two researched blind users and the survey | His words: "this is the story we are sticking to, add the 2 researched blind people and the survey though" |
 | 2026-12-15 | Voice browser limited to 3–4 simple apps; GnoSwap out | Testnet check Dec 15 (ideation-2-weird.md) |
+| 2026-12-15 | `r/sys/users` is in the app list read-only: its page is read, its actions are not offered | Live `vm/qdoc` on onyx-1: every crossing function is controller/GovDAO only (RegisterUser needs a whitelisted controller realm; Propose* are GovDAO). `@name` lookups use `ResolveName` via `vm/qeval` (Gate 0 item 5) |
 | 2026-12-15 | Reusing Solana Earshot code is allowed if disclosed | DoraHacks rules: "Projects started before the program can enter if they meet the requirements above"; credit open-source parts |
 | 2026-12-15 | Keep Gno code in `gno/` and `client/src/gno/` for an easy merge later | Coordinator plan, his merge question |
 | 2026-12-15 | Agents never deploy; Adesope deploys the realm and the Vercel project | Standing rule from Solana Earshot |

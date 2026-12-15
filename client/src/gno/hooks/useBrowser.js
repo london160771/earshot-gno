@@ -16,6 +16,8 @@ const COIN_PROMPT = 'How much GNOT should this send? Say an amount, or zero.';
 const BAD_COINS = 'That is not an amount.';
 const NO_SUCH_ACTION = 'There is no action with that number. Say what can I do.';
 const OPENED_HINT = 'Say read the page, or what can I do.';
+const READ_ONLY_HINT = 'Say read the page.';
+const READ_ONLY_APP = 'Earshot only reads this app. Its actions are for the people who run Gno.';
 const CANCELLED = 'Cancelled. Nothing was sent.';
 const GNOT_WORDS = new Set(['gnot', 'gnots']);
 
@@ -62,7 +64,7 @@ export function useBrowser({ announce, start }) {
       setMenu(null);
       const cleaned = cleanPage(await rpc.render(target.path, ''));
       setPage(cleaned);
-      announce(`${cleaned.summary} ${OPENED_HINT}`);
+      announce(`${cleaned.summary} ${target.readOnly ? READ_ONLY_HINT : OPENED_HINT}`);
     },
     [announce, setPendingBoth],
   );
@@ -74,6 +76,7 @@ export function useBrowser({ announce, start }) {
 
   const listActions = useCallback(async () => {
     if (!app) return announce(OPEN_FIRST);
+    if (app.readOnly) return announce(READ_ONLY_APP);
     const built = await loadMenu(app);
     setMenu(built);
     return announce(menuText(app.name, built));

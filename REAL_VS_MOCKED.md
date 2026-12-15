@@ -2,7 +2,7 @@
 
 Stated plainly. The banner always shows the mode: **`REAL · GNO TESTNET`**, **`REAL · GNO MAINNET`** or **`TRY IT · READ-ONLY`**.
 
-Status: 2026-12-15, testnet build. Phases 0–4 built and tested with a fake Adena and fake RPC; reads checked live on testnet. No transaction has been signed with Earshot yet. Update this file at every phase.
+Status: 2026-12-15, testnet build. Phases 0–5 built and tested with a fake Adena and fake RPC; reads checked live on testnet. No transaction has been signed with Earshot yet. Update this file at every phase.
 
 | Part | Real or mocked | Proof |
 |---|---|---|
@@ -12,7 +12,7 @@ Status: 2026-12-15, testnet build. Phases 0–4 built and tested with a fake Ade
 | Spoken action menus (`vm/qfuncs`, `vm/qdoc`) | Real chain data | Quest board menu read live from testnet, 2026-12-15 |
 | Wallet balance | Real chain data | `/try` read a public testnet address live, 2026-12-15 |
 | Adena signing (pay, ask, take a quest) | Real Adena calls; only tested with a fake Adena so far | [tx hashes, manual tasks M6a/M6b] |
-| Pay by @name (`r/sys/users`) | Not built yet (Phase 5) | — |
+| Save contacts by @name (`r/sys/users`) | Real chain lookup (`ResolveName`); format checked live on testnet | Gate 0 item 5, PRD §16 |
 | Daily cap with a session key | Not built yet; only if the network accepts session keys | [Gate 0 item 3 result] |
 | Try it (`/try`) | Real chain reads, no signing | — |
 | Testing with blind users | Not done | — |
