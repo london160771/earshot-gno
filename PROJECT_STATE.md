@@ -63,8 +63,8 @@ See `REAL_VS_MOCKED.md`. Short version: nothing is built or deployed yet.
 
 | Item | Value |
 |---|---|
-| Live app (Vercel) | none yet |
-| Network | none yet |
+| Live app (Vercel) | https://earshot-gnoo.vercel.app |
+| Network | Gno testnet (onyx-1) |
 | Testnet realm path | none yet |
 | Mainnet realm path | none yet |
 | Real transactions | none yet |
@@ -98,6 +98,7 @@ See `REAL_VS_MOCKED.md`. Short version: nothing is built or deployed yet.
 
 Newest first. One line per phase or meaningful change.
 
+- **2026-12-15 Live link** — https://earshot-gnoo.vercel.app checked in headless Chromium at 390px: `/try` opened the quest board and read its menu from testnet; CSP allows the RPC; no console errors. README links added.
 - **2026-12-15 Vercel fix** — First Vercel build failed: "No workspaces found: --workspace=client" (the project's Root Directory was `client/`, reproduced locally by running `npm ci` and `npm run build -w client` from `client/`). Added `client/vercel.json` and changed the build command to `npm run build`, so both Root Directory settings build (checked both from a fresh copy). A test keeps the two configs in sync. `npm run verify` exit 0, 320 tests.
 - **2026-12-15 Phase 6 skipped** — Adesope chose no daily cap for now. Settings shows "Daily cap: not available yet" (tested); README, REAL_VS_MOCKED and PRD §16/§17 agree.
 - **2026-12-15 Gate 0 item 3** — Session keys are live on testnet and mainnet (query evidence in PRD §16); Adena accepts `MsgCreateSession` from dApps. Phase 6 waits on Adesope's choice of who holds the session key (PRD §16). No code changed.
@@ -122,7 +123,8 @@ Planned list: `ROADMAP.md` §5. Open now:
   4. Copy your address (starts with `g1`).
   5. Open https://faucet.gno.land, pick the Onyx / testnet faucet, paste your address and ask for GNOT.
   6. Send me: your `g1…` address. Nothing else (never the seed phrase).
-- [ ] **M5 — Put the app online with Vercel** (do after M2; needed for M4 and the rough entry).
+- [x] **M5 — Put the app online with Vercel.** Done 2026-12-15: https://earshot-gnoo.vercel.app (checked from the cloud: `/try` read the live quest board page and menu, `/apps` deep link loads, no console errors).
+- ~~M5 guide~~ (do after M2; needed for M4 and the rough entry).
   1. Open https://vercel.com/new and sign in with GitHub.
   2. Find **earshot-gno** in the list and click **Import**. (A new project. Do not touch the Solana one.)
   3. Leave every setting as it is (Vercel reads `vercel.json`). Click **Deploy**.

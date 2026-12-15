@@ -10,7 +10,7 @@ Anyone can use it: connect your own Adena wallet and you get your own contacts, 
 
 > Built for **Gnome Tavern** (DoraHacks, Gno.land). Status: testnet build in progress. Working now: Listen, Try it, Pay (with @names), and the voice browser on the Tavern quest board and Tavern Bets. See [PROJECT_STATE.md](PROJECT_STATE.md) for what works today and [REAL_VS_MOCKED.md](REAL_VS_MOCKED.md) for what's real.
 
-[Live app](#) · [Try it, no wallet](#) · [Testnet realm](#) · [Mainnet realm](#) · [Demo video](#)
+[Live app](https://earshot-gnoo.vercel.app) · [Try it, no wallet](https://earshot-gnoo.vercel.app/try) · [Testnet realm](#) · [Mainnet realm](#) · [Demo video](#)
 
 ## The story
 
