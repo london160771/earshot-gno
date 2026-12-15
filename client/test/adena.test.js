@@ -97,9 +97,11 @@ describe('Adena edge (FR-WAL-001, FR-WAL-002)', () => {
     const path = realmPathFor(ADDRESS);
     expect(path).toBe(`gno.land/r/${ADDRESS}/earshot`);
     const files = realmFiles(path);
-    expect(files.map((f) => f.name)).toEqual(['gnomod.toml', 'earshot.gno']);
-    expect(files[0].body).toBe(`module = "${path}"\ngno = "0.9"\n`);
-    expect(files[1].body).toContain('func PayRequest(cur realm, id int, name string)');
+    const names = files.map((f) => f.name);
+    expect(names).toEqual(['earshot.gno', 'gnomod.toml']);
+    expect(names).toEqual([...names].sort());
+    expect(files[1].body).toBe(`module = "${path}"\ngno = "0.9"\n`);
+    expect(files[0].body).toContain('func PayRequest(cur realm, id int, name string)');
     const fake = createFakeAdena();
     await createAdena(() => fake).addPackage({ creator: ADDRESS, name: 'earshot', path, files });
     expect(fake.DoContract.mock.calls[0][0].messages[0]).toMatchObject({

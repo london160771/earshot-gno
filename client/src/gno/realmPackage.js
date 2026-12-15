@@ -8,7 +8,7 @@ export function realmPathFor(address) {
 
 export function realmFiles(path) {
   return [
-    { name: 'gnomod.toml', body: `module = "${path}"\ngno = "0.9"\n` },
     { name: 'earshot.gno', body: realmSource },
+    { name: 'gnomod.toml', body: `module = "${path}"\ngno = "0.9"\n` },
   ];
 }

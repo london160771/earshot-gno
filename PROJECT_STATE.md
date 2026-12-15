@@ -98,6 +98,7 @@ See `REAL_VS_MOCKED.md`. Short version: nothing is built or deployed yet.
 
 Newest first. One line per phase or meaningful change.
 
+- **2026-12-15 Deploy fix** — M4 failed in Adena with `/vm.InvalidPkgPathError`. Cause: the package files were not sorted by name; the chain requires it (PRD §16, reproduced with gno's `ValidateMemPackage`). `/deploy` now sends `earshot.gno` then `gnomod.toml`; test asserts sorted order. M2 done: owner address `g189gpd7jqkqeac9p44y74n8rr7nlrvufc4uy92s`.
 - **2026-12-15 Live link** — https://earshot-gnoo.vercel.app checked in headless Chromium at 390px: `/try` opened the quest board and read its menu from testnet; CSP allows the RPC; no console errors. README links added.
 - **2026-12-15 Vercel fix** — First Vercel build failed: "No workspaces found: --workspace=client" (the project's Root Directory was `client/`, reproduced locally by running `npm ci` and `npm run build -w client` from `client/`). Added `client/vercel.json` and changed the build command to `npm run build`, so both Root Directory settings build (checked both from a fresh copy). A test keeps the two configs in sync. `npm run verify` exit 0, 320 tests.
 - **2026-12-15 Phase 6 skipped** — Adesope chose no daily cap for now. Settings shows "Daily cap: not available yet" (tested); README, REAL_VS_MOCKED and PRD §16/§17 agree.
@@ -116,7 +117,8 @@ Newest first. One line per phase or meaningful change.
 Planned list: `ROADMAP.md` §5. Open now:
 
 - [x] **M1 — Create the repo.** Done 2026-12-15: github.com/london160771/earshot-gno. The docs are already in it.
-- [ ] **M2 — Adena + testnet GNOT** (not blocking yet; needed for the Phase 3 testnet runs).
+- [x] **M2 — Adena + testnet GNOT.** Done 2026-12-15: `g189gpd7jqkqeac9p44y74n8rr7nlrvufc4uy92s`.
+- ~~M2 guide~~ (not blocking yet; needed for the Phase 3 testnet runs).
   1. In Chrome, open https://www.adena.app and click the button to add Adena to Chrome.
   2. Open Adena, choose **Create new wallet**, and write the seed phrase on paper. Use this wallet only for testing.
   3. In Adena, click the network name at the top and pick **Onyx** (this is the Gno testnet, chain id `onyx-1`).
