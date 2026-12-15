@@ -76,6 +76,28 @@ describe('Pay journeys (PRD §22, INV-2)', () => {
     expect(screen.getByText('ABC123XYZ789')).toBeTruthy();
   });
 
+  it('after a form like Add contact, Enter confirms without clicking', async () => {
+    chain();
+    const { user, adena } = await connectedPay();
+    await user.type(screen.getByLabelText('Name'), 'ada');
+    await user.type(
+      screen.getByLabelText('Gno address (g1…)'),
+      'g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5{Enter}',
+    );
+    await settle();
+    expect(polite()).toMatch(/^Add contact ada on Earshot/);
+    expect(document.activeElement.id).toBe('command-input');
+    await gap();
+    await user.keyboard('{Enter}');
+    await settle();
+    expect(polite()).toBe('Confirmed once. Say confirm or press Enter again to sign.');
+    await gap();
+    await user.keyboard('{Enter}');
+    await settle();
+    expect(adena.DoContract).toHaveBeenCalledTimes(1);
+    expect(adena.DoContract.mock.calls[0][0].messages[0].value.func).toBe('AddContact');
+  });
+
   it('Enter on an empty command line confirms, like saying confirm', async () => {
     chain();
     const { user, adena } = await connectedPay();

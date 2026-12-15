@@ -35,7 +35,7 @@ Never mark a phase Done until its PRD acceptance criteria pass.
 
 | Check | Command | Result | Date |
 |---|---|---|---|
-| Full gate (app) | `npm run verify` | exit 0; lint clean; 320 tests passed; build OK | 2026-12-15 |
+| Full gate (app) | `npm run verify` | exit 0; lint clean; 321 tests passed; build OK | 2026-12-15 |
 | Realm tests | `npm run test:realm` | exit 0; 8 tests pass (gno master 9f71d6e); `gno lint` clean | 2026-12-15 |
 | UI at 390px | screenshot | `/gate` and `/apps` at 390px in headless Chromium, live testnet data | 2026-12-15 |
 | Fixtures (PRD §19) | `npm test` | quest board render → speech snapshot; qfuncs + qdoc → menu snapshot; both pass | 2026-12-15 |
@@ -98,6 +98,7 @@ See `REAL_VS_MOCKED.md`. Short version: nothing is built or deployed yet.
 
 Newest first. One line per phase or meaningful change.
 
+- **2026-12-15 Fix: Enter after a Pay form** — Adesope found that after Add contact, Enter didn't confirm (focus stayed in the form, so Enter re-submitted it). Pay forms now move focus to the command box, where Enter confirms. Test added (fails without the fix). `npm run verify` exit 0, 321 tests.
 - **2026-12-15 Phase 4 verified on testnet** — Adesope took quest 2 by voice (tx `76d09bb1701cafec5230059b3307a9b6beffd1f218b8e4180fc8a920bda05354`, height 1880752). Checked on chain: board shows it taken by his address. Phase 4 acceptance met.
 - **2026-12-15 Realm live on testnet** — Adesope deployed `gno.land/r/g189gpd7jqkqeac9p44y74n8rr7nlrvufc4uy92s/earshot` (tx `c04074cb4fa800d8e7c7774688414ead40388927d477d0ae4277e168ef8dee35`). Verified on chain from the cloud. Set as the testnet default realm in `networks.js` (env still overrides). README and REAL_VS_MOCKED links added.
 - **2026-12-15 Deploy fix** — M4 failed in Adena with `/vm.InvalidPkgPathError`. Cause: the package files were not sorted by name; the chain requires it (PRD §16, reproduced with gno's `ValidateMemPackage`). `/deploy` now sends `earshot.gno` then `gnomod.toml`; test asserts sorted order. M2 done: owner address `g189gpd7jqkqeac9p44y74n8rr7nlrvufc4uy92s`.

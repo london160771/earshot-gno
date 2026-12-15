@@ -3,12 +3,15 @@ import { useApp } from '../../appContext.js';
 import { requestLine } from '../pay/speakLists.js';
 import { addressEnding } from '../speak/address.js';
 
+const COMMAND_FIELD = 'command-input';
+
 function CommandForm({ id, title, fields, toCommand, submitLabel }) {
   const { runCommand } = useApp();
   const [values, setValues] = useState(() => Object.fromEntries(fields.map((f) => [f.name, ''])));
   const submit = (event) => {
     event.preventDefault();
     runCommand(toCommand(values));
+    document.getElementById(COMMAND_FIELD)?.focus();
   };
   return (
     <form className="command-form" onSubmit={submit} noValidate aria-labelledby={`${id}-title`}>
