@@ -35,7 +35,7 @@ Never mark a phase Done until its PRD acceptance criteria pass.
 
 | Check | Command | Result | Date |
 |---|---|---|---|
-| Full gate (app) | `npm run verify` | exit 0; lint clean; 319 tests passed; build OK | 2026-12-15 |
+| Full gate (app) | `npm run verify` | exit 0; lint clean; 320 tests passed; build OK | 2026-12-15 |
 | Realm tests | `npm run test:realm` | exit 0; 8 tests pass (gno master 9f71d6e); `gno lint` clean | 2026-12-15 |
 | UI at 390px | screenshot | `/gate` and `/apps` at 390px in headless Chromium, live testnet data | 2026-12-15 |
 | Fixtures (PRD §19) | `npm test` | quest board render → speech snapshot; qfuncs + qdoc → menu snapshot; both pass | 2026-12-15 |
@@ -98,6 +98,7 @@ See `REAL_VS_MOCKED.md`. Short version: nothing is built or deployed yet.
 
 Newest first. One line per phase or meaningful change.
 
+- **2026-12-15 Vercel fix** — First Vercel build failed: "No workspaces found: --workspace=client" (the project's Root Directory was `client/`, reproduced locally by running `npm ci` and `npm run build -w client` from `client/`). Added `client/vercel.json` and changed the build command to `npm run build`, so both Root Directory settings build (checked both from a fresh copy). A test keeps the two configs in sync. `npm run verify` exit 0, 320 tests.
 - **2026-12-15 Phase 6 skipped** — Adesope chose no daily cap for now. Settings shows "Daily cap: not available yet" (tested); README, REAL_VS_MOCKED and PRD §16/§17 agree.
 - **2026-12-15 Gate 0 item 3** — Session keys are live on testnet and mainnet (query evidence in PRD §16); Adena accepts `MsgCreateSession` from dApps. Phase 6 waits on Adesope's choice of who holds the session key (PRD §16). No code changed.
 - **2026-12-15 Phase 5** — (commit `e4b002b` pushed with a Prettier warning in one guide file; fixed in the next `fix:` commit, verify then exit 0) Tavern Bets and Gno names (`r/sys/users`, read-only, PRD §16) in `apps.js`; GNOT question for functions whose doc says GNOT/ugnot is attached; `gno/names.js` resolves @names with `ResolveName` (format checked live); "add contact Ada at @ada" (or spoken "at ada") reads back "@ada, address ending …"; unknown name → `unknown_name` before Adena. Menu notes now read the first sentence with camelCase words split. Tests: `npm run verify` exit 0, 318 tests (names parsing, Journey D, bet with GNOT, read-only app, Tavern Bets menu snapshot). Live testnet read of Tavern Bets menu and r/sys/users page, no console errors. Limitation: @name works for adding contacts only; pages still say "address ending" (reverse lookups would cost one RPC call per address). Next: Phase 6 needs Gate 0 item 3 (session keys), which is manual (M3).
