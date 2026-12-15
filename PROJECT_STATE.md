@@ -65,7 +65,7 @@ See `REAL_VS_MOCKED.md`. Short version: nothing is built or deployed yet.
 |---|---|
 | Live app (Vercel) | https://earshot-gnoo.vercel.app |
 | Network | Gno testnet (onyx-1) |
-| Testnet realm path | none yet |
+| Testnet realm path | `gno.land/r/g189gpd7jqkqeac9p44y74n8rr7nlrvufc4uy92s/earshot` (tx `c04074cb4fa800d8e7c7774688414ead40388927d477d0ae4277e168ef8dee35`, height 1880395; page reads live) |
 | Mainnet realm path | none yet |
 | Real transactions | none yet |
 
@@ -98,6 +98,7 @@ See `REAL_VS_MOCKED.md`. Short version: nothing is built or deployed yet.
 
 Newest first. One line per phase or meaningful change.
 
+- **2026-12-15 Realm live on testnet** — Adesope deployed `gno.land/r/g189gpd7jqkqeac9p44y74n8rr7nlrvufc4uy92s/earshot` (tx `c04074cb4fa800d8e7c7774688414ead40388927d477d0ae4277e168ef8dee35`). Verified on chain from the cloud. Set as the testnet default realm in `networks.js` (env still overrides). README and REAL_VS_MOCKED links added.
 - **2026-12-15 Deploy fix** — M4 failed in Adena with `/vm.InvalidPkgPathError`. Cause: the package files were not sorted by name; the chain requires it (PRD §16, reproduced with gno's `ValidateMemPackage`). `/deploy` now sends `earshot.gno` then `gnomod.toml`; test asserts sorted order. M2 done: owner address `g189gpd7jqkqeac9p44y74n8rr7nlrvufc4uy92s`.
 - **2026-12-15 Live link** — https://earshot-gnoo.vercel.app checked in headless Chromium at 390px: `/try` opened the quest board and read its menu from testnet; CSP allows the RPC; no console errors. README links added.
 - **2026-12-15 Vercel fix** — First Vercel build failed: "No workspaces found: --workspace=client" (the project's Root Directory was `client/`, reproduced locally by running `npm ci` and `npm run build -w client` from `client/`). Added `client/vercel.json` and changed the build command to `npm run build`, so both Root Directory settings build (checked both from a fresh copy). A test keeps the two configs in sync. `npm run verify` exit 0, 320 tests.
@@ -132,7 +133,8 @@ Planned list: `ROADMAP.md` §5. Open now:
   3. Leave every setting as it is (Vercel reads `vercel.json`). Click **Deploy**.
   4. When it finishes, copy the link (it ends in `.vercel.app`).
   5. Send me: the link.
-- [ ] **M4 — Deploy the realm to testnet** (do after M2 and M5; blocks the Phase 3 testnet runs).
+- [x] **M4 — Deploy the realm to testnet.** Done 2026-12-15: `gno.land/r/g189gpd7jqkqeac9p44y74n8rr7nlrvufc4uy92s/earshot`, tx `c04074cb4fa800d8e7c7774688414ead40388927d477d0ae4277e168ef8dee35`. Verified: tx at height 1880395 with no error; `vm/qrender` returns the intro page; `vm/qeval ContactList` answers.
+- ~~M4 guide~~ (do after M2 and M5; blocks the Phase 3 testnet runs).
   1. In Chrome with Adena open on **Onyx**, go to your Vercel link and add `/deploy` to the end, for example `https://earshot-gno.vercel.app/deploy`.
   2. Click **Connect Adena** and approve in Adena.
   3. Check that the page shows a package path that starts with `gno.land/r/g1` and ends with `/earshot`.
