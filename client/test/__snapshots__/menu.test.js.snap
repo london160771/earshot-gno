@@ -1,0 +1,101 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`menu builder — quest board fixture (PRD §19, FR-VB-002) > always builds the same numbered menu 1`] = `
+{
+  "items": [
+    {
+      "asksCoins": false,
+      "func": "PostQuest",
+      "label": "Post quest",
+      "number": 1,
+      "params": [
+        {
+          "kind": "text",
+          "label": "title",
+          "name": "title",
+          "type": "string",
+        },
+        {
+          "kind": "text",
+          "label": "description",
+          "name": "description",
+          "type": "string",
+        },
+        {
+          "kind": "text",
+          "label": "reward note",
+          "name": "rewardNote",
+          "type": "string",
+        },
+      ],
+      "summary": "pins a new quest to the board. Returns the quest id.",
+      "supported": true,
+    },
+    {
+      "asksCoins": false,
+      "func": "AcceptQuest",
+      "label": "Accept quest",
+      "number": 2,
+      "params": [
+        {
+          "kind": "number",
+          "label": "quest id",
+          "name": "id",
+          "type": "uint",
+        },
+      ],
+      "summary": "takes an open quest.",
+      "supported": true,
+    },
+    {
+      "asksCoins": false,
+      "func": "CompleteQuest",
+      "label": "Complete quest",
+      "number": 3,
+      "params": [
+        {
+          "kind": "number",
+          "label": "quest id",
+          "name": "id",
+          "type": "uint",
+        },
+      ],
+      "summary": "confirms an accepted quest is done and awards renown.",
+      "supported": true,
+    },
+    {
+      "asksCoins": false,
+      "func": "CancelQuest",
+      "label": "Cancel quest",
+      "number": 4,
+      "params": [
+        {
+          "kind": "number",
+          "label": "quest id",
+          "name": "id",
+          "type": "uint",
+        },
+      ],
+      "summary": "calls a quest off the board.",
+      "supported": true,
+    },
+    {
+      "asksCoins": false,
+      "func": "AbandonQuest",
+      "label": "Abandon quest",
+      "number": 5,
+      "params": [
+        {
+          "kind": "number",
+          "label": "quest id",
+          "name": "id",
+          "type": "uint",
+        },
+      ],
+      "summary": "returns an accepted quest to the open board.",
+      "supported": true,
+    },
+  ],
+  "unsupported": 0,
+}
+`;

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useAction } from '../gno/hooks/useAction.js';
+import { useBrowser } from '../gno/hooks/useBrowser.js';
 import { usePay } from '../gno/hooks/usePay.js';
 import { useWallet } from '../gno/hooks/useWallet.js';
 import { DEMO_ADDRESS } from '../gno/networks.js';
@@ -14,6 +15,7 @@ export function useAppState({ announce, mode, setMode, tryMode }) {
   const onDone = useCallback((request, tx) => doneRef.current?.(request, tx), []);
   const action = useAction({ announce, account, onDone });
   const pay = usePay({ announce, account, start: action.start });
+  const browser = useBrowser({ announce, start: action.start });
   const { refresh, data: payData } = pay;
   const { cancel } = action;
 
@@ -45,8 +47,21 @@ export function useAppState({ announce, mode, setMode, tryMode }) {
       action,
       pay,
       payData,
+      browser,
       awaitingConfirm: action.awaitingConfirm,
     }),
-    [announce, mode, setMode, tryMode, wallet, hearCurrent, tryTarget, action, pay, payData],
+    [
+      announce,
+      mode,
+      setMode,
+      tryMode,
+      wallet,
+      hearCurrent,
+      tryTarget,
+      action,
+      pay,
+      payData,
+      browser,
+    ],
   );
 }

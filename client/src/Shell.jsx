@@ -76,7 +76,7 @@ export function Shell({ path, navigate, mode, setMode, rate, setRate }) {
         case 'control.stop':
           stop();
           if (helpOpen) closeHelp();
-          app.action.cancel();
+          if (!app.action.cancel()) app.browser.cancel();
           return;
         case 'car.toggle':
           return navigate(path === CAR_PATH ? LISTEN_PATH : CAR_PATH);
@@ -93,9 +93,26 @@ export function Shell({ path, navigate, mode, setMode, rate, setRate }) {
           return announce(SEND_PROMPT);
         case 'wallet.connect':
           return runCommand('connect');
+        case 'apps.list':
+          return runCommand('apps');
+        case 'page.read':
+          return runCommand('read the page');
+        case 'actions.list':
+          return runCommand('what can i do');
       }
     },
-    [stop, helpOpen, openHelp, closeHelp, navigate, path, runCommand, app.action, announce],
+    [
+      stop,
+      helpOpen,
+      openHelp,
+      closeHelp,
+      navigate,
+      path,
+      runCommand,
+      app.action,
+      app.browser,
+      announce,
+    ],
   );
 
   useShortcuts(onShortcut);

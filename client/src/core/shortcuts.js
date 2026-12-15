@@ -1,6 +1,9 @@
 export const SHORTCUTS = Object.freeze([
   { key: 'w', action: 'wallet.read', label: 'Hear your wallet' },
   { key: 'k', action: 'wallet.connect', label: 'Connect Adena' },
+  { key: 'a', action: 'apps.list', label: 'Hear the app list' },
+  { key: 'p', action: 'page.read', label: 'Read the open app page' },
+  { key: 'd', action: 'actions.list', label: 'Hear what you can do in the open app' },
   { key: 's', action: 'pay.send', label: 'Send GNOT to a contact' },
   { key: 'q', action: 'requests.read', label: 'Hear requests to you' },
   { key: 'm', action: 'car.toggle', label: 'Car mode' },

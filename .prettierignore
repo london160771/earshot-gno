@@ -4,3 +4,5 @@ coverage
 package-lock.json
 *.md
 docs/gate0
+client/test/fixtures/questboard.qdoc.json
+client/test/fixtures/questboard.qfuncs.json

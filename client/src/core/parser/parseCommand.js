@@ -1,10 +1,11 @@
+import { apps } from './appIntents.js';
 import { car, choose, control, wallet } from './intents.js';
 import { normalizeCommand } from './normalize.js';
 import { askFor, contacts, requests, send } from './payIntents.js';
 
 export const CONFIDENCE_THRESHOLD = 0.75;
 const MONEY_INTENTS = new Set(['pay.send', 'pay.ask', 'requests.pay']);
-const MATCHERS = [control, choose, car, wallet, requests, contacts, askFor, send];
+const MATCHERS = [control, choose, car, wallet, apps, requests, contacts, askFor, send];
 
 export function parseCommand(text, { confidence = 1 } = {}) {
   const words = normalizeCommand(text);

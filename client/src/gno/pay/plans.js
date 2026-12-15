@@ -12,7 +12,7 @@ function fail(code) {
   throw new GnoError(gnoError(code));
 }
 
-function readBack(parts, sendUgnot) {
+export function readBack(parts, sendUgnot) {
   return `${[...parts, `sending ${spokenGnot(sendUgnot)}`].join(', ')}. ${CONFIRM_PROMPT}`;
 }
 

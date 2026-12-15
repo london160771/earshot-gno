@@ -1,3 +1,4 @@
+import { AppsScreen } from '../screens/AppsScreen.jsx';
 import { CarScreen } from '../screens/CarScreen.jsx';
 import { DeployScreen } from '../screens/DeployScreen.jsx';
 import { DocsScreen } from '../screens/DocsScreen.jsx';
@@ -10,6 +11,7 @@ import { TryScreen } from '../screens/TryScreen.jsx';
 
 export const NAV_ROUTES = Object.freeze([
   { path: '/', title: 'Listen', Screen: ListenScreen },
+  { path: '/apps', title: 'Apps', Screen: AppsScreen },
   { path: '/pay', title: 'Pay', Screen: PayScreen },
   { path: '/car', title: 'Car mode', Screen: CarScreen },
   { path: '/settings', title: 'Settings and help', Screen: SettingsScreen },

@@ -10,9 +10,9 @@
 
 ## 1. Right now
 
-- **Active phase:** Phase 4 — Voice browser on the quest board (PRD §27)
-- **Status:** Phases 0–3 built (see build log). Realm ready to deploy; waiting on Adesope for M2, M5, M4, then M3 (not blocking the build).
-- **Next step:** Apps screen, menu builder from qdoc, input prompts, sign through the shared action flow.
+- **Active phase:** Rough entry (README, Checkpoint B) — PRD §27
+- **Status:** Phases 0–4 built (see build log). Realm ready to deploy; waiting on Adesope for M2, M5, M4, then M6a/M6b (not blocking the build).
+- **Next step:** Checkpoint B review, README and REAL_VS_MOCKED for the rough entry.
 - **Blocked by:** nothing.
 
 ## 2. Phase tracker
@@ -23,7 +23,7 @@
 | 1 — Realm on testnet | Done (tests); deploy is M4 | 2026-12-15 | see §10 | A (self-review done) |
 | 2 — Listen + Adena + Try it | Built; live Adena check is manual | 2026-12-15 | see §10 | — |
 | 3 — Pay: contacts, send, ask, requests | Built; testnet run is manual (M3) | 2026-12-15 | see §10 | — |
-| 4 — Voice browser on the quest board | Not started | | | B |
+| 4 — Voice browser on the quest board | Built; testnet take-quest is manual (M6a) | 2026-12-15 | see §10 | B |
 | Rough entry (Tue 10 PM WAT) | Not started | | | — |
 | 5 — More apps + @names | Not started | | | — |
 | 6 — Daily cap with a session key | Not started | | | — |
@@ -35,10 +35,10 @@ Never mark a phase Done until its PRD acceptance criteria pass.
 
 | Check | Command | Result | Date |
 |---|---|---|---|
-| Full gate (app) | `npm run verify` | exit 0; lint clean; 239 tests passed; build OK | 2026-12-15 |
+| Full gate (app) | `npm run verify` | exit 0; lint clean; 298 tests passed; build OK | 2026-12-15 |
 | Realm tests | `npm run test:realm` | exit 0; 8 tests pass (gno master 9f71d6e); `gno lint` clean | 2026-12-15 |
-| UI at 390px | screenshot | `/gate` at 390px in headless Chromium, live testnet data | 2026-12-15 |
-| Fixtures (PRD §19) | `npm test` | — | — |
+| UI at 390px | screenshot | `/gate` and `/apps` at 390px in headless Chromium, live testnet data | 2026-12-15 |
+| Fixtures (PRD §19) | `npm test` | quest board render → speech snapshot; qfuncs + qdoc → menu snapshot; both pass | 2026-12-15 |
 
 ## 4. What works (verified)
 
@@ -51,6 +51,7 @@ Never mark a phase Done until its PRD acceptance criteria pass.
 - `/try`: read-only, no wallet; reads any pasted address (or `VITE_DEMO_ADDRESS`). Checked live in headless Chromium against testnet at 390px: "You have 50086 point 8 3 5 9 7 4 GNOT." for a public testnet address.
 - Page cleanup (`client/src/gno/speak/`): headings to sentences, links and images dropped, g1 addresses to @name or "address ending x x x x", ugnot/GNOT in words, UTC times to local time, tables to a count, a short summary. Quest board fixture snapshot (PRD §19).
 - Pay (`/pay`): contacts, send, ask, requests by voice or typing. Reads contacts and requests with `vm/qeval ContactList/OpenRequests` (string format checked live on testnet). Every action goes through the PRD §11 state machine: full read-back with the GNOT sent (even zero), two confirms at least 400 ms apart, then one Adena `/vm.m_call`. Escape cancels. Unknown contact, paid request, bad name/address and too-little balance are refused before Adena opens; realm panics (NEW_CONTACT_WAIT, WRONG_AMOUNT, …) are spoken. Tested with a fake Adena and fake RPC (journeys A and C, break-it rows 1–6, axe on a live read-back). Never run on the real chain yet (M3).
+- Apps (`/apps`, also on `/try`): A lists apps (Earshot + Tavern quest board; anything else is `app_not_allowed`), P reads the cleaned page, D reads a numbered menu built from the app's own `vm/qdoc` (crossing functions only, source order, `cur` hidden) checked against `vm/qfuncs`. "number N" asks each input by type (whole number, yes/no, text, g1 address), asks for GNOT when the doc says GNOT is attached, then the same read-back + two confirms + one Adena call. Escape or "cancel" stops at any question. Checked live on testnet in headless Chromium (open, page, menu; Try refuses to sign). The signed take-quest is manual (M6a).
 - Hidden `/gate` page fetched the real quest board from testnet in a browser (Gate 0 item 1 PASS, PRD §16).
 - Earlier local test (before this repo): `docs/reference/gate6/` — an early Earshot realm passed `gno test` on 2026-12-14 with gno commit 7bba385: new-contact wait, unknown name, wrong amount, wrong asker and paying twice all refused; Render printed plain sentences. Not deployed anywhere.
 
@@ -97,7 +98,8 @@ See `REAL_VS_MOCKED.md`. Short version: nothing is built or deployed yet.
 
 Newest first. One line per phase or meaningful change.
 
-- **2026-12-15 Phase 3** — `core/action/stateMachine.js`, pay grammar (`payIntents.js`), `gno/pay/` (chainData, plans, speakLists, agoWords), `useAction`, `usePay`, Pay screen panels, S and Q keys, Pay voice examples and guide. Tests: `npm run verify` exit 0, 239 tests (state machine, plans and refusals, qeval parsing, pay grammar fixture cases, pay journeys with INV-2 check, break-it rows 1–6, axe). Manual task M3 added (Acts 4–5). Limitation: testnet run needs M2+M4; low-confidence speech on a money command asks again. Next: Phase 4.
+- **2026-12-15 Phase 4** — `gno/menu/` (words, inputs, buildMenu, menuText, planCall), `apps.js` list + `findApp`, `appIntents.js` grammar, `useBrowser`, Apps screen and panels (also on Try it), A/P/D keys, guide section. Fixtures `questboard.qdoc.json` / `.qfuncs.json` copied from `docs/gate0` (prettier-ignored, byte exact). Tests: `npm run verify` exit 0, 298 tests (menu snapshot, input typing, read-back, Act 3 journey with INV-2, break-it 7, Escape/cancel mid-question, Try refusal, axe). Live testnet check of open/page/menu at 390px, no console errors. Manual: M6a. Limitation: @name inputs come in Phase 5; menu order is source order, so Accept quest is number 2. Next: rough entry.
+- **2026-12-15 Phase 3** — (commit `521e9a6`) `core/action/stateMachine.js`, pay grammar (`payIntents.js`), `gno/pay/` (chainData, plans, speakLists, agoWords), `useAction`, `usePay`, Pay screen panels, S and Q keys, Pay voice examples and guide. Tests: `npm run verify` exit 0, 239 tests (state machine, plans and refusals, qeval parsing, pay grammar fixture cases, pay journeys with INV-2 check, break-it rows 1–6, axe). Manual task M6b added (Acts 4–5). Limitation: testnet run needs M2+M4; low-confidence speech on a money command asks again. Next: Phase 4.
 - **2026-12-15 Phase 2** — (commit `0a89d93`) `useWallet` (gno/hooks), WalletPanel, TryAddressForm, speak/ (gnot, address, time, cleanPage), W and K keys, wallet grammar. Fixtures copied to `client/test/fixtures/`. Tests: `npm run verify` exit 0, 168 tests. Live `/try` read checked against testnet. Limitation: the live Adena connect is only tested with a fake until M2; the Earshot page reads "realm path is not set" until M4 gives the path. Next: Phase 3.
 - **2026-12-15 Phase 1** — (commit `9d6386b`) Realm finished per PRD §14 (RemoveContact, `IsUserCall` guard, intro page, plain doc comments, ContactList/OpenRequests reads, NewContactWait 150 from Gate 0). Tests: `npm run test:realm` exit 0 (8 tests), `gno lint` clean. Added `client/src/gno/adena.js`, `realmPackage.js` and hidden `/deploy` so the deploy is clicks in Adena, no terminal. `npm run verify` exit 0, 132 tests. PRD §11 and §14 updated with new codes (BAD_ADDRESS, BAD_AMOUNT, USER_CALLS_ONLY) and reads. Checkpoint A: self-review by Opus 5.5 in this session (fixed: rune-safe notes, markdown stripped from notes, paid requests leave the inbox). Next: Phase 2.
 - **2026-12-15 Phase 0** — (commit `18959c8`) Copied the Solana Earshot client (no `.git`), removed server, Solana wallets, Jupiter, CoinGecko, charts, radio, alerts, brief, RWA, share. Root `package.json` with `client` workspace only and `test:realm`. `vercel.json` without the Render rewrite, CSP `connect-src` limited to the two Gno RPC hosts. Added `client/src/gno/` (networks, rpc, errors, base64, apps) and hidden `/gate`. Realm copied from gate6 into `gno/r/earshot/`. Tests: `npm run verify` exit 0, 121 passed. Gate 0 items 1, 4, 5, 6 recorded in PRD §16. Manual tasks M2, M3 added. Next: Phase 1.
@@ -127,7 +129,15 @@ Planned list: `ROADMAP.md` §5. Open now:
   3. Check that the page shows a package path that starts with `gno.land/r/g1` and ends with `/earshot`.
   4. Click **Deploy to Gno testnet**. Adena opens. Do not edit anything. Click **Approve**.
   5. Wait for "Deployed". Send me: the **Realm path** and the **Transaction hash** shown on the page (or the exact error text if it fails).
-- [ ] **M3 — First voice payment on testnet** (after M4; gives the Phase 3 tx hashes and Acts 4–5).
+- [ ] **M3 — Gate 0 items 2 and 3.** Item 2 (Adena signs from our page) is proven by M6 step 3. Item 3 (session keys): only if Adena shows a "session" option somewhere, tell me where; otherwise skip.
+- [ ] **M6a — Take a quest by voice** (needs only M2 and M5; the quest board is already on testnet; gives the Phase 4 tx hash and Act 3).
+  1. Open your Vercel link in Chrome, with Adena on **Onyx**. Press K and approve.
+  2. In the command box type `open quest board` and press Enter. Then type `what can i do` and press Enter.
+  3. Type `number 2` (Accept quest), press Enter. When asked for the quest id, type the number of an **open** quest you hear on the page (on Dec 15 it was quest 2), press Enter.
+  4. Listen to the read-back. Press Enter, then Enter again. Approve in Adena without editing.
+  5. Send me: the transaction hash shown under "Hear it back" (or the exact words Earshot said if it fails).
+  6. Then Act 3 is ready to record.
+- [ ] **M6b — First voice payment on testnet** (after M4; gives the Phase 3 tx hashes and Acts 4–5).
   1. In Adena, click your account name, then **Add account** to make a second account (call it Mum). Copy its `g1…` address. Switch back to your first account.
   2. Open your Vercel link and go to **Pay**. Press K and approve Adena.
   3. In **Add a contact**, type the name `mum` and paste Mum's address. Click **Add contact**. Press Enter twice, then approve in Adena without editing.

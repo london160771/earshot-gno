@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
 import { spokenError } from '../core/errorEnvelope.js';
+import { normalizeCommand } from '../core/parser/normalize.js';
 import { lowConfidencePrompt, parseCommand } from '../core/parser/parseCommand.js';
 import { SPEECH_MODES } from '../core/speechModes.js';
 import { stepRate } from './useVoiceRate.js';
@@ -13,7 +14,12 @@ const TRY_READ_ONLY = 'Try it is read-only. Open Listen to connect Adena.';
 const TRY_NO_PAY = 'Try it is read-only. Nothing can be signed or sent here.';
 const NOT_CONNECTED = 'Adena is not connected. Press K to connect Adena.';
 const PAY_PATH = '/pay';
+const APPS_PATH = '/apps';
+const TRY_PATH = '/try';
 const STAY_PATHS = new Set([PAY_PATH, CAR_PATH]);
+const APP_STAY_PATHS = new Set([APPS_PATH, CAR_PATH, TRY_PATH]);
+const CANCEL_WORDS = new Set(['cancel', 'never mind', 'stop']);
+const REPEAT_WORDS = new Set(['repeat', 'again', 'say that again']);
 const LISTEN_PATH = '/';
 
 export function useCommandRouter({
@@ -30,6 +36,20 @@ export function useCommandRouter({
   const goToPay = useCallback(() => {
     if (!STAY_PATHS.has(path)) navigate(PAY_PATH);
   }, [path, navigate]);
+
+  const goToApps = useCallback(() => {
+    if (!APP_STAY_PATHS.has(path)) navigate(APPS_PATH);
+  }, [path, navigate]);
+
+  const choose = useCallback(
+    (index) => {
+      if (!app.browser.menu) return announce(NOTHING_TO_CHOOSE);
+      if (app.tryMode) return announce(TRY_NO_PAY);
+      if (!app.wallet.connected) return announce(NOT_CONNECTED);
+      return app.browser.choose(index);
+    },
+    [app, announce],
+  );
 
   const changeRate = useCallback(
     (direction) => {
@@ -58,6 +78,16 @@ export function useCommandRouter({
           if (!app.wallet.connected) return announce(NOT_CONNECTED);
           goToPay();
           return app.pay.run(intent, slots);
+        case 'apps.list':
+          goToApps();
+          return app.browser.list();
+        case 'apps.open':
+          goToApps();
+          return app.browser.open(slots);
+        case 'page.read':
+          return app.browser.readPage();
+        case 'actions.list':
+          return app.browser.listActions();
         case 'car.toggle':
           return navigate(slots.on ? CAR_PATH : LISTEN_PATH);
         case 'control.repeat':
@@ -75,18 +105,30 @@ export function useCommandRouter({
         case 'control.confirm':
           return app.action.confirm() || announce(NOTHING_TO_CONFIRM);
         case 'control.choose':
-          return announce(NOTHING_TO_CHOOSE);
+          return choose(slots.index);
         case 'control.help':
           return openHelp();
         default:
           return announce(NOT_UNDERSTOOD);
       }
     },
-    [app, announce, stop, lastSaid, openHelp, navigate, changeRate, goToPay],
+    [app, announce, stop, lastSaid, openHelp, navigate, changeRate, goToPay, goToApps, choose],
   );
 
   return useCallback(
     async (text, { confidence = 1 } = {}) => {
+      if (app.browser.pending) {
+        const said = normalizeCommand(text).join(' ');
+        if (CANCEL_WORDS.has(said)) return app.browser.cancel();
+        if (REPEAT_WORDS.has(said)) return app.browser.repeatPrompt();
+        try {
+          return app.browser.answer(text);
+        } catch (err) {
+          return announce(spokenError(err?.envelope ?? { message: 'Something went wrong.' }), {
+            assertive: true,
+          });
+        }
+      }
       const parsed = parseCommand(text, { confidence });
       if (parsed.status === 'not_understood') return announce(NOT_UNDERSTOOD);
       if (parsed.status === 'ask') return announce(parsed.prompt);
@@ -99,6 +141,6 @@ export function useCommandRouter({
         });
       }
     },
-    [dispatch, announce],
+    [dispatch, announce, app.browser],
   );
 }

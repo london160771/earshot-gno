@@ -286,6 +286,70 @@
       "confidence": 0.6
     },
     {
+      "text": "apps",
+      "expect": {
+        "status": "ok",
+        "intent": "apps.list",
+        "slots": {}
+      }
+    },
+    {
+      "text": "open quest board",
+      "expect": {
+        "status": "ok",
+        "intent": "apps.open",
+        "slots": {
+          "name": "quest board"
+        }
+      }
+    },
+    {
+      "text": "open app 2",
+      "expect": {
+        "status": "ok",
+        "intent": "apps.open",
+        "slots": {
+          "index": 2
+        }
+      }
+    },
+    {
+      "text": "open gnoswap",
+      "expect": {
+        "status": "ok",
+        "intent": "apps.open",
+        "slots": {
+          "name": "gnoswap"
+        }
+      }
+    },
+    {
+      "text": "read the page",
+      "expect": {
+        "status": "ok",
+        "intent": "page.read",
+        "slots": {}
+      }
+    },
+    {
+      "text": "what can I do",
+      "expect": {
+        "status": "ok",
+        "intent": "actions.list",
+        "slots": {}
+      }
+    },
+    {
+      "text": "do 2",
+      "expect": {
+        "status": "ok",
+        "intent": "control.choose",
+        "slots": {
+          "index": 2
+        }
+      }
+    },
+    {
       "text": "make me rich",
       "expect": {
         "status": "not_understood"
