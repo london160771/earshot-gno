@@ -1,9 +1,9 @@
-import { car, choose, control } from './intents.js';
+import { car, choose, control, wallet } from './intents.js';
 import { normalizeCommand } from './normalize.js';
 
 export const CONFIDENCE_THRESHOLD = 0.75;
 const MONEY_INTENTS = new Set([]);
-const MATCHERS = [control, choose, car];
+const MATCHERS = [control, choose, car, wallet];
 
 export function parseCommand(text, { confidence = 1 } = {}) {
   const words = normalizeCommand(text);

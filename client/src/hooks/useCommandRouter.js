@@ -9,6 +9,7 @@ const NOTHING_TO_CONFIRM = 'There is nothing to confirm right now.';
 const NOTHING_TO_CHOOSE = 'There is nothing to choose right now.';
 const SCREEN_READER_RATE = 'In screen reader mode, your screen reader sets the speed.';
 const CAR_PATH = '/car';
+const TRY_READ_ONLY = 'Try it is read-only. Open Listen to connect Adena.';
 const LISTEN_PATH = '/';
 
 export function useCommandRouter({
@@ -33,6 +34,10 @@ export function useCommandRouter({
   const dispatch = useCallback(
     async ({ intent, slots }) => {
       switch (intent) {
+        case 'wallet.read':
+          return app.hearCurrent();
+        case 'wallet.connect':
+          return app.tryMode ? announce(TRY_READ_ONLY) : app.wallet.connect();
         case 'car.toggle':
           return navigate(slots.on ? CAR_PATH : LISTEN_PATH);
         case 'control.repeat':
@@ -56,7 +61,7 @@ export function useCommandRouter({
           return announce(NOT_UNDERSTOOD);
       }
     },
-    [announce, stop, lastSaid, openHelp, navigate, changeRate],
+    [app, announce, stop, lastSaid, openHelp, navigate, changeRate],
   );
 
   return useCallback(

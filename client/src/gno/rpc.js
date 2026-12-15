@@ -24,7 +24,7 @@ async function post(rpcUrl, body, fetchImpl) {
   }
 }
 
-export function createRpc({ rpcUrl = ACTIVE_NETWORK.rpcUrl, fetchImpl = globalThis.fetch } = {}) {
+export function createRpc({ rpcUrl = ACTIVE_NETWORK.rpcUrl, fetchImpl } = {}) {
   async function abciQuery(path, data) {
     const body = {
       jsonrpc: '2.0',
@@ -32,7 +32,7 @@ export function createRpc({ rpcUrl = ACTIVE_NETWORK.rpcUrl, fetchImpl = globalTh
       method: 'abci_query',
       params: { path, data: encodeBase64(data) },
     };
-    const json = await post(rpcUrl, body, (...args) => fetchImpl(...args));
+    const json = await post(rpcUrl, body, (...args) => (fetchImpl ?? globalThis.fetch)(...args));
     const base = json?.result?.response?.ResponseBase;
     if (!base) throw new GnoError(gnoError('rpc_unavailable', JSON.stringify(json?.error ?? json)));
     if (base.Error)

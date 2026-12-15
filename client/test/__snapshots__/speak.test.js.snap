@@ -1,0 +1,22 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`page cleanup (PRD §11.2) > fixture: the saved quest board page always gives the same speech (PRD §19) 1`] = `
+[
+  "Tavern Quest Board.",
+  "Pin a quest, take a quest, earn renown. The barkeep keeps the ledger.",
+  "Open quests.",
+  "Number 2, Find my lost lute.",
+  "The bard lost his lute somewhere between the well and the old oak. Bring it back in one piece.",
+  "Reward: A song written about you.",
+  "Posted by address ending e q 0 u.",
+  "Quests in progress.",
+  "None.",
+  "Completed quests.",
+  "Number 1, Slay the cellar rats.",
+  "The tavern cellar is overrun. Clear it out and keep the cheese safe.",
+  "Reward: A warm meal and the keeper's thanks.",
+  "Posted by address ending e q 0 u.",
+  "Renown leaderboard.",
+  "address ending 9 u f r — 1 renown.",
+]
+`;

@@ -114,6 +114,30 @@
       }
     },
     {
+      "text": "read my wallet",
+      "expect": {
+        "status": "ok",
+        "intent": "wallet.read",
+        "slots": {}
+      }
+    },
+    {
+      "text": "how much GNOT do I have",
+      "expect": {
+        "status": "ok",
+        "intent": "wallet.read",
+        "slots": {}
+      }
+    },
+    {
+      "text": "connect adena",
+      "expect": {
+        "status": "ok",
+        "intent": "wallet.connect",
+        "slots": {}
+      }
+    },
+    {
       "text": "make me rich",
       "expect": {
         "status": "not_understood"

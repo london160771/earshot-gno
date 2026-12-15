@@ -10,9 +10,9 @@
 
 ## 1. Right now
 
-- **Active phase:** Phase 2 — Listen + Adena + Try it (PRD §27)
-- **Status:** Phases 0 and 1 done (see build log). Realm ready to deploy; waiting on Adesope for M2, M5, M4 (not blocking the build).
-- **Next step:** Adena connect, banner, Listen screen, `/try`.
+- **Active phase:** Phase 3 — Pay: contacts, send, ask, requests (PRD §27)
+- **Status:** Phases 0–2 built (see build log). Realm ready to deploy; waiting on Adesope for M2, M5, M4 (not blocking the build).
+- **Next step:** Pay screen, pay grammar, action state machine wired to Adena.
 - **Blocked by:** nothing.
 
 ## 2. Phase tracker
@@ -21,7 +21,7 @@
 |---|---|---|---|---|
 | 0 — New repo + strip Solana + Gate 0 | Done | 2026-12-15 | see §10 | — |
 | 1 — Realm on testnet | Done (tests); deploy is M4 | 2026-12-15 | see §10 | A (self-review done) |
-| 2 — Listen + Adena + Try it | Not started | | | — |
+| 2 — Listen + Adena + Try it | Built; live Adena check is manual | 2026-12-15 | see §10 | — |
 | 3 — Pay: contacts, send, ask, requests | Not started | | | — |
 | 4 — Voice browser on the quest board | Not started | | | B |
 | Rough entry (Tue 10 PM WAT) | Not started | | | — |
@@ -35,7 +35,7 @@ Never mark a phase Done until its PRD acceptance criteria pass.
 
 | Check | Command | Result | Date |
 |---|---|---|---|
-| Full gate (app) | `npm run verify` | exit 0; lint clean; 13 files, 132 tests passed; build OK | 2026-12-15 |
+| Full gate (app) | `npm run verify` | exit 0; lint clean; 168 tests passed; build OK | 2026-12-15 |
 | Realm tests | `npm run test:realm` | exit 0; 8 tests pass (gno master 9f71d6e); `gno lint` clean | 2026-12-15 |
 | UI at 390px | screenshot | `/gate` at 390px in headless Chromium, live testnet data | 2026-12-15 |
 | Fixtures (PRD §19) | `npm test` | — | — |
@@ -47,6 +47,9 @@ Never mark a phase Done until its PRD acceptance criteria pass.
 - `client/src/gno/rpc.js` reads `vm/qrender`, `vm/qfuncs`, `vm/qdoc`, `vm/qeval` and bank balances straight from the Gno RPC (unit tested with a fake fetch).
 - Realm `gno/r/earshot/` (PRD §14): AddContact, RemoveContact, Send, Ask, PayRequest, ContactList, OpenRequests, Render (intro page + per-address page). New-contact wait 150 blocks, user-only guard on money functions, history capped at 50, per-address inbox. Tests cover every refusal, happy send/ask/pay with balances, exact Render text, the guard from a code realm, and a three-user test. Not deployed.
 - Hidden `/deploy` page uploads the realm with Adena (`/vm.m_addpkg`) under the owner's address. Unit tested with a fake Adena; never run live.
+- Listen: K connects Adena (switches to the app network if needed), W reads GNOT balance and your Earshot page, in screen reader mode (live region) and built-in voice. Tested with a fake Adena and fake RPC.
+- `/try`: read-only, no wallet; reads any pasted address (or `VITE_DEMO_ADDRESS`). Checked live in headless Chromium against testnet at 390px: "You have 50086 point 8 3 5 9 7 4 GNOT." for a public testnet address.
+- Page cleanup (`client/src/gno/speak/`): headings to sentences, links and images dropped, g1 addresses to @name or "address ending x x x x", ugnot/GNOT in words, UTC times to local time, tables to a count, a short summary. Quest board fixture snapshot (PRD §19).
 - Hidden `/gate` page fetched the real quest board from testnet in a browser (Gate 0 item 1 PASS, PRD §16).
 - Earlier local test (before this repo): `docs/reference/gate6/` — an early Earshot realm passed `gno test` on 2026-12-14 with gno commit 7bba385: new-contact wait, unknown name, wrong amount, wrong asker and paying twice all refused; Render printed plain sentences. Not deployed anywhere.
 
@@ -93,7 +96,8 @@ See `REAL_VS_MOCKED.md`. Short version: nothing is built or deployed yet.
 
 Newest first. One line per phase or meaningful change.
 
-- **2026-12-15 Phase 1** — Realm finished per PRD §14 (RemoveContact, `IsUserCall` guard, intro page, plain doc comments, ContactList/OpenRequests reads, NewContactWait 150 from Gate 0). Tests: `npm run test:realm` exit 0 (8 tests), `gno lint` clean. Added `client/src/gno/adena.js`, `realmPackage.js` and hidden `/deploy` so the deploy is clicks in Adena, no terminal. `npm run verify` exit 0, 132 tests. PRD §11 and §14 updated with new codes (BAD_ADDRESS, BAD_AMOUNT, USER_CALLS_ONLY) and reads. Checkpoint A: self-review by Opus 5.5 in this session (fixed: rune-safe notes, markdown stripped from notes, paid requests leave the inbox). Next: Phase 2.
+- **2026-12-15 Phase 2** — `useWallet` (gno/hooks), WalletPanel, TryAddressForm, speak/ (gnot, address, time, cleanPage), W and K keys, wallet grammar. Fixtures copied to `client/test/fixtures/`. Tests: `npm run verify` exit 0, 168 tests. Live `/try` read checked against testnet. Limitation: the live Adena connect is only tested with a fake until M2; the Earshot page reads "realm path is not set" until M4 gives the path. Next: Phase 3.
+- **2026-12-15 Phase 1** — (commit `9d6386b`) Realm finished per PRD §14 (RemoveContact, `IsUserCall` guard, intro page, plain doc comments, ContactList/OpenRequests reads, NewContactWait 150 from Gate 0). Tests: `npm run test:realm` exit 0 (8 tests), `gno lint` clean. Added `client/src/gno/adena.js`, `realmPackage.js` and hidden `/deploy` so the deploy is clicks in Adena, no terminal. `npm run verify` exit 0, 132 tests. PRD §11 and §14 updated with new codes (BAD_ADDRESS, BAD_AMOUNT, USER_CALLS_ONLY) and reads. Checkpoint A: self-review by Opus 5.5 in this session (fixed: rune-safe notes, markdown stripped from notes, paid requests leave the inbox). Next: Phase 2.
 - **2026-12-15 Phase 0** — (commit `18959c8`) Copied the Solana Earshot client (no `.git`), removed server, Solana wallets, Jupiter, CoinGecko, charts, radio, alerts, brief, RWA, share. Root `package.json` with `client` workspace only and `test:realm`. `vercel.json` without the Render rewrite, CSP `connect-src` limited to the two Gno RPC hosts. Added `client/src/gno/` (networks, rpc, errors, base64, apps) and hidden `/gate`. Realm copied from gate6 into `gno/r/earshot/`. Tests: `npm run verify` exit 0, 121 passed. Gate 0 items 1, 4, 5, 6 recorded in PRD §16. Manual tasks M2, M3 added. Next: Phase 1.
 - **2026-12-15** — docs: PRD, CLAUDE, PROJECT_STATE, ROADMAP, README, REAL_VS_MOCKED pushed as `26296d6`.
 

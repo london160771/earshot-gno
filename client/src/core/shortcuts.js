@@ -1,4 +1,6 @@
 export const SHORTCUTS = Object.freeze([
+  { key: 'w', action: 'wallet.read', label: 'Hear your wallet' },
+  { key: 'k', action: 'wallet.connect', label: 'Connect Adena' },
   { key: 'm', action: 'car.toggle', label: 'Car mode' },
   { key: '?', action: 'help.toggle', label: 'Hear the shortcut list' },
   { key: 'Enter', action: 'control.confirm', label: 'Confirm an action. Needed twice' },

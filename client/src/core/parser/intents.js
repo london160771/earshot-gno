@@ -46,3 +46,15 @@ export function car(words) {
   if (/^((start|open|enter) )?car mode( on)?$/.test(text)) return ok('car.toggle', { on: true });
   return null;
 }
+
+export function wallet(words) {
+  const text = sentence(words);
+  if (/^connect( (adena|my wallet|wallet))?$/.test(text)) return ok('wallet.connect');
+  if (
+    /^((read|hear|check|open) )?(my )?(wallet|balance)$|^(whats|what|what is) in my wallet$|^how much (gnot )?do i have$/.test(
+      text,
+    )
+  )
+    return ok('wallet.read');
+  return null;
+}

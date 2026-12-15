@@ -78,6 +78,10 @@ export function Shell({ path, navigate, mode, setMode, rate, setRate }) {
         case 'control.confirm':
           stop();
           return runCommand('confirm');
+        case 'wallet.read':
+          return runCommand('read my wallet');
+        case 'wallet.connect':
+          return runCommand('connect');
       }
     },
     [stop, helpOpen, openHelp, closeHelp, navigate, path, runCommand],

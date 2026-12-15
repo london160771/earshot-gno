@@ -5,6 +5,8 @@ const key = (k, extra = {}) => ({ key: k, target: { tagName: 'BODY' }, ...extra 
 
 describe('shortcut map (PRD §11.1)', () => {
   it.each([
+    ['w', 'wallet.read'],
+    ['k', 'wallet.connect'],
     ['m', 'car.toggle'],
     ['?', 'help.toggle'],
     ['Escape', 'control.stop'],

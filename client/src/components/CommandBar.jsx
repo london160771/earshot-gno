@@ -30,7 +30,7 @@ export function CommandBar({
       <form className="command-form" onSubmit={submit} noValidate>
         <label htmlFor={id}>{label}</label>
         <p id={`${id}-hint`} className="hint">
-          For example: help, repeat, car mode.
+          For example: read my wallet, help, repeat.
         </p>
         <input
           id={id}

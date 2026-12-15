@@ -1,5 +1,13 @@
 export const VOICE_EXAMPLE_GROUPS = Object.freeze([
   {
+    title: 'Your wallet',
+    examples: [
+      { say: 'connect adena', intent: 'wallet.connect' },
+      { say: 'read my wallet', intent: 'wallet.read' },
+      { say: 'balance', intent: 'wallet.read' },
+    ],
+  },
+  {
     title: 'Control',
     examples: [
       { say: 'confirm', intent: 'control.confirm' },
