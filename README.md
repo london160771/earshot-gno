@@ -10,7 +10,7 @@ Anyone can use it: connect your own Adena wallet and you get your own contacts, 
 
 > Built for **Gnome Tavern** (DoraHacks, Gno.land). Status: live on testnet; deployed to mainnet (gnoland-1) and waiting for a Gno package approver to enable it. Working now: Listen, Try it, Pay (with @names), and the voice browser on the Tavern quest board and Tavern Bets. See [PROJECT_STATE.md](PROJECT_STATE.md) for what works today and [REAL_VS_MOCKED.md](REAL_VS_MOCKED.md) for what's real.
 
-[Live app](https://earshot-gnoo.vercel.app) · [Try it, no wallet](https://earshot-gnoo.vercel.app/try) · [Testnet realm](https://onyx.testnets.gno.land/r/g189gpd7jqkqeac9p44y74n8rr7nlrvufc4uy92s/earshot) · [Mainnet realm](https://gno.land/r/g189gpd7jqkqeac9p44y74n8rr7nlrvufc4uy92s/earshot) · [Demo video](#)
+[Live app](https://earshot-gnoo.vercel.app) · [Try it, no wallet](https://earshot-gnoo.vercel.app/try) · [Testnet realm](https://onyx.testnets.gno.land/r/g189gpd7jqkqeac9p44y74n8rr7nlrvufc4uy92s/earshot) · [Mainnet realm](https://gno.land/r/g189gpd7jqkqeac9p44y74n8rr7nlrvufc4uy92s/earshot) · [Demo video](https://youtu.be/KYuGPh9vp0U)
 
 ## The story
 
@@ -56,7 +56,7 @@ Sources:
 2. Press **A**, then say or type "open quest board". Hear the summary and the page.
 3. Press **P** to hear the page, then **D** to hear the numbered actions with their notes. Try it won't sign anything.
 4. Open the Earshot realm page on gno.land with any screen reader. It reads plain sentences: [testnet realm page](https://onyx.testnets.gno.land/r/g189gpd7jqkqeac9p44y74n8rr7nlrvufc4uy92s/earshot).
-5. Watch the [demo video](#) for signed actions with Adena.
+5. Watch the [demo video](https://youtu.be/KYuGPh9vp0U) for signed actions with Adena.
 
 ## What's new for Gnome Tavern (and what isn't)
 
