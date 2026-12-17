@@ -8,9 +8,9 @@ Earshot is a voice-first wallet for Gno, built for blind and low-vision people a
 
 Anyone can use it: connect your own Adena wallet and you get your own contacts, payment requests and history, kept under your own address on chain.
 
-> Built for **Gnome Tavern** (DoraHacks, Gno.land). Status: testnet build in progress. Working now: Listen, Try it, Pay (with @names), and the voice browser on the Tavern quest board and Tavern Bets. See [PROJECT_STATE.md](PROJECT_STATE.md) for what works today and [REAL_VS_MOCKED.md](REAL_VS_MOCKED.md) for what's real.
+> Built for **Gnome Tavern** (DoraHacks, Gno.land). Status: live on testnet; deployed to mainnet (gnoland-1) and waiting for a Gno package approver to enable it. Working now: Listen, Try it, Pay (with @names), and the voice browser on the Tavern quest board and Tavern Bets. See [PROJECT_STATE.md](PROJECT_STATE.md) for what works today and [REAL_VS_MOCKED.md](REAL_VS_MOCKED.md) for what's real.
 
-[Live app](https://earshot-gnoo.vercel.app) · [Try it, no wallet](https://earshot-gnoo.vercel.app/try) · [Testnet realm](https://onyx.testnets.gno.land/r/g189gpd7jqkqeac9p44y74n8rr7nlrvufc4uy92s/earshot) · [Mainnet realm](#) · [Demo video](#)
+[Live app](https://earshot-gnoo.vercel.app) · [Try it, no wallet](https://earshot-gnoo.vercel.app/try) · [Testnet realm](https://onyx.testnets.gno.land/r/g189gpd7jqkqeac9p44y74n8rr7nlrvufc4uy92s/earshot) · [Mainnet realm](https://gno.land/r/g189gpd7jqkqeac9p44y74n8rr7nlrvufc4uy92s/earshot) · [Demo video](#)
 
 ## The story
 
@@ -31,9 +31,8 @@ For blind users, that means crypto they can finally use alone. For everyone else
 Gno was built so people can read the code. Earshot makes it so people can hear the apps.
 
 Sources:
-- Michael Staffen, CoinDesk, 2014: [link to verify]
-- Craig McGee, Bitcoin.com: [link to verify]
-- ACM CHI 2023 survey of disabled crypto users: [link to verify]
+- Michael Staffen, CoinDesk, 2014: https://www.coindesk.com/bitcoin-needs-accessible-visually-impaired
+- Craig McGee, Bitcoin.com: https://news.bitcoin.com/bitcoin-accessibility-from-a-blind-persons-perspective
 
 <!-- Adesope: open each source, check the quote and the number match, then paste the link. Don't publish with placeholders. -->
 
@@ -81,7 +80,7 @@ Earshot started before Gnome Tavern as a voice-first Solana app (also entered in
 
 ## What's real
 
-Real chain reads on Gno testnet today; transactions are signed by your own Adena wallet. Mainnet comes later. No mock data in the app. See [REAL_VS_MOCKED.md](REAL_VS_MOCKED.md).
+Real chain reads on Gno testnet today; transactions are signed by your own Adena wallet. Mainnet deploy is done and waiting for Gno's approval. No mock data in the app. See [REAL_VS_MOCKED.md](REAL_VS_MOCKED.md).
 
 ## Architecture
 
